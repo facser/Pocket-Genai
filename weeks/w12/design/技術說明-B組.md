@@ -36,7 +36,7 @@
 | `black-spider` | 黑蜘蛛（納茲納） | b_bestiary | `黑蜘蛛（納茲納）.png` | `cast/img/black-spider.webp` |
 | `aiden-face` | 艾登頭像裁切 | — | 由 `主角騎士.png` 裁 (530,110)–(890,530) | `weeks/w12/img/char-aiden-face.webp` |
 
-**已經整合進作品集**（`genai-portfolio/`）：
+**已經整合進作品集**（`Pocket-Genai/`）：
 - 14 張 webp 放到上表路徑，`python src/build.py` 重建後，人物誌頁的角色卡與怪物圖鑑都改用正式圖（本機瀏覽器確認 14 張都載入，原尺寸正確）。
 - 遊戲 `final/play/index.html` 的頭像改讀 `char-aiden-face.webp`（`object-position: 50% 35%`）。原本讀全身圖的話，臉在 58×68 的框裡只剩幾個像素。
 - `src/pages/cast.html` 艾登欄位的說明文字改成「全身立繪；頭像讀頭肩裁切」。

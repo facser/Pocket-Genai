@@ -16,7 +16,7 @@ SITE = {
     "name": "Pocket DM 法典",
     "course": "政大「文字與圖像生成原理」",
     "term": "2026 秋季學期",
-    "repo": "https://github.com/facser/genai-portfolio",
+    "repo": "https://github.com/facser/Pocket-Genai",
     "updated": dt.date.today().isoformat(),
 }
 

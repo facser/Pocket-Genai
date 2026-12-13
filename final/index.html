@@ -37,7 +37,7 @@ Pocket DM 法典</a>
     <a href="../cast/index.html">角色設定</a>
     <a href="../index.html#about">關於</a>
   </div>
-  <a class="gh" href="https://github.com/facser/genai-portfolio" aria-label="GitHub 原始碼"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>GitHub</a>
+  <a class="gh" href="https://github.com/facser/Pocket-Genai" aria-label="GitHub 原始碼"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>GitHub</a>
 </nav>
 
 <main>
@@ -51,7 +51,7 @@ Pocket DM 法典</a>
     <a class="btn" href="../cast/index.html">角色設定</a>
     <a class="btn" href="#rules">玩法規則</a>
     <a class="btn" href="#arch">系統架構</a>
-    <a class="btn" href="https://github.com/facser/genai-portfolio/tree/main/final/source">原始碼</a>
+    <a class="btn" href="https://github.com/facser/Pocket-Genai/tree/main/final/source">原始碼</a>
   </div>
   <div class="device">
     <div class="screen wide">
@@ -174,7 +174,7 @@ pip install -r requirements.txt
 $env:GEMINI_API_KEY = "你的金鑰"     # 不設也能跑（後端模擬模式）
 uvicorn app:app --port 8000</pre></div>
       <div class="callout"><p><b>金鑰不進倉庫：</b>倉庫裡沒有任何金鑰。玩家的 Gemini 金鑰只存在他自己的瀏覽器（預設關掉分頁就清掉，勾「記住」才長期保存），只會送到 Google 的 Gemini API；設定裡有「清除」按鈕，也建議玩家在 Google Cloud 把金鑰限制為只能從遊戲網址使用。後端版則用 Colab「密鑰」設定 <code>GEMINI_API_KEY</code> 與 <code>HF_TOKEN</code>。</p></div>
-      <p>規劃與敘事 Agent 的完整提示詞、輸出格式和前後端兩份的差異整理在 <a href="https://github.com/facser/genai-portfolio/blob/main/final/source/PROMPTS.md">final/source/PROMPTS.md</a>；3D 角色的製作步驟在 <a href="https://github.com/facser/genai-portfolio/blob/main/final/3d/README.md">final/3d/README.md</a>。</p>
+      <p>規劃與敘事 Agent 的完整提示詞、輸出格式和前後端兩份的差異整理在 <a href="https://github.com/facser/Pocket-Genai/blob/main/final/source/PROMPTS.md">final/source/PROMPTS.md</a>；3D 角色的製作步驟在 <a href="https://github.com/facser/Pocket-Genai/blob/main/final/3d/README.md">final/3d/README.md</a>。</p>
       <div class="pair">
         <figure class="fig"><a class="zoom slot-img " href="../final/img/gameplay-dice.webp" data-cap="擲骰動畫與戰鬥日誌"><img src="../final/img/gameplay-dice.webp" alt="擲骰動畫與戰鬥日誌" loading="lazy" style="aspect-ratio:16/10;width:100%;object-fit:cover"></a><figcaption><b>擲骰與日誌</b>公式、骰點、DC 一律等寬顯示</figcaption></figure>
         <figure class="fig"><a class="zoom slot-img " href="../final/img/settings-backend.webp" data-cap="設定面板：Gemini 金鑰與後端網址"><img src="../final/img/settings-backend.webp" alt="設定面板：Gemini 金鑰與後端網址" loading="lazy" style="aspect-ratio:16/10;width:100%;object-fit:cover"></a><figcaption><b>設定</b>貼上自己的 Gemini 金鑰即可；後端網址是選用的</figcaption></figure>
@@ -201,7 +201,7 @@ uvicorn app:app --port 8000</pre></div>
       <div><h4>主線</h4><ul><li><a href="../weeks/w03/index.html">第 03 週・找不到 DM 的玩家</a></li><li><a href="../weeks/w04/index.html">第 04 週・三小時的冒險</a></li><li><a href="../weeks/w05/index.html">第 05 週・Pocket DM v0.1</a></li><li><a href="../weeks/w06-07/index.html">第 06–07 週・會查規則書的 DM</a></li><li><a href="../weeks/w08/index.html">第 08 週・真的擲骰</a></li></ul></div>
       <div><h4>完成</h4><ul><li><a href="../weeks/w09/index.html">第 09 週・給 AI 的協作規範</a></li><li><a href="../weeks/w10/index.html">第 10 週・一顆 d20 開始的冒險</a></li><li><a href="../weeks/w12/index.html">第 12 週・d20 法典</a></li><li><a href="../final/index.html">期末專案・Pocket DM</a></li><li><a href="../cast/index.html">角色設定・冒險人物誌</a></li></ul></div>
     </div>
-    <div class="fine"><p>本作品為非官方同人創作，與 Wizards of the Coast 無關，亦未經其認可。Dungeons &amp; Dragons 及《失落的凡戴爾礦坑》中的角色、地名為 Wizards of the Coast 之商標與智慧財產；規則術語引用自 SRD 5.1（CC-BY-4.0）。本站僅作課堂作品集展示、不販售。自己撰寫的文字與程式碼以 MIT 授權釋出。最後更新：2026-12-13</p></div>
+    <div class="fine"><p>本作品為非官方同人創作，與 Wizards of the Coast 無關，亦未經其認可。Dungeons &amp; Dragons 及《失落的凡戴爾礦坑》中的角色、地名為 Wizards of the Coast 之商標與智慧財產；規則術語引用自 SRD 5.1（CC-BY-4.0）。本站僅作課堂作品集展示、不販售。自己撰寫的文字與程式碼以 MIT 授權釋出。最後更新：2026-12-14</p></div>
   </div>
 </footer>
 <script src="../assets/site.js" defer></script>

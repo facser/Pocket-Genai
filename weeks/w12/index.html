@@ -136,7 +136,7 @@ Pocket DM 法典</a>
     <a href="../../cast/index.html">角色設定</a>
     <a href="../../index.html#about">關於</a>
   </div>
-  <a class="gh" href="https://github.com/facser/genai-portfolio" aria-label="GitHub 原始碼"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>GitHub</a>
+  <a class="gh" href="https://github.com/facser/Pocket-Genai" aria-label="GitHub 原始碼"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>GitHub</a>
 </nav>
 
 <main>
@@ -552,7 +552,7 @@ Pocket DM 法典</a>
       </div>
 
       <h3>提示詞的結構</h3>
-      <p>每張海報的英文提示詞都由 7 段組成。4 段共通區塊整個系列一字不改，每位角色只換 3 段（紅框）。完整拼好、可以直接貼進 ComfyUI 的版本在 <a href="https://github.com/facser/genai-portfolio/blob/main/weeks/w12/prompts/prompts_cast.md">prompts/prompts_cast.md</a>，由 <code>prompts_cast.py</code> 產生。</p>
+      <p>每張海報的英文提示詞都由 7 段組成。4 段共通區塊整個系列一字不改，每位角色只換 3 段（紅框）。完整拼好、可以直接貼進 ComfyUI 的版本在 <a href="https://github.com/facser/Pocket-Genai/blob/main/weeks/w12/prompts/prompts_cast.md">prompts/prompts_cast.md</a>，由 <code>prompts_cast.py</code> 產生。</p>
       <div class="formula" aria-label="提示詞公式">
         <span>A 風格</span><em>＋</em><span>B 版面</span><em>＋</em><span class="v">角色描述</span><em>＋</em><span class="v">規則圖解</span><em>＋</em><span>C 渲染</span><em>＋</em><span class="v">色票</span><em>＋</em><span>D 禁止事項</span>
       </div>
@@ -598,7 +598,7 @@ Rule diagram, Magic Weapon: from her brazier a stream of green fire flows toward
 Palette: spectral green, bronze, ink black, ember orange, white.</pre></div></div></details>
 
       <h3>鎖定的生圖配方</h3>
-      <p>畫風照參考作品公開的做法鎖定（Krea 2 ＋ 5 個 LoRA ＋ 三段採樣），再加上我們自己的版面底圖做圖生圖。工作流與產生腳本在 <a href="https://github.com/facser/genai-portfolio/tree/main/weeks/w12/workflow">workflow/</a>。</p>
+      <p>畫風照參考作品公開的做法鎖定（Krea 2 ＋ 5 個 LoRA ＋ 三段採樣），再加上我們自己的版面底圖做圖生圖。工作流與產生腳本在 <a href="https://github.com/facser/Pocket-Genai/tree/main/weeks/w12/workflow">workflow/</a>。</p>
       <div class="tbl"><table>
         <thead><tr><th>項目</th><th>設定</th></tr></thead>
         <tbody>
@@ -703,7 +703,7 @@ Palette: spectral green, bronze, ink black, ember orange, white.</pre></div></di
           <tr><td><code>app.js</code></td><td>嵌入參數：指定顯示區域、暫停</td><td>讓角色卡和動態海報能把引擎當 iframe 嵌入</td></tr>
         </tbody>
       </table></div>
-      <p>修改過的引擎在 <a href="https://github.com/facser/genai-portfolio/tree/main/live2d/engine">live2d/engine/</a>（保留原作者的 MIT 授權，改動都標了 <code>[d20]</code>）；也可以直接打開<a href="../../live2d/engine/index.html">編輯器</a>，把 <code>live2d/engine/models/</code> 裡的 PSD 拖進去調整。</p>
+      <p>修改過的引擎在 <a href="https://github.com/facser/Pocket-Genai/tree/main/live2d/engine">live2d/engine/</a>（保留原作者的 MIT 授權，改動都標了 <code>[d20]</code>）；也可以直接打開<a href="../../live2d/engine/index.html">編輯器</a>，把 <code>live2d/engine/models/</code> 裡的 PSD 拖進去調整。</p>
 
       <h3>補好角色後面的背景</h3>
       <p>動態角色疊在原海報上時，頭髮一飄，原本畫在背景上的角色就會從邊緣露出來。做法是用綁定 PSD 所有圖層的聯集當遮罩（換回原圖座標、外擴幾個像素），把角色從海報上挖掉，再用影像金字塔把周圍的顏色平滑地擴散進去，補一點紙紋顆粒。補出來的區域幾乎都被動態角色蓋住，只有頭髮和衣襬飄開時露出的邊緣需要看起來合理，所以不需要 AI 重繪。動態載入完成後，網頁會把底圖換成這張「去掉角色的背景」。</p>
@@ -775,7 +775,7 @@ Palette: spectral green, bronze, ink black, ember orange, white.</pre></div></di
           <tr><td>Detailer</td><td>0.50</td><td>0.50</td><td>0.30</td></tr>
         </tbody>
       </table></div>
-      <p>si_(wooupp)、z3zz4、houtei9 是少女畫風的來源，拿掉之後男性角色和盔甲才會是寫實比例。關掉的 LoRA 以「略過」狀態留在工作流裡，選取後按 Ctrl+B 就能打開比較。工作流與產生器在 <a href="https://github.com/facser/genai-portfolio/tree/main/weeks/w12/workflow">workflow/</a>（<code>build_workflow_b.py</code>、<code>b_*_workflow.json</code>）和 <a href="https://github.com/facser/genai-portfolio/blob/main/weeks/w12/prompts/prompts_cast_b.md">prompts/prompts_cast_b.md</a>。</p>
+      <p>si_(wooupp)、z3zz4、houtei9 是少女畫風的來源，拿掉之後男性角色和盔甲才會是寫實比例。關掉的 LoRA 以「略過」狀態留在工作流裡，選取後按 Ctrl+B 就能打開比較。工作流與產生器在 <a href="https://github.com/facser/Pocket-Genai/tree/main/weeks/w12/workflow">workflow/</a>（<code>build_workflow_b.py</code>、<code>b_*_workflow.json</code>）和 <a href="https://github.com/facser/Pocket-Genai/blob/main/weeks/w12/prompts/prompts_cast_b.md">prompts/prompts_cast_b.md</a>。</p>
       <p>底圖一樣交給程式畫（<code>make_plates_b.py</code>，只用 NumPy 與 Pillow），但這次不畫版面，只決定明暗和紙色：肖像底圖在人形的位置稍微亮一點，引導模型畫全身站姿；舊紙底圖有纖維、斑駁和泛黃斑點，木刻的紙色和質感才會一致。</p>
       <div class="pair">
         <figure class="fig"><a class="zoom" href="img/process/b_plate_portrait.webp" data-cap="人物誌底圖（程式畫）"><img src="img/process/b_plate_portrait.webp" alt="暗暖色底圖，中央人形位置略亮" loading="lazy" style="max-height:420px;width:auto;margin-inline:auto"></a><figcaption><b>對照圖 7a・人物誌底圖</b>頭部和身體的位置稍亮，引導全身站姿。</figcaption></figure>
@@ -972,7 +972,7 @@ The image contains no text, no letters, no numbers, no runes that look like writ
       <p style="margin-top:0">期末遊戲原本用程式拼出來的騎士和哥布林。這一節把同一套角色設定做成真正的 3D 角色：<strong>Hunyuan3D-2.1</strong>（實驗室 4090）把圖變成模型，<strong>Mixamo</strong> 自動綁骨並套動作，再用<strong>自寫的轉檔腳本</strong>把模型和動作合成一個 <code>.glb</code>，最後由 Three.js 在遊戲裡播放。可以直接<a href="../../final/play/index.html">打開 Pocket DM</a>，主角和森林裡的伏兵就是這兩個模型。</p>
 
       <h3>輸入：A 字站姿圖與三件武器</h3>
-      <p>圖生 3D 看不到的地方只能用猜的，所以輸入圖刻意畫成「方便建模」的樣子：正面、全身、雙手張開成 A 字、灰色背景、沒有透視。武器分開生成，之後再掛到手上，這樣角色的手不會和劍黏成一塊，換武器也不用重做角色。五張圖沿用第四節第二批人物用的 Krea 2 工作流，只把 denoise 調到 1.0 改成純文字生圖；提示詞在 <a href="https://github.com/facser/genai-portfolio/blob/main/final/3d/prompts_3d.md">final/3d/prompts_3d.md</a>。</p>
+      <p>圖生 3D 看不到的地方只能用猜的，所以輸入圖刻意畫成「方便建模」的樣子：正面、全身、雙手張開成 A 字、灰色背景、沒有透視。武器分開生成，之後再掛到手上，這樣角色的手不會和劍黏成一塊，換武器也不用重做角色。五張圖沿用第四節第二批人物用的 Krea 2 工作流，只把 denoise 調到 1.0 改成純文字生圖；提示詞在 <a href="https://github.com/facser/Pocket-Genai/blob/main/final/3d/prompts_3d.md">final/3d/prompts_3d.md</a>。</p>
       <figure class="fig"><a class="zoom" href="img/3d-inputs.webp" data-cap="圖生 3D 的五張輸入圖"><img src="img/3d-inputs.webp" alt="五張輸入圖：艾登與哥布林的 A 字站姿全身圖，以及長劍、圓盾、彎刀" loading="lazy"></a><figcaption><b>對照圖 7・輸入圖</b>艾登、哥布林、長劍、圓盾、哥布林彎刀。</figcaption></figure>
 
       <h3>Hunyuan3D-2.1：先長形狀，再上貼圖</h3>
@@ -1072,11 +1072,11 @@ The image contains no text, no letters, no numbers, no runes that look like writ
           <tr><td>流程參考</td><td><a href="https://otis222.github.io/millennium-style-series/">otis222 千禧年系列</a></td><td>只參考公開的流程，沒有複製程式或圖</td></tr>
           <tr><td>圖生 3D</td><td><a href="https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1">Hunyuan3D-2.1</a>（騰訊），在實驗室主機上執行</td><td>Tencent Hunyuan 3D 2.1 Community License（授權地區不含歐盟、英國、南韓）</td></tr>
           <tr><td>綁骨與動作</td><td><a href="https://www.mixamo.com/">Mixamo</a>（Adobe）自動綁骨與動作庫</td><td>Adobe 帳號免費使用，角色與動作可用在個人與商業專案，但不能單獨轉散布原始動作檔</td></tr>
-          <tr><td>轉檔與播放</td><td><a href="https://threejs.org/">Three.js</a> r128（FBXLoader、GLTFExporter、GLTFLoader）；自寫 <code>fbx2glb.mjs</code>、<code>glbtex.py</code>、<code>glbshrink.py</code>、<code>headfix.py</code>（<a href="https://github.com/facser/genai-portfolio/tree/main/final/3d">final/3d/</a>）</td><td>Three.js 為 MIT；腳本為本作品集</td></tr>
+          <tr><td>轉檔與播放</td><td><a href="https://threejs.org/">Three.js</a> r128（FBXLoader、GLTFExporter、GLTFLoader）；自寫 <code>fbx2glb.mjs</code>、<code>glbtex.py</code>、<code>glbshrink.py</code>、<code>headfix.py</code>（<a href="https://github.com/facser/Pocket-Genai/tree/main/final/3d">final/3d/</a>）</td><td>Three.js 為 MIT；腳本為本作品集</td></tr>
         </tbody>
       </table></div>
       <div class="callout warn"><p><b>注意：</b>si_(wooupp) 與 houtei9 是模仿特定畫師畫風的社群 LoRA。上表的授權是 2026-12-13 從 Civitai 讀到的模型設定，只代表 LoRA 作者的條件；作品集僅作非商業的課程展示。</p></div>
-      <p>每張圖用哪一段提示詞、哪個工作流與底圖，以及模型、LoRA 權重、採樣參數和重現步驟，整理在 <a href="https://github.com/facser/genai-portfolio/blob/main/weeks/w12/README.md">weeks/w12/README.md</a>；角色設計規劃與交付時的技術說明在 <a href="https://github.com/facser/genai-portfolio/tree/main/weeks/w12/design">design/</a>，早期三輪的提示詞在 <a href="https://github.com/facser/genai-portfolio/tree/main/weeks/w12/prompts/archive">prompts/archive/</a>。</p>
+      <p>每張圖用哪一段提示詞、哪個工作流與底圖，以及模型、LoRA 權重、採樣參數和重現步驟，整理在 <a href="https://github.com/facser/Pocket-Genai/blob/main/weeks/w12/README.md">weeks/w12/README.md</a>；角色設計規劃與交付時的技術說明在 <a href="https://github.com/facser/Pocket-Genai/tree/main/weeks/w12/design">design/</a>，早期三輪的提示詞在 <a href="https://github.com/facser/Pocket-Genai/tree/main/weeks/w12/prompts/archive">prompts/archive/</a>。</p>
       <p class="muted" style="font-size:14px">角色出自 D&amp;D 5e《失落的凡戴爾礦坑》，為非官方同人作品，依 Wizards of the Coast 的 Fan Content Policy 非商業使用；外觀與服裝是我們的設計，沒有使用官方美術。規則名詞取自 SRD 5.1（CC-BY-4.0）。</p>
       <a class="zoom slot-img " href="../../weeks/w12/img/work-c04-venomfang.webp" data-cap="章節插畫：d20 法典"><img src="../../weeks/w12/img/work-c04-venomfang.webp" alt="章節插畫：d20 法典" loading="lazy" style="aspect-ratio:16/9;object-position:50% 35%;width:100%;object-fit:cover"></a>
     </div>
@@ -1163,7 +1163,7 @@ The image contains no text, no letters, no numbers, no runes that look like writ
       <div><h4>主線</h4><ul><li><a href="../../weeks/w03/index.html">第 03 週・找不到 DM 的玩家</a></li><li><a href="../../weeks/w04/index.html">第 04 週・三小時的冒險</a></li><li><a href="../../weeks/w05/index.html">第 05 週・Pocket DM v0.1</a></li><li><a href="../../weeks/w06-07/index.html">第 06–07 週・會查規則書的 DM</a></li><li><a href="../../weeks/w08/index.html">第 08 週・真的擲骰</a></li></ul></div>
       <div><h4>完成</h4><ul><li><a href="../../weeks/w09/index.html">第 09 週・給 AI 的協作規範</a></li><li><a href="../../weeks/w10/index.html">第 10 週・一顆 d20 開始的冒險</a></li><li><a href="../../weeks/w12/index.html">第 12 週・d20 法典</a></li><li><a href="../../final/index.html">期末專案・Pocket DM</a></li><li><a href="../../cast/index.html">角色設定・冒險人物誌</a></li></ul></div>
     </div>
-    <div class="fine"><p>本作品為非官方同人創作，與 Wizards of the Coast 無關，亦未經其認可。Dungeons &amp; Dragons 及《失落的凡戴爾礦坑》中的角色、地名為 Wizards of the Coast 之商標與智慧財產；規則術語引用自 SRD 5.1（CC-BY-4.0）。本站僅作課堂作品集展示、不販售。自己撰寫的文字與程式碼以 MIT 授權釋出。最後更新：2026-12-13</p></div>
+    <div class="fine"><p>本作品為非官方同人創作，與 Wizards of the Coast 無關，亦未經其認可。Dungeons &amp; Dragons 及《失落的凡戴爾礦坑》中的角色、地名為 Wizards of the Coast 之商標與智慧財產；規則術語引用自 SRD 5.1（CC-BY-4.0）。本站僅作課堂作品集展示、不販售。自己撰寫的文字與程式碼以 MIT 授權釋出。最後更新：2026-12-14</p></div>
   </div>
 </footer>
 <script src="../../assets/site.js" defer></script>
