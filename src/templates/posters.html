@@ -1,0 +1,112 @@
+{#- 《d20 法典》海報排字：AI 只畫圖，標題、角色名、規則說明全部由 HTML 排版，順便蓋掉 AI 寫的假字。
+    每位角色一組字體（zh＝中文標題、en＝英文名），字體跟著性格走；Google Fonts 用 text= 只下載用到的字。
+    plate：排字框的位置（海報寬高的百分比），避開規則圖解與手，並蓋住假字。 -#}
+{% set POSTERS = [
+  dict(key="pocket-dm", no="00", n=1, img="work-00-pocket-dm.webp", bg="", name="Pocket DM", en="THE STORYTELLER", chap="說書人",
+       a="#F2B544", zh="Noto Serif TC", zhq="Noto+Serif+TC:wght@900", zw=900, en_f="Cinzel", enq="Cinzel:wght@600", ew=600, es="normal",
+       rule="核心公式", rule_en="d20 + MOD ≥ DC", text="擲一顆 d20，加上調整值，大於等於難度就成功。",
+       why="說書人用全站共用的 Cinzel 與思源宋體：她是系列的封面，代表整套規則本身。",
+       plate="left:4%;bottom:7%;width:27%"),
+  dict(key="garaele", no="c01", n=2, img="work-c01-garaele.webp", bg="bg-garaele.webp", name="嘉蕾兒修女", en="Sister Garaele", chap="第二章・凡達林",
+       a="#9CCBF0", zh="LXGW WenKai TC", zhq="LXGW+WenKai+TC:wght@700", zw=700, en_f="Cormorant Garamond", enq="Cormorant+Garamond:ital,wght@1,600", ew=600, es="italic",
+       rule="祝福術", rule_en="Bless", text="最多三名夥伴，攻擊與豁免各加 1d4，需要專注維持。",
+       why="霞鶩文楷像手抄經書的楷體，配上傳教士的義大利斜體：熱情、話多、隨時在寫講稿。",
+       plate="left:5.5%;bottom:7%;width:30.5%"),
+  dict(key="agatha", no="c02", n=3, img="work-c02-agatha.webp", bg="bg-agatha.webp", name="阿嘉莎", en="AGATHA", chap="第三章・康尼貝里",
+       a="#CFE3F2", zh="Cactus Classical Serif", zhq="Cactus+Classical+Serif", zw=400, en_f="Italiana", enq="Italiana", ew=400, es="normal",
+       rule="女妖的哀號", rule_en="Wail · CON Save", text="聽見的生物要過體質豁免，失敗直接倒下。",
+       why="仙人掌明體與 Italiana 都是極細的高反差字：冷、薄、像結霜，配她高傲又已經死去的氣質。",
+       plate="left:4%;bottom:7%;width:27%"),
+  dict(key="halia", no="c03", n=4, img="work-c03-halia.webp", bg="bg-halia.webp", name="哈莉亞・桑頓", en="HALIA THORNTON", chap="第二章・凡達林",
+       a="#F0B4C0", zh="Noto Serif TC", zhq="Noto+Serif+TC:wght@900", zw=900, en_f="Bodoni Moda", enq="Bodoni+Moda:wght@600", ew=600, es="normal",
+       rule="對抗檢定", rule_en="Deception vs Insight", text="欺瞞對上洞察，雙方各擲 d20，大者勝。",
+       why="最粗的思源宋體加 Bodoni：帳本、契約、銀行招牌的字，冷靜又昂貴。",
+       plate="left:3.5%;top:5%;width:26%"),
+  dict(key="venomfang", no="c04", n=5, img="work-c04-venomfang.webp", bg="bg-venomfang.webp", name="毒牙", en="Venomfang", chap="第三章・桑德樹",
+       a="#7FE8C2", zh="Chiron Hei HK", zhq="Chiron+Hei+HK:wght@800", zw=800, en_f="Pirata One", enq="Pirata+One", ew=400, es="normal",
+       rule="毒息", rule_en="Poison Breath", text="30 呎錐形毒霧，體質豁免成功只受一半傷害。",
+       why="銳利的粗黑體配哥德體：像龍爪刻出來的字，一看就不好惹。",
+       plate="left:2.5%;bottom:5%;width:24%"),
+  dict(key="tymora", no="c05", n=6, img="work-c05-tymora.webp", bg="bg-tymora.webp", name="幸運女神", en="Lady Luck", chap="貫穿全篇",
+       a="#B9D3FF", zh="Huninn", zhq="Huninn", zw=400, en_f="Cinzel Decorative", enq="Cinzel+Decorative:wght@700", ew=700, es="normal",
+       rule="大成功", rule_en="Critical Hit", text="擲出 20 一定命中，而且傷害骰擲兩次。",
+       why="圓滾滾的粉圓體配華麗的 Cinzel Decorative：神祇的排場，但個性是愛惡作劇的少女。",
+       plate="left:5%;bottom:6.5%;width:30%"),
+  dict(key="forge", no="c06", n=7, img="work-c06-forge.webp", bg="bg-forge.webp", name="法術熔爐", en="Forge of Spells", chap="第四章・迴音洞窟",
+       a="#8FF0D8", zh="Chiron Sung HK", zhq="Chiron+Sung+HK:wght@700", zw=700, en_f="Uncial Antiqua", enq="Uncial+Antiqua", ew=400, es="normal",
+       rule="魔法武器術", rule_en="Magic Weapon", text="碰觸一把普通武器，讓它暫時變成 +1 魔法武器。",
+       why="昭源宋體的刻印感配愛爾蘭安色爾體：九百年前矮人、地侏和法師一起刻下的古字。",
+       plate="left:3%;top:8%;width:23%"),
+] %}
+
+{#- 每張海報兩個字體連結；中文字體只下載標題用到的字 -#}
+{% macro font_links(extra='') -%}
+{% for p in POSTERS %}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={{ p.zhq }}&text={{ (p.name ~ p.rule ~ '冒險人物誌' ~ extra)|urlencode }}&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={{ p.enq }}&display=swap">
+{% endfor %}
+{%- endmacro %}
+
+{#- 排字層（不含底圖），疊在海報或動態海報上 -#}
+{% macro overlay(p, hidden=False) -%}
+<div class="pst-ov" data-k="{{ p.key }}" style="--a:{{ p.a }};--zh:'{{ p.zh }}';--zw:{{ p.zw }};--en:'{{ p.en_f }}';--ew:{{ p.ew }};--es:{{ p.es }}"{% if hidden %} hidden{% endif %}>
+  <div class="pst-mark"><b>CODEX OF THE D20</b><span>冒險人物誌　{{ '%02d'|format(p.n) }} / 07</span></div>
+  <div class="pst-plate" style="{{ p.plate }}">
+    <div class="pst-kick">{{ p.no }}・{{ p.chap }}</div>
+    <div class="pst-name">{{ p.name }}</div>
+    <div class="pst-en">{{ p.en }}</div>
+    <div class="pst-rule"><span class="pst-rt">{{ p.rule }}</span><span class="pst-re">{{ p.rule_en }}</span></div>
+    <p class="pst-text">{{ p.text }}</p>
+  </div>
+</div>
+{%- endmacro %}
+
+{% macro poster(p) -%}
+<div class="pst" role="img" aria-label="{{ p.no }} {{ p.name }}：{{ p.rule }}。{{ p.text }}" tabindex="0">
+  <img src="img/{{ p.img }}" alt="" loading="lazy">
+  {{ overlay(p) }}
+</div>
+{%- endmacro %}
+
+{% macro css() -%}
+<style>
+/* 海報排字：所有尺寸用 cqw（海報寬度的百分比），縮放時版面不變 */
+.pst,.wall{container-type:inline-size}
+.pst{position:relative;aspect-ratio:21/9;border-radius:12px;overflow:hidden;cursor:zoom-in;background:#11152A}
+.pst>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pst-ov{position:absolute;inset:0;pointer-events:none}
+.pst-ov[hidden]{display:none}
+.pst-mark{position:absolute;left:2.7%;top:3.4%;display:flex;align-items:baseline;gap:.9cqw;color:#3a2c1c;text-shadow:0 0 .4cqw rgb(239 230 210/.9)}
+.pst-mark b{font:600 .82cqw/1 Cinzel,serif;letter-spacing:.32em}
+.pst-mark span{font:600 .74cqw/1 "Noto Serif TC",serif;letter-spacing:.3em}
+.pst-plate{position:absolute;padding:1.25cqw 1.5cqw 1.15cqw;border-radius:.55cqw;color:#EDE6D6;
+  background:linear-gradient(160deg,rgb(14 18 33/.9),rgb(8 10 20/.84));border:.07cqw solid rgb(242 181 68/.55);
+  box-shadow:inset 0 0 0 .28cqw rgb(8 10 20/.6),inset 0 0 0 .33cqw color-mix(in srgb,var(--a) 45%,transparent),0 .6cqw 2cqw rgb(0 0 0/.45);
+  -webkit-backdrop-filter:blur(.5cqw);backdrop-filter:blur(.5cqw)}
+.pst-kick{font:600 .78cqw/1 var(--sans);letter-spacing:.28em;color:rgb(237 230 214/.72);margin-bottom:.7cqw}
+.pst-name{font-family:var(--zh),"Noto Serif TC",serif;font-weight:var(--zw);font-size:3.15cqw;line-height:1.08;color:var(--a);text-shadow:0 0 1.2cqw color-mix(in srgb,var(--a) 35%,transparent)}
+.pst-en{font-family:var(--en),Cinzel,serif;font-weight:var(--ew);font-style:var(--es);font-size:1.32cqw;line-height:1.2;letter-spacing:.06em;color:#EDE6D6;margin-top:.35cqw}
+.pst-rule{display:flex;align-items:baseline;flex-wrap:wrap;gap:.2cqw .8cqw;margin-top:.95cqw;padding-top:.85cqw;border-top:.06cqw solid rgb(242 181 68/.45)}
+.pst-rt{font-family:var(--zh),"Noto Serif TC",serif;font-weight:var(--zw);font-size:1.42cqw;line-height:1.2;color:#F2D58A}
+.pst-re{font-family:var(--en),Cinzel,serif;font-weight:var(--ew);font-style:var(--es);font-size:.98cqw;letter-spacing:.06em;color:rgb(242 213 138/.8)}
+.pst-text{margin:.45cqw 0 0;font:400 .9cqw/1.6 var(--sans);color:rgb(237 230 214/.88);max-width:none}
+/* 放大檢視 */
+dialog.pst-lb{padding:0;border:0;background:transparent;max-width:none;max-height:none;width:min(96vw,calc(92vh*21/9))}
+dialog.pst-lb::backdrop{background:rgb(6 8 16/.9)}
+dialog.pst-lb .pst{cursor:zoom-out;border-radius:6px}
+</style>
+{%- endmacro %}
+
+{% macro lightbox_js() -%}
+<script>
+// 排字海報的放大檢視：複製整個排字海報（不是只放大底圖），文字跟著一起放大
+(() => {
+  const dlg = document.createElement('dialog'); dlg.className = 'pst-lb'; document.body.appendChild(dlg);
+  const open = el => { const c = el.cloneNode(true); c.querySelector('img').loading = 'eager'; dlg.replaceChildren(c); dlg.showModal(); };
+  document.querySelectorAll('.pst').forEach(el => {
+    el.addEventListener('click', () => open(el));
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(el); } });
+  });
+  dlg.addEventListener('click', () => dlg.close());
+})();
+</script>
+{%- endmacro %}

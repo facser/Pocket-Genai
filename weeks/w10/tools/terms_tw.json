@@ -1,0 +1,184 @@
+{
+  "_說明": "台灣用語黑名單。severity=error 會擋下流程；warn 只提醒。except 為允許的上下文（正規表示式）。",
+  "terms": [
+    {
+      "bad": "數據卡",
+      "good": "屬性卡（stat block）",
+      "severity": "error"
+    },
+    {
+      "bad": "數據",
+      "good": "資料／數值",
+      "severity": "error"
+    },
+    {
+      "bad": "用戶",
+      "good": "使用者",
+      "severity": "error"
+    },
+    {
+      "bad": "信息",
+      "good": "資訊／訊息",
+      "severity": "error"
+    },
+    {
+      "bad": "質量",
+      "good": "品質",
+      "severity": "error"
+    },
+    {
+      "bad": "視頻",
+      "good": "影片",
+      "severity": "error"
+    },
+    {
+      "bad": "默認",
+      "good": "預設",
+      "severity": "error"
+    },
+    {
+      "bad": "網絡",
+      "good": "網路",
+      "severity": "error"
+    },
+    {
+      "bad": "算法",
+      "good": "演算法",
+      "severity": "error",
+      "except": "演算法"
+    },
+    {
+      "bad": "優化",
+      "good": "最佳化",
+      "severity": "error"
+    },
+    {
+      "bad": "屏幕",
+      "good": "螢幕",
+      "severity": "error"
+    },
+    {
+      "bad": "鼠標",
+      "good": "滑鼠",
+      "severity": "error"
+    },
+    {
+      "bad": "軟件",
+      "good": "軟體",
+      "severity": "error"
+    },
+    {
+      "bad": "硬件",
+      "good": "硬體",
+      "severity": "error"
+    },
+    {
+      "bad": "代碼",
+      "good": "程式碼",
+      "severity": "error"
+    },
+    {
+      "bad": "文本",
+      "good": "文字",
+      "severity": "error"
+    },
+    {
+      "bad": "模塊",
+      "good": "模組",
+      "severity": "error"
+    },
+    {
+      "bad": "博客",
+      "good": "部落格",
+      "severity": "error"
+    },
+    {
+      "bad": "鏈接",
+      "good": "連結",
+      "severity": "error"
+    },
+    {
+      "bad": "菜單",
+      "good": "選單",
+      "severity": "error"
+    },
+    {
+      "bad": "登錄",
+      "good": "登入",
+      "severity": "error"
+    },
+    {
+      "bad": "打印",
+      "good": "列印",
+      "severity": "error"
+    },
+    {
+      "bad": "在線",
+      "good": "線上",
+      "severity": "error"
+    },
+    {
+      "bad": "交互",
+      "good": "互動",
+      "severity": "error",
+      "except": "社交互"
+    },
+    {
+      "bad": "運行",
+      "good": "執行",
+      "severity": "error"
+    },
+    {
+      "bad": "激活",
+      "good": "啟用",
+      "severity": "error"
+    },
+    {
+      "bad": "調用",
+      "good": "呼叫",
+      "severity": "error"
+    },
+    {
+      "bad": "修正值",
+      "good": "屬性調整值（系列作業統一譯名）",
+      "severity": "error"
+    },
+    {
+      "bad": "暴擊",
+      "good": "重擊（系列作業統一譯名）",
+      "severity": "error"
+    },
+    {
+      "bad": "盜賊",
+      "good": "遊蕩者（職業名）；「盜賊工具」可保留",
+      "severity": "error",
+      "except": "盜賊工具"
+    },
+    {
+      "bad": "地下城主宰",
+      "good": "地下城主",
+      "severity": "error"
+    },
+    {
+      "bad": "項目",
+      "good": "專案／項目（視語境）",
+      "severity": "warn"
+    },
+    {
+      "bad": "創建",
+      "good": "建立",
+      "severity": "warn"
+    },
+    {
+      "bad": "實現",
+      "good": "實作",
+      "severity": "warn"
+    },
+    {
+      "bad": "支持",
+      "good": "支援（技術語境）",
+      "severity": "warn"
+    }
+  ],
+  "simplified_chars": "这们个为来时对说过还会后与从发经现问实种动学长东车门见话认让给头没关开图样数据网络软视频质户应该书业队级吗么间点线变组无产结计设选单类历优议资态复杂层万纪节战击获检难剑伤势敌灵术师骑团赏宝钥锁杀亲刚观规则简测试读写页题错误报码输赢骤处属骰盗贼释针扰"
+}

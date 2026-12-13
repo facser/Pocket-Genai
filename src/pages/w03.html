@@ -1,0 +1,97 @@
+{% extends "templates/base.html" %}
+{% block head %}
+<style>
+.flow{display:grid;grid-template-columns:1fr auto 1.1fr auto 1fr;align-items:stretch;gap:10px;max-width:1120px;margin:clamp(28px,3.4vw,46px) auto 0;text-align:left}
+.flow .col{display:grid;gap:10px;align-content:start}
+.flow h3{margin:0 0 4px;font-size:13px;letter-spacing:.2em;font-family:var(--latin);color:var(--gold)}
+.io{padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:rgb(255 255 255/.7)}
+.io b{display:block;font-size:15px}
+.io span{display:block;font-size:13.5px;color:var(--muted);line-height:1.6}
+.io code{font-size:12px}
+.arrow{display:grid;place-items:center;color:var(--gold);font-size:26px}
+.core{display:grid;align-content:center;gap:10px;padding:20px;border-radius:16px;background:var(--plate);color:var(--pale);text-align:center}
+.core b{color:var(--goldL);font-size:18px;font-family:var(--serif)}
+.core .cap{font-size:13px;line-height:1.6;padding:8px 10px;border:1px solid var(--plate-line);border-radius:8px;color:var(--pmuted)}
+.chat{max-width:46em;margin:1.4em 0 2em;display:grid;gap:10px}
+.msg{padding:12px 16px;border-radius:14px;font-size:15px;line-height:1.75}
+.msg.me{justify-self:end;background:var(--paper2);border-bottom-right-radius:4px;max-width:80%}
+.msg.dm{background:var(--plate);color:var(--pale);border-bottom-left-radius:4px}
+.msg.dm .roll{display:inline-block;margin-top:6px;padding:2px 8px;border-radius:6px;background:rgb(242 181 68/.15);color:var(--goldL);font:13px var(--mono)}
+.msg.sys{font:13px/1.7 var(--mono);color:var(--muted);border:1px dashed var(--line2);background:transparent}
+@media(max-width:899px){.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg)}}
+</style>
+{% endblock %}
+{% block main %}
+<section class="stage" id="top">
+  <span class="kicker"><i></i>{{ page.no }}・AI 應用構想書</span>
+  <span class="eyebrow">Chapter III・The Missing Dungeon Master</span>
+  <h1>找不到 DM 的玩家</h1>
+  <p class="lede">桌上角色扮演遊戲最稀缺的不是玩家，而是<strong>願意花好幾個小時準備、算規則、記血量的地下城主</strong>。這一章把「讓 AI 當 DM」拆成輸入、輸出、資料與能力四件事——後來的每一週，都是在實作這張圖上的某一格。</p>
+  <div class="flow" aria-label="AI 地下城主的輸入與輸出">
+    <div class="col">
+      <h3>INPUT</h3>
+      <div class="io"><b>玩家行動</b><span>「我要繞到哥布林背後偷襲」——文字或語音</span></div>
+      <div class="io"><b>角色狀態卡</b><span>HP、AC、法術位、狀態、道具，結構化的 <code>JSON</code></span></div>
+      <div class="io"><b>戰場狀態</b><span>網格座標、相對位置、障礙物與視線</span></div>
+    </div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="core">
+      <b>AI 地下城主</b>
+      <span class="cap">理解玩家意圖</span>
+      <span class="cap">5e 規則演算・<a href="../w06-07/index.html" style="color:var(--goldL)">W06–07</a></span>
+      <span class="cap">主動擲骰・<a href="../w08/index.html" style="color:var(--goldL)">W08</a></span>
+      <span class="cap">空間感知・<a href="../w05/index.html" style="color:var(--goldL)">W05</a></span>
+      <span class="cap">狀態同步與記憶・<a href="../../final/index.html" style="color:var(--goldL)">期末</a></span>
+    </div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="col">
+      <h3>OUTPUT</h3>
+      <div class="io"><b>敘事回饋</b><span>把擲骰結果說成故事，交代連鎖反應</span></div>
+      <div class="io"><b>擲骰與裁決</b><span>公開算式：<code>1d20 + 5 = 17，命中</code></span></div>
+      <div class="io"><b>更新後的狀態</b><span>扣血、移動、標記，同步回角色卡與地圖</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="spec" aria-labelledby="spec-h">
+  <div class="sec">
+    <header><h2 id="spec-h"><span class="num">SPEC</span>構想書<span class="sub">整理成四個面向。</span></h2></header>
+    <div>
+      <h3>1. 要解決的問題與使用情境</h3>
+      <p>喜愛 D&amp;D 的玩家常遇到「找不到 DM」，或是單人跑團時規則計算、手動擲骰、地圖狀態追蹤太繁瑣。理想的情境是：玩家開著網頁，一邊看虛擬戰棋地圖和動態角色卡，一邊和 AI 進行沉浸式冒險，不用手忙腳亂查規則或算血量。<strong>AI 只負責把玩家的話轉成遊戲裡的行動與裁決。</strong></p>
+      <h3>2. 一次互動長什麼樣子</h3>
+      <div class="chat">
+        <div class="msg me">我要移動到 E8，向 A6 的哥布林發動攻擊。</div>
+        <div class="msg sys">[狀態] 玩家 E8 → 與哥布林距離 1 格（5 呎），可近戰；哥布林 AC 15、HP 7</div>
+        <div class="msg dm">你悄悄繞到哥布林背後，揮下短劍——<br><span class="roll">1d20 + 5 = 17 ≥ AC 15，命中</span>　<span class="roll">1d6 + 3 = 7 傷害</span><br>哥布林發出一聲尖叫，倒在營火旁。</div>
+        <div class="msg sys">[更新] 哥布林 HP 7 → 0（倒地）；地圖標記移除</div>
+      </div>
+      <p class="note">上面這段是構想書裡寫下的範例互動。到了期末專案，這段流程真的跑起來了：規劃 Agent 判斷距離與檢定、Python 擲骰、敘事 Agent 說故事、前端同步更新 3D 戰場。</p>
+      <h3>3. 需要的資料</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>資料</th><th>用途</th><th>後來在哪裡實作</th></tr></thead>
+        <tbody>
+          <tr><td>5e 規則庫與怪物圖鑑</td><td>命中率、傷害公式、法術效果、怪物行為</td><td>W06–07 RAG、W10 LLM Wiki</td></tr>
+          <tr><td>戰術空間邏輯</td><td>網格距離、移動力、掩蔽判定</td><td>W05 切比雪夫距離與回合制</td></tr>
+          <tr><td>戰局記憶</td><td>回合數、敵人血量、過往劇情</td><td>期末 <code>GameState</code> 與後端狀態</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="iter" aria-labelledby="iter-h">
+  <div class="sec">
+    <header><h2 id="iter-h"><span class="num">LOOKING BACK</span>回頭看這份構想書<span class="sub">哪些做到了、哪些改變了。</span></h2></header>
+    <div>
+      <ol class="iter">
+        <li data-v="✓" class="ok"><b>做到：自動擲骰與公開算式</b><p>W08 的工具呼叫 Agent 讓擲骰真的由程式完成，敘事模型不能改數字；期末加上數字稽核，敘事裡的數字和骰子結果不一致就退回重寫。</p></li>
+        <li data-v="✓" class="ok"><b>做到：戰場空間</b><p>W05 用 Three.js 做出等距視角的 3D 戰棋桌，1 格 = 5 呎，距離超過 1 格不能近戰。</p></li>
+        <li data-v="↻"><b>改變：不再讓 LLM 自由當 DM</b><p>構想書假設 AI 可以全權主持。W05 實測發現純對話很容易出現幻覺和邏輯崩潰，所以改成「固定劇本＋狀態機＋AI 只負責理解與敘事」，這是整學期最重要的一次轉向。</p></li>
+        <li data-v="…"><b>還沒做到：語音輸入</b><p>目前只有文字輸入，留到之後。</p></li>
+      </ol>
+      {{ slot("weeks/w03/img/cover.webp", "16/9", "章節插畫：找不到 DM 的玩家", "同首頁章節卡封面") }}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,28 @@
+{
+ "layers": [
+  {
+   "in": 784,
+   "out": 128,
+   "scale": 0.004375120159238577,
+   "w_offset": 0,
+   "b_offset": 100352,
+   "activation": "relu"
+  },
+  {
+   "in": 128,
+   "out": 64,
+   "scale": 0.004399353638291359,
+   "w_offset": 100864,
+   "b_offset": 109056,
+   "activation": "relu"
+  },
+  {
+   "in": 64,
+   "out": 10,
+   "scale": 0.00501024117693305,
+   "w_offset": 109312,
+   "b_offset": 109952,
+   "activation": "softmax"
+  }
+ ]
+}

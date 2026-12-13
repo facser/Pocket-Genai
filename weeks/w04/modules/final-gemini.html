@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>《柏德之門的遺產》Gemini 3.5 Flash-Lite 版｜Pocket DM 法典</title>
+<meta name="description" content="結構化 prompt 下 Gemini 寫出的完整團本。">
+<meta property="og:title" content="《柏德之門的遺產》Gemini 3.5 Flash-Lite 版｜Pocket DM 法典">
+<meta property="og:description" content="結構化 prompt 下 Gemini 寫出的完整團本。">
+<meta name="theme-color" content="#0F1424">
+<link rel="icon" href="../../../assets/d20.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body style="--c:var(--crimson)">
+<nav class="bar" aria-label="主導覽列">
+  <a class="mark" href="../../../index.html"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#A8761C" stroke-width="2.6" stroke-linejoin="round"><path d="M32 3 57 17.5v29L32 61 7 46.5v-29Z" fill="#0F1424"/><path d="M32 3 19.5 24h25ZM19.5 24 7 17.5M44.5 24 57 17.5M19.5 24 32 45l12.5-21M32 45 7 46.5M32 45l25 1.5M32 45v16M19.5 24 7 46.5M44.5 24 57 46.5" stroke="#F2B544"/></svg>
+Pocket DM 法典</a>
+  <div class="links">
+    <a href="../../../index.html#chapters">十一個章節</a>
+    <a href="../../../index.html#path">主線</a>
+    <a href="../../../final/index.html">期末 Pocket DM</a>
+    <a href="../../../cast/index.html">角色設定</a>
+    <a href="../../../index.html#about">關於</a>
+  </div>
+  <a class="gh" href="https://github.com/facser/genai-portfolio" aria-label="GitHub 原始碼"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>GitHub</a>
+</nav>
+
+<main>
+<section class="stage" style="padding-bottom:20px">
+  <span class="kicker"><i></i>第 04 週・團本</span>
+  <h1 style="font-size:clamp(28px,3.2vw,42px)">《柏德之門的遺產》Gemini 3.5 Flash-Lite 版</h1>
+  <p class="lede">結構化 prompt 下 Gemini 寫出的完整團本。</p>
+  <div class="cta">
+    <a class="btn" href="../../../weeks/w04/index.html">← 回到章節</a>
+    <a class="btn" href="https://github.com/facser/genai-portfolio/blob/main/weeks/w04/modules/final-gemini.md"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>Markdown 原檔</a>
+    <button class="btn" type="button" onclick="print()">列印成冒險手冊</button>
+  </div>
+</section>
+<section class="band" style="padding-top:20px">
+  <article class="doc">
+<h2>冒險劇本：《柏德之門的遺產》</h2>
+<blockquote>
+<p><strong>冒險資訊概覽</strong></p>
+<ul>
+<li><strong>玩家人數/等級：</strong> 4名 1 級新手冒險者</li>
+<li><strong>預計遊玩時間：</strong> 2 - 4 小時</li>
+<li><strong>遊戲調性：</strong> 輕鬆喜劇、輕度解謎、新手教學戰鬥</li>
+<li><strong>主要背景：</strong> 柏德之門下城區·廢棄的范德米爾修道院</li>
+<li><strong>任務目標：</strong> 調查修道院鬧鬼事件（主要），尋找家族傳承神器（隱藏）</li>
+</ul>
+</blockquote>
+<h2>劇情背景與前言</h2>
+<p>柏德之門冒險者工會的布告欄上貼著一張賞金布告：上城區的名門范德米爾家族（House Vandermire）以 <strong>20 gp</strong> 的報酬，委託冒險者前往下城區一座廢棄的家族修道院「祛除惡靈」。</p>
+<h3>貴族家族簡介（DM 參考資訊）</h3>
+<ul>
+<li><strong>范德米爾家族（House Vandermire）：</strong> 早期靠著下城區的古董貿易與黑市走私發跡。</li>
+<li><strong>家徽：</strong> <strong>「口含黃金鑰匙的展翅青銅貓頭鷹」</strong>（象徵智慧、財富與守護秘密）。</li>
+<li><strong>先祖傳奇：</strong> 先祖艾德溫·范德米爾晚年改邪歸正，曾遠赴九層地獄邊緣冒險，帶回帶有聖光與地獄火雙重特質的魔法戰錘《破曉者的誓言》。家族後來興建此修道院用以封印並壓制戰錘的魔鬼低語，但隨著家族將重心轉回上城區，修道院便逐漸廢棄。</li>
+<li><strong>現狀：</strong> 最近修道院傳出怪聲與騷動，實際上是一群低階魔鬼打破了外圍結界侵入內部，並把這裡當成了破壞與塗鴉的遊戲場。</li>
+</ul>
+<h2>第一區：緩衝入口（大廳）</h2>
+<h3>環境描述（DM 讀誦文字）</h3>
+<blockquote>
+<p><strong>【DM 朗讀】</strong>
+你們推開了那扇沉重且半掩的橡木大門，伴隨著刺耳的嘎吱聲，踏入了范德米爾修道院的大廳。
+這裡空氣悶熱，帶著一股淡淡的硫磺味與……焦糖味？大廳內陳設凌亂，原本莊嚴的聖水池被潑滿了紅色墨水，牆上的貓頭鷹壁畫被塗上了滑稽的大鬍子與死魚眼。地地上滿是縱橫交錯的小巧雙趾腳印與爪痕。</p>
+</blockquote>
+<h3>區域機制與檢定</h3>
+<ul>
+<li><strong>腳印與混亂調查（智力 - 調查 或 智慧 - 察覺，DC 10）：</strong><ul>
+<li><strong>成功：</strong> 冒險者注意到這些腳印非常小，抓痕雖然密密麻麻但都很淺。地上甚至有被咬了一口的焦黑餅乾。這顯然不是什麼強大怨靈或恐怖惡魔，更像是一群過動、愛惡作劇的小怪獸在辦派對。</li>
+<li><strong>失敗：</strong> 冒險者只覺得這裡被搞得亂七八糟，硫磺味讓鼻腔有點發癢。</li>
+</ul>
+</li>
+<li><strong>家徽壁畫（智力 - 歷史，DC 10）：</strong><ul>
+<li><strong>成功：</strong> 認出牆上被塗鴉的壁畫正正是范德米爾家族的家徽：<strong>「口含黃金鑰匙的展翅青銅貓頭鷹」</strong>。</li>
+<li><strong>失敗：</strong> 只覺得這隻貓頭鷹叼著鑰匙的樣子看起來挺有錢的。</li>
+</ul>
+</li>
+</ul>
+<h2>第二區：探索與解謎（修道院圖書館/檔案室）</h2>
+<h3>環境描述（DM 讀誦文字）</h3>
+<blockquote>
+<p><strong>【DM 朗讀】</strong>
+走過大廳後，你們來到了一間充滿木製書架與閱讀桌的圖書館。這裡同樣沒能倖免於難，無數書籍被撕碎拋撒在地，排成了一條歪歪斜斜的紙屑道路。
+在房間中央，一個泛著半透明微光的幽靈老人正坐在摔斷腿的椅子上發呆。看到你們進來，他嘆了一口氣，揉了揉額頭。</p>
+</blockquote>
+<h3>NPC 互動：殘存執念的幽靈院長（修士奧斯華）</h3>
+<ul>
+<li><strong>角色性格：</strong> 說話慢條斯理、有點嘮叨，對這群闖入的小魔鬼感到無奈而非恐懼。</li>
+<li><strong>關鍵對話資訊：</strong><ol>
+<li><strong>介紹家族：</strong> 「老夫是這裡的前院長奧斯華……唉，范德米爾家族早期靠黑市起家，但先祖艾德溫大人後來成為了偉大的聖武士。他在九層地獄鍛造了《破曉者的誓言》，並建了這座修道院來淨化戰錘上的魔鬼氣息。」</li>
+<li><strong>提示解謎與家徽：</strong> 「小魔鬼們不知道戰錘藏在密室裡。艾德溫大人常說：<strong>『智慧的貓頭鷹將鑰匙轉向光明的方向，財富與力量才會顯現。』</strong> 請幫幫老夫，把戰錘找出來，把那些討厭的魔鬼趕出去吧！」</li>
+</ol>
+</li>
+</ul>
+<pre><code>      [圖書館解謎示意圖]
+ 
+
+       ┌───────────────┐
+       │   貓頭鷹雕像   │  (鑰匙口)
+       │    (North)    │
+       └───────┬───────┘
+               │
+   ┌───────────┼───────────┐
+ (西/黑暗)     │        (東/光明的方向)
+  West         │         East  &lt;-- 正確旋轉方向！
+               │
+       ┌───────┴───────┐
+       │   隱藏壁櫥   │  (喀噠！開啟)
+       └───────────────┘
+</code></pre>
+<h3>解謎機制：貓頭鷹雕像與鑰匙</h3>
+<ul>
+<li><strong>機關描述：</strong> 在檔案室深處有一座青銅貓頭鷹雕像，其喙部叼著一把可以旋轉的黃金鑰匙。</li>
+<li><strong>解謎方法：</strong> 根據院長的提示「將鑰匙轉向光明的方向」，將鑰匙從初始方向向東邊（代表旭日東升/光明）旋轉90度。</li>
+<li><strong>檢定提示（可選）：</strong> 若玩家卡關，可進行 <strong>智力 - 宗教/奧秘（DC 10）</strong> 檢定，提示「光明在東方，地獄黑暗在西方」。</li>
+<li><strong>解謎結果：</strong> 伴隨「喀噠」一聲，後方的石壁打開，露出了隱藏壁櫥！</li>
+</ul>
+<h3>隱藏裝備：綠色品質戰錘《破曉者的誓言》</h3>
+<blockquote>
+<p><strong>《破曉者的誓言》（Oath of the Dawnbringer）</strong></p>
+<ul>
+<li><strong>裝備類別：</strong> 戰錘（Warhammer），精良（Uncommon / 綠色品質）</li>
+<li><strong>基礎屬性：</strong> 1d8 (單手) / 1d10 (雙手) 鈍擊傷害，攻擊與傷害擲骰獲得 <strong>+1 加成</strong>。</li>
+<li><strong>區域場地 Buff（僅在修道院內生效）：</strong><ol>
+<li><strong>破魔聖光：</strong> 戰錘發出 10 呎明亮光照。持用者與 10 呎內的盟友<strong>免疫魔鬼的恐懼效果</strong>。</li>
+<li><strong>地獄剋星：</strong> 對魔鬼類生物造成的傷害額外增加 <strong>1d4 點光輝傷害</strong>。</li>
+</ol>
+</li>
+</ul>
+</blockquote>
+<h2>第三區：遭遇與戰鬥（修士宿舍/狹窄走廊）</h2>
+<h3>環境描述（DM 讀誦文字）</h3>
+<blockquote>
+<p><strong>【DM 朗讀】</strong>
+通往地下聖所的走廊狹窄而陰暗，兩側是倒塌的木櫃與翻倒的床架。
+突然，走廊前方傳來尖銳的嘲笑聲！兩隻皮膚紅通通、長著小角與蝠翼的低階魔鬼正將倒下的書架當作滑板玩耍，看到你們後，牠們尖叫著衝了過來！</p>
+</blockquote>
+<pre><code>走廊地形圖（狹窄戰場）：
+[冒險者] ── (翻倒的木櫃: 半掩蔽 +2 AC) ── [小劣魔 A] ── [小劣魔 B]
+</code></pre>
+<h3>遭遇配置（適合 4 名 1 級玩家）</h3>
+<ul>
+<li><strong>敵方陣容：</strong> 2 隻 <strong>弱化版小劣魔（Lemure / 改良為小惡魔雜兵）</strong>。<ul>
+<li><strong>HP：</strong> 8 每隻 / <strong>AC：</strong> 11</li>
+<li><strong>攻擊：</strong> 爪擊 +3 命中，造成 1d4+1 斬擊傷害。</li>
+</ul>
+</li>
+<li><strong>戰術與地形教學（新手教學戰）：</strong><ul>
+<li><strong>掩蔽機制（Cover）：</strong> 走廊上有翻倒的木櫃。DM 應主動提示玩家：「站在木櫃後方可以獲得<strong>半掩蔽（Half Cover）</strong>，使你的 AC 與敏捷豁免獲得 <strong>+2 加成</strong>。」</li>
+<li><strong>戰鬥目標：</strong> 讓玩家熟悉 5e 的行動（Action）、附贈行動（Bonus Action）與移動（Movement）概念。</li>
+</ul>
+</li>
+</ul>
+<h2>第四區：頭目決戰（地下聖所/祭壇）</h2>
+<h3>環境描述（DM 讀誦文字）</h3>
+<blockquote>
+<p><strong>【DM 朗讀】</strong>
+你們踏入了地下聖所。這座宏偉的大廳中央有一座殘破的石質祭壇，祭壇正冒著紫色與紅色的邪惡光芒。
+祭壇上方，一隻長著小尾巴、手持微型三叉戟的低階魔鬼首領「巴爾薩澤」正踩在祭壇上狂笑。周圍高處的石階上，還蹲著一隻小魔鬼為牠加油打氣！
+「凡人！你們太慢了！這座祭壇很快就會把九層地獄的大門打開——雖然我只學會了召喚更多的焦糖餅乾，但那也很厲害！」</p>
+</blockquote>
+<pre><code>地下聖所地圖：
+               [高台石階: 高地優勢 (+1 命中 / Advantage)]
+                               │
+[冒險者入口] ───────────► [召喚祭壇 (頭目: 巴爾薩澤)] ◄─── (玩家可用戰錘砸毀)
+</code></pre>
+<h3>遭遇配置</h3>
+<ol>
+<li><strong>頭目：魔鬼首領「巴爾薩澤」（弱化版 Imp / 小魔鬼）：</strong><ul>
+<li><strong>HP：</strong> 18 / <strong>AC：</strong> 13</li>
+<li><strong>近戰攻擊：</strong> 微型三叉戟 +4 命中，造成 1d6+2 穿刺傷害。</li>
+</ul>
+</li>
+<li><strong>雜兵：1 隻 小劣魔（Lemure）：</strong><ul>
+<li><strong>HP：</strong> 10 / <strong>AC：</strong> 10，負責阻擋玩家靠近祭壇。</li>
+</ul>
+</li>
+</ol>
+<h3>頭目戰特殊環境機制</h3>
+<h4>1. 高地優勢（High Ground Advantage）</h4>
+<ul>
+<li>祭壇兩側有損壞的石階高台（高約 10 呎）。遠程職業（如巡林客、遊俠、法師）若移動至高台上射擊，對低處目標的攻擊擲骰獲得<strong>優勢（Advantage，擲兩次取高值）</strong>。</li>
+</ul>
+<h4>2. 召喚祭壇充能機制</h4>
+<ul>
+<li><strong>每回合結束時：</strong> 祭壇會發光充能（第一回合紅光、第二回合紫光）。若到達第三回合，祭壇將爆發，對所有人造成 1d6 陰暗傷害並召喚額外 1 隻小劣魔。</li>
+<li><strong>破解方式（二選一）：</strong><ul>
+<li><strong>物理破壞：</strong> 冒險者可以攻擊祭壇（AC 10，HP 12）。</li>
+<li><strong>神聖中斷（使用綠色武器）：</strong> 持有《破曉者的誓言》的玩家，可以消耗一次動作用戰錘砸向祭壇，<strong>直接瞬間淨化並破壞祭壇</strong>，同時對周圍魔鬼造成 2d6 光輝傷害！</li>
+</ul>
+</li>
+</ul>
+<h2>結局與獎勵</h2>
+<p>戰鬥結束後，祭壇破滅，殘存的魔鬼化為硫磺煙霧消散，修道院恢復了平靜。</p>
+<h3>幽靈院長的感謝</h3>
+<p>幽靈院長奧斯華再次浮現，露出欣慰的笑容：</p>
+<blockquote>
+<p><strong>【DM 朗讀】</strong>
+「太感謝你們了，勇敢的冒險者們！你們不僅淨化了這裡，還讓先祖艾德溫大人的戰錘重見天日。這把《破曉者的誓言》就贈予你們，希望你們能用它繼續在柏德之門行俠仗義！」</p>
+</blockquote>
+<h3>冒險結算與獎勵</h3>
+<ol>
+<li><strong>金幣報酬：</strong> 回到冒險者工會交差，領取范德米爾家族發放的 <strong>20 gp</strong> 獎勵。</li>
+<li><strong>隱藏道具：</strong> 玩家成功保留 <strong>《破曉者的誓言》（綠色品質戰錘）</strong>（走出修道院後，場地 Buff 消失，但仍保持 +1 戰錘屬性）。</li>
+<li><strong>經驗值/升級：</strong> 獲得足夠經驗值，全員順利升至 <strong>2 級</strong>！</li>
+</ol>
+<hr />
+
+  </article>
+</section>
+</main>
+
+
+<footer class="band foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4>Pocket DM 法典</h4>
+        <p style="margin:0">政大「文字與圖像生成原理」・2026 秋季學期<br>一學期的作業，一條主線：做出一位 AI 地下城主。</p>
+      </div>
+      <div><h4>序章</h4><ul><li><a href="../../../weeks/w01/index.html">第 01 週・優勢值多少？</a></li><li><a href="../../../weeks/w02/index.html">第 02 週・角色卡讀卡機</a></li></ul></div>
+      <div><h4>主線</h4><ul><li><a href="../../../weeks/w03/index.html">第 03 週・找不到 DM 的玩家</a></li><li><a href="../../../weeks/w04/index.html">第 04 週・三小時的冒險</a></li><li><a href="../../../weeks/w05/index.html">第 05 週・Pocket DM v0.1</a></li><li><a href="../../../weeks/w06-07/index.html">第 06–07 週・會查規則書的 DM</a></li><li><a href="../../../weeks/w08/index.html">第 08 週・真的擲骰</a></li></ul></div>
+      <div><h4>完成</h4><ul><li><a href="../../../weeks/w09/index.html">第 09 週・給 AI 的協作規範</a></li><li><a href="../../../weeks/w10/index.html">第 10 週・一顆 d20 開始的冒險</a></li><li><a href="../../../weeks/w12/index.html">第 12 週・d20 法典</a></li><li><a href="../../../final/index.html">期末專案・Pocket DM</a></li><li><a href="../../../cast/index.html">角色設定・冒險人物誌</a></li></ul></div>
+    </div>
+    <div class="fine"><p>本作品為非官方同人創作，與 Wizards of the Coast 無關，亦未經其認可。Dungeons &amp; Dragons 及《失落的凡戴爾礦坑》中的角色、地名為 Wizards of the Coast 之商標與智慧財產；規則術語引用自 SRD 5.1（CC-BY-4.0）。本站僅作課堂作品集展示、不販售。自己撰寫的文字與程式碼以 MIT 授權釋出。最後更新：2026-12-13</p></div>
+  </div>
+</footer>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>冒險人物誌：失落的凡戴爾礦坑｜Pocket DM 法典</title>
+<meta name="description" content="Pocket DM 改編自《失落的凡戴爾礦坑》：主角、說書人、第一章登場角色與怪物圖鑑的設定。">
+<meta property="og:title" content="冒險人物誌：失落的凡戴爾礦坑｜Pocket DM 法典">
+<meta property="og:description" content="Pocket DM 改編自《失落的凡戴爾礦坑》：主角、說書人、第一章登場角色與怪物圖鑑的設定。">
+<meta name="theme-color" content="#0F1424">
+<link rel="icon" href="../assets/d20.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@900&text=Pocket%20DM%E6%A0%B8%E5%BF%83%E5%85%AC%E5%BC%8F%E5%86%92%E9%9A%AA%E4%BA%BA%E7%89%A9%E8%AA%8C%EF%BC%88%E6%93%AC%E4%BA%BA%EF%BC%89&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&text=%E5%98%89%E8%95%BE%E5%85%92%E4%BF%AE%E5%A5%B3%E7%A5%9D%E7%A6%8F%E8%A1%93%E5%86%92%E9%9A%AA%E4%BA%BA%E7%89%A9%E8%AA%8C%EF%BC%88%E6%93%AC%E4%BA%BA%EF%BC%89&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cactus+Classical+Serif&text=%E9%98%BF%E5%98%89%E8%8E%8E%E5%A5%B3%E5%A6%96%E7%9A%84%E5%93%80%E8%99%9F%E5%86%92%E9%9A%AA%E4%BA%BA%E7%89%A9%E8%AA%8C%EF%BC%88%E6%93%AC%E4%BA%BA%EF%BC%89&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@900&text=%E5%93%88%E8%8E%89%E4%BA%9E%E3%83%BB%E6%A1%91%E9%A0%93%E5%B0%8D%E6%8A%97%E6%AA%A2%E5%AE%9A%E5%86%92%E9%9A%AA%E4%BA%BA%E7%89%A9%E8%AA%8C%EF%BC%88%E6%93%AC%E4%BA%BA%EF%BC%89&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+Hei+HK:wght@800&text=%E6%AF%92%E7%89%99%E6%AF%92%E6%81%AF%E5%86%92%E9%9A%AA%E4%BA%BA%E7%89%A9%E8%AA%8C%EF%BC%88%E6%93%AC%E4%BA%BA%EF%BC%89&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pirata+One&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&text=%E5%B9%B8%E9%81%8B%E5%A5%B3%E7%A5%9E%E5%A4%A7%E6%88%90%E5%8A%9F%E5%86%92%E9%9A%AA%E4%BA%BA%E7%89%A9%E8%AA%8C%EF%BC%88%E6%93%AC%E4%BA%BA%EF%BC%89&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+Sung+HK:wght@700&text=%E6%B3%95%E8%A1%93%E7%86%94%E7%88%90%E9%AD%94%E6%B3%95%E6%AD%A6%E5%99%A8%E8%A1%93%E5%86%92%E9%9A%AA%E4%BA%BA%E7%89%A9%E8%AA%8C%EF%BC%88%E6%93%AC%E4%BA%BA%EF%BC%89&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Uncial+Antiqua&display=swap">
+
+<style>
+.route{counter-reset:r}
+.route td:first-child{white-space:nowrap;font-family:var(--serif);font-weight:700}
+.route .on{color:var(--moss);font-weight:600}
+.who{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:24px;padding:20px;border:1px solid var(--line);border-radius:16px;background:rgb(255 255 255/.6);margin-bottom:18px}
+.plates .who{background:rgb(255 255 255/.04);border-color:var(--plate-line)}
+.who .slot,.who .slot-img{margin:0}
+.who h3{margin:0 0 2px;font-family:var(--serif);font-size:22px;color:var(--c)}
+.who .en{display:block;font-family:var(--latin);font-size:13px;letter-spacing:.14em;color:var(--muted);margin-bottom:10px}
+.plates .who .en{color:var(--pmuted)}
+.who dl{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:6px 14px;margin:0;font-size:14.5px;line-height:1.7}
+.who dt{color:var(--muted);font-weight:600}
+.plates .who dt{color:var(--pmuted)}
+.who dd{margin:0}
+.who .stat{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.who .stat span{font:600 12.5px/1 var(--mono);padding:6px 9px;border-radius:8px;background:var(--plate);color:var(--goldL)}
+.plates .who .stat span{background:rgb(255 255 255/.08)}
+.who .gems{display:flex;gap:6px;margin-top:12px}
+.who .gems i{width:18px;height:18px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid2 .who{grid-template-columns:minmax(0,150px) minmax(0,1fr);margin:0}
+.posters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.posters figure{margin:0}
+.posters figcaption{font-size:14px;line-height:1.6;color:var(--pmuted);padding-top:10px}
+.posters figcaption b{display:block;color:var(--pale);font-weight:500}
+.later{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.later div{font-size:13.5px;line-height:1.6}
+.later b{display:block;font-family:var(--serif);font-size:16px;margin:8px 0 2px}
+@media(max-width:899px){.who,.grid2 .who{grid-template-columns:minmax(0,1fr)}.grid2,.posters{grid-template-columns:minmax(0,1fr)}.later{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ===== 角色卡：正面立繪＋規則，背面設定；立繪之後換成 Live2D ===== */
+.tcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,30px)}
+.tc{--c:#c9a24a;perspective:1800px}
+.tc-inner{position:relative;height:100%;transition:transform .8s cubic-bezier(.2,.75,.2,1);transform-style:preserve-3d}
+.tc.flipped .tc-inner{transform:rotateY(180deg)}
+.tc-face{-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:16px;padding:14px 14px 12px;
+  background:radial-gradient(120% 55% at 50% 0%,color-mix(in srgb,var(--c) 30%,transparent),transparent 62%),linear-gradient(180deg,#141a2e,#0a0e1a);
+  border:1px solid rgb(242 181 68/.42);box-shadow:inset 0 0 0 5px #0b0f1c,inset 0 0 0 6px rgb(242 181 68/.2),0 18px 40px rgb(0 0 0/.45)}
+.tc-front{display:flex;flex-direction:column;gap:11px;height:100%}
+.tc-back{position:absolute;inset:0;transform:rotateY(180deg);display:flex;flex-direction:column;gap:12px;overflow:auto;scrollbar-width:thin;scrollbar-color:rgb(242 181 68/.4) transparent}
+.tc-head{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:1px 11px;padding:4px 6px 0}
+.tc-no{grid-row:span 2;font:700 12px/1 var(--latin);letter-spacing:.1em;color:#1b1206;background:linear-gradient(180deg,#f3d58a,#b8862f);padding:8px 7px 7px;border-radius:6px}
+.tc h3{margin:0;font:700 21px/1.25 var(--serif);color:var(--pale)}
+.tc-en{font:600 11px/1.3 var(--latin);letter-spacing:.2em;color:var(--pmuted)}
+.tc-sub{font:500 12.5px/1.4 var(--sans);letter-spacing:.04em}
+.tc-art{position:relative;aspect-ratio:3/4;border-radius:10px;overflow:hidden;border:1px solid rgb(242 181 68/.5);box-shadow:0 0 0 3px #0b0f1c,0 0 0 4px color-mix(in srgb,var(--c) 75%,transparent)}
+.tc-art .slot-img,.tc-art .slot{display:block;height:100%;margin:0;border-radius:0}
+.tc-art img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.tc:hover .tc-art img{transform:scale(1.035)}
+.tc-art::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 66%,rgb(8 10 20/.78));pointer-events:none}
+.tc-art iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;pointer-events:none;transition:opacity .6s ease;background:transparent;color-scheme:dark}
+/* 引擎頁面宣告 color-scheme:dark；iframe 也要 dark，瀏覽器才不會在底下墊不透明背景 */
+.tc-art.live iframe{opacity:1}
+.tc-badge::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:6px;vertical-align:.1em;background:var(--pmuted)}
+.tc-art.loading .tc-badge::before{background:var(--goldL);animation:tcPulse 1s ease-in-out infinite}
+.tc-art.live .tc-badge::before{background:#4ade80;box-shadow:0 0 6px #4ade80}
+@keyframes tcPulse{50%{opacity:.25}}
+.tc-badge{position:absolute;z-index:1;top:10px;right:10px;font:600 11px/1 var(--sans);padding:5px 9px;border-radius:999px;background:rgb(8 10 20/.7);border:1px solid rgb(255 255 255/.2);color:var(--pale);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.tc-chap{position:absolute;z-index:1;right:10px;bottom:11px;font:500 12px/1 var(--sans);color:var(--pale);text-shadow:0 1px 3px #000}
+.tc-type{margin:0;padding:0 4px;font-size:13.5px;line-height:1.5;color:var(--pmuted)}
+.tc-rule{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 11px;align-items:center;padding:9px 12px;border-radius:9px;background:rgb(255 255 255/.045);border:1px solid rgb(255 255 255/.08);border-left:3px solid var(--c)}
+.tc-rule svg{grid-row:span 2;width:28px;height:28px;color:var(--goldL)}
+.tc-rule b{font:700 15px/1.3 var(--serif);color:var(--goldL)}
+.tc-rule span{font-size:12.5px;line-height:1.55;color:var(--pmuted)}
+.tc-quote{margin:0;padding:0 4px;font:500 14.5px/1.7 var(--serif);color:var(--pale)}
+.tc-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 2px 0}
+.tc .gems{display:flex;gap:5px}
+.tc .gems i{width:14px;height:14px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.tc-flip,.tc-sheet{display:inline-flex;align-items:center;gap:6px;font:600 12.5px/1 var(--sans);padding:8px 12px;border-radius:8px;border:1px solid rgb(242 181 68/.45);background:rgb(242 181 68/.08);color:var(--goldL);cursor:pointer;text-decoration:none}
+.tc-flip:hover,.tc-sheet:hover{background:rgb(242 181 68/.18)}
+.tc-chips{display:flex;flex-wrap:wrap;gap:6px}
+.tc-chips span{font-size:12px;line-height:1.3;padding:5px 10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c) 70%,transparent);color:var(--pale);background:color-mix(in srgb,var(--c) 20%,transparent)}
+.tc-back dl{margin:0;display:grid;gap:10px}
+.tc-back dt{font:700 11.5px/1.4 var(--sans);letter-spacing:.16em;color:var(--goldL);margin-bottom:2px}
+.tc-back dd{margin:0;font-size:13.5px;line-height:1.72;color:#dcd5c5}
+.tc-back .tc-foot{padding-top:4px}
+.tc-sheet-fig{position:relative;display:block;margin-top:auto;border-radius:9px;overflow:hidden;border:1px solid rgb(242 181 68/.38)}
+.tc-sheet-fig img{display:block;width:100%;height:auto;aspect-ratio:760/317;object-fit:cover;transition:transform .5s}
+.tc-sheet-fig:hover img{transform:scale(1.04)}
+.tc-sheet-fig span{position:absolute;right:8px;bottom:8px;font:600 12px/1 var(--sans);padding:6px 9px;border-radius:7px;background:rgb(8 10 20/.75);color:var(--goldL);border:1px solid rgb(242 181 68/.45)}
+.tc-back .tc-foot{margin-top:0}
+.tc-src{font-size:11.5px;color:var(--pmuted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+@media(max-width:1099px){.tcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.tcards{grid-template-columns:minmax(0,1fr);max-width:430px;margin-inline:auto}}
+@media(prefers-reduced-motion:reduce){.tc-inner{transition:none}.tc:hover .tc-art img{transform:none}}
+</style>
+</head>
+<body style="--c:var(--crimson)">
+<nav class="bar" aria-label="主導覽列">
+  <a class="mark" href="../index.html"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#A8761C" stroke-width="2.6" stroke-linejoin="round"><path d="M32 3 57 17.5v29L32 61 7 46.5v-29Z" fill="#0F1424"/><path d="M32 3 19.5 24h25ZM19.5 24 7 17.5M44.5 24 57 17.5M19.5 24 32 45l12.5-21M32 45 7 46.5M32 45l25 1.5M32 45v16M19.5 24 7 46.5M44.5 24 57 46.5" stroke="#F2B544"/></svg>
+Pocket DM 法典</a>
+  <div class="links">
+    <a href="../index.html#chapters">十一個章節</a>
+    <a href="../index.html#path">主線</a>
+    <a href="../final/index.html">期末 Pocket DM</a>
+    <a href="../cast/index.html">角色設定</a>
+    <a href="../index.html#about">關於</a>
+  </div>
+  <a class="gh" href="https://github.com/facser/genai-portfolio" aria-label="GitHub 原始碼"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>GitHub</a>
+</nav>
+
+<main>
+<section class="stage" id="top">
+  <span class="kicker"><i></i>角色設定・Pocket DM 的冒險改編自《失落的凡戴爾礦坑》</span>
+  <span class="eyebrow">Dramatis Personae・Lost Mine of Phandelver</span>
+  <h1>冒險人物誌</h1>
+  <p class="lede">Pocket DM 的冒險改編自新手模組《失落的凡戴爾礦坑》。期末遊戲可以玩到<strong>第一章〈哥布林之箭〉</strong>：在凡達林的石丘旅店接下委託，走過三豬小徑的伏擊，闖進克拉格莫藏身洞救出席達。這一頁整理每位角色的設定：外觀的辨識點、個性、在遊戲裡的位置，以及他們在 W12 海報上展示的那一條規則。</p>
+  <div class="cta">
+    <a class="btn pri" href="../final/play/index.html">玩第一章</a>
+    <a class="btn" href="#cards">角色卡</a>
+    <a class="btn" href="#leads">主角與說書人</a>
+    <a class="btn" href="#bestiary">怪物圖鑑</a>
+    <a class="btn" href="../weeks/w12/index.html">W12 人物誌海報</a>
+  </div>
+  <div class="hero-art">
+    <a class="zoom slot-img " href="../cast/img/lineup.webp" data-cap="角色設定總覽"><img src="../cast/img/lineup.webp" alt="冒險人物誌角色總覽" loading="lazy" style="aspect-ratio:21/9;object-position:50% 30%;width:100%;object-fit:cover"></a>
+  </div>
+  <div class="callout warn" style="margin-top:22px"><p><b>非官方同人創作：</b>本作品與 Wizards of the Coast 無關，亦未經其認可。Dungeons &amp; Dragons 與模組中的角色、地名是 Wizards of the Coast 的商標與智慧財產；規則術語引用自 SRD 5.1（CC-BY-4.0）。角色外觀依模組文字重新設計，不臨摹官方插圖，劇情以自己的話改寫，僅作課堂作品集展示、不販售。</p></div>
+</section><section class="band plates" id="cards" aria-labelledby="cards-h">
+  <div class="wrap">
+    <div class="split">
+      <h2 id="cards-h">角色卡</h2>
+      <p>A 組六位角色。卡面是 Live2D 風格的動態立繪：會眨眼，頭髮偶爾被一陣微風吹動（做法見 <a href="../weeks/w12/index.html#live2d">第 12 週</a>）。按「翻面」看角色設定，背面可以打開完整設定圖。</p>
+    </div>
+    <div class="tcards">
+      <article class="tc" id="card-halia" style="--c:#8f2236" aria-label="角色卡：哈莉亞・桑頓">
+        <div class="tc-inner">
+          <div class="tc-face tc-front">
+            <header class="tc-head"><span class="tc-no">c03</span><h3 style="font-family:'Noto Serif TC',var(--serif);font-weight:900">哈莉亞・桑頓</h3><span class="tc-en" style="font-family:'Bodoni Moda',var(--latin);font-weight:600;font-style:normal;font-size:13.5px;letter-spacing:.1em">HALIA THORNTON</span></header>
+            <div class="tc-art" data-live2d="halia" data-region="462,0,801,1069">
+              <span class="slot-img "><img src="../cast/img/halia.webp" alt="哈莉亞・桑頓的角色立繪" loading="lazy" style="aspect-ratio:3/4;width:100%;object-fit:cover"></span>
+              <span class="tc-badge" aria-live="polite">立繪</span>
+              <span class="tc-chap">第一、二章</span>
+            </div>
+            <p class="tc-type">人類・凡達林礦工交易所會長</p>
+            <div class="tc-rule"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#A8761C" stroke-width="2.6" stroke-linejoin="round"><path d="M32 3 57 17.5v29L32 61 7 46.5v-29Z" fill="#0F1424"/><path d="M32 3 19.5 24h25ZM19.5 24 7 17.5M44.5 24 57 17.5M19.5 24 32 45l12.5-21M32 45 7 46.5M32 45l25 1.5M32 45v16M19.5 24 7 46.5M44.5 24 57 46.5" stroke="#F2B544"/></svg>
+<b>對抗檢定：欺瞞 vs 洞察</b><span>雙方各擲 d20 加上技能調整值，比大小，平手維持原狀。</span></div>
+            <p class="tc-quote">「報酬可以再談。我在意的，從來不是那幾枚金幣。」</p>
+            <footer class="tc-foot">
+              <div class="gems" aria-hidden="true"><i style="background:#6B1D2A"></i><i style="background:#C9A24A"></i><i style="background:#1A1416"></i><i style="background:#E8D9C0"></i><i style="background:#3A2A22"></i></div>
+              <button type="button" class="tc-flip">翻面看設定 ↻</button>
+            </footer>
+          </div>
+          <div class="tc-face tc-back">
+            <header class="tc-head"><span class="tc-no">c03</span><h3 style="font-family:'Noto Serif TC',var(--serif);font-weight:900">哈莉亞・桑頓</h3><span class="tc-en tc-sub">人類・凡達林礦工交易所會長</span></header>
+            <div class="tc-chips" aria-label="一眼辨識點"><span>單片眼鏡</span><span>帳本與紅蠟懸賞令</span><span>有翼黑蛇胸針</span></div>
+            <dl>
+              <div><dt>身分</dt><dd>礦工交易所的會長，暗地裡替黑網（Zhentarim）做事，打算讓交易所慢慢變成小鎮真正的掌權者。</dd></div>
+              <div><dt>個性</dt><dd>耐心的危險。對有用的人出手大方，翻臉時也毫不猶豫。</dd></div>
+              <div><dt>我們的設計</dt><dd>系列裡唯一不施法的角色，所以不用魔法光效，只用燭光和金幣反光；酒紅配金，搭在身上的紅斗篷暗示她想收編紅印幫。</dd></div>
+              <div><dt>在 Pocket DM</dt><dd>第一幕的委託人。說服 DC 12 可以把報酬從 50 談到 75 金幣；洞察 DC 13 看得出她在意的是貨，不是人。</dd></div>
+            </dl>
+            <a class="zoom tc-sheet-fig" href="img/sheet-halia.webp" data-cap="c03・哈莉亞・桑頓 完整設定圖（21:9）">
+              <img src="img/sheet-halia-s.webp" alt="哈莉亞・桑頓的完整設定圖" loading="lazy" width="760" height="317">
+              <span>完整設定圖 ⤢</span>
+            </a>
+            <footer class="tc-foot">
+              <span class="tc-src">原圖：DND角色設計／哈莉亞.png</span>
+              <button type="button" class="tc-flip">翻回正面 ↺</button>
+            </footer>
+          </div>
+        </div>
+      </article>
+      <article class="tc" id="card-garaele" style="--c:#3b6ea8" aria-label="角色卡：嘉蕾兒修女">
+        <div class="tc-inner">
+          <div class="tc-face tc-front">
+            <header class="tc-head"><span class="tc-no">c01</span><h3 style="font-family:'LXGW WenKai TC',var(--serif);font-weight:700">嘉蕾兒修女</h3><span class="tc-en" style="font-family:'Cormorant Garamond',var(--latin);font-weight:600;font-style:italic;font-size:13.5px;letter-spacing:.1em">SISTER GARAELE</span></header>
+            <div class="tc-art" data-live2d="garaele" data-region="423,0,596,794">
+              <span class="slot-img "><img src="../cast/img/garaele.webp" alt="嘉蕾兒修女的角色立繪" loading="lazy" style="aspect-ratio:3/4;width:100%;object-fit:cover"></span>
+              <span class="tc-badge" aria-live="polite">立繪</span>
+              <span class="tc-chap">第一、二章</span>
+            </div>
+            <p class="tc-type">精靈・幸運女神的牧師</p>
+            <div class="tc-rule"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#A8761C" stroke-width="2.6" stroke-linejoin="round"><path d="M32 3 57 17.5v29L32 61 7 46.5v-29Z" fill="#0F1424"/><path d="M32 3 19.5 24h25ZM19.5 24 7 17.5M44.5 24 57 17.5M19.5 24 32 45l12.5-21M32 45 7 46.5M32 45l25 1.5M32 45v16M19.5 24 7 46.5M44.5 24 57 46.5" stroke="#F2B544"/></svg>
+<b>祝福術</b><span>最多三名夥伴，攻擊檢定與豁免檢定各加 1d4，需要專注維持。</span></div>
+            <p class="tc-quote">「好運眷顧勇者！來，這瓶藥水帶著，不用跟我客氣。」</p>
+            <footer class="tc-foot">
+              <div class="gems" aria-hidden="true"><i style="background:#D8DEE6"></i><i style="background:#7DB3E0"></i><i style="background:#E8D18A"></i><i style="background:#2B3A5C"></i><i style="background:#F5F2EA"></i></div>
+              <button type="button" class="tc-flip">翻面看設定 ↻</button>
+            </footer>
+          </div>
+          <div class="tc-face tc-back">
+            <header class="tc-head"><span class="tc-no">c01</span><h3 style="font-family:'LXGW WenKai TC',var(--serif);font-weight:700">嘉蕾兒修女</h3><span class="tc-en tc-sub">精靈・幸運女神的牧師</span></header>
+            <div class="tc-chips" aria-label="一眼辨識點"><span>硬幣聖徽</span><span>前臂的繃帶</span><span>腰間一排治療藥水</span></div>
+            <dl>
+              <div><dt>身分</dt><dd>看顧凡達林幸運神殿的年輕牧師，同時是豎琴手的秘密成員。</dd></div>
+              <div><dt>個性</dt><dd>熱血、話多，傳教傳得有點用力，但心地善良，鎮上的人都喜歡她。</dd></div>
+              <div><dt>我們的設計</dt><dd>表情是「正在說服你」的熱切，不是溫柔微笑；繃帶呼應她剛帶傷回到鎮上；硬幣聖徽和藥水瓶是一眼就認得出的道具。</dd></div>
+              <div><dt>在 Pocket DM</dt><dd>石丘旅店裡塞給你一瓶治療藥水的修女。</dd></div>
+            </dl>
+            <a class="zoom tc-sheet-fig" href="img/sheet-garaele.webp" data-cap="c01・嘉蕾兒修女 完整設定圖（21:9）">
+              <img src="img/sheet-garaele-s.webp" alt="嘉蕾兒修女的完整設定圖" loading="lazy" width="760" height="317">
+              <span>完整設定圖 ⤢</span>
+            </a>
+            <footer class="tc-foot">
+              <span class="tc-src">原圖：DND角色設計／嘉蕾兒修女1.png</span>
+              <button type="button" class="tc-flip">翻回正面 ↺</button>
+            </footer>
+          </div>
+        </div>
+      </article>
+      <article class="tc" id="card-agatha" style="--c:#4f7896" aria-label="角色卡：阿嘉莎">
+        <div class="tc-inner">
+          <div class="tc-face tc-front">
+            <header class="tc-head"><span class="tc-no">c02</span><h3 style="font-family:'Cactus Classical Serif',var(--serif);font-weight:400">阿嘉莎</h3><span class="tc-en" style="font-family:'Italiana',var(--latin);font-weight:400;font-style:normal;font-size:13.5px;letter-spacing:.1em">AGATHA THE BANSHEE</span></header>
+            <div class="tc-art" data-live2d="agatha" data-region="556,0,801,1069">
+              <span class="slot-img "><img src="../cast/img/agatha.webp" alt="阿嘉莎的角色立繪" loading="lazy" style="aspect-ratio:3/4;width:100%;object-fit:cover"></span>
+              <span class="tc-badge" aria-live="polite">立繪</span>
+              <span class="tc-chap">第三章・康尼貝里</span>
+            </div>
+            <p class="tc-type">精靈女妖・收藏法術書的幽魂</p>
+            <div class="tc-rule"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#A8761C" stroke-width="2.6" stroke-linejoin="round"><path d="M32 3 57 17.5v29L32 61 7 46.5v-29Z" fill="#0F1424"/><path d="M32 3 19.5 24h25ZM19.5 24 7 17.5M44.5 24 57 17.5M19.5 24 32 45l12.5-21M32 45 7 46.5M32 45l25 1.5M32 45v16M19.5 24 7 46.5M44.5 24 57 46.5" stroke="#F2B544"/></svg>
+<b>女妖的哀號</b><span>聽得見哀號的生物要過體質豁免；失敗直接倒地，成功也要受心靈傷害。</span></div>
+            <p class="tc-quote">「帶了禮物嗎？沒有的話，就別浪費我的時間。」</p>
+            <footer class="tc-foot">
+              <div class="gems" aria-hidden="true"><i style="background:#EEF2F6"></i><i style="background:#9FC3DE"></i><i style="background:#4F7896"></i><i style="background:#C9D6E3"></i><i style="background:#2A3340"></i></div>
+              <button type="button" class="tc-flip">翻面看設定 ↻</button>
+            </footer>
+          </div>
+          <div class="tc-face tc-back">
+            <header class="tc-head"><span class="tc-no">c02</span><h3 style="font-family:'Cactus Classical Serif',var(--serif);font-weight:400">阿嘉莎</h3><span class="tc-en tc-sub">精靈女妖・收藏法術書的幽魂</span></header>
+            <div class="tc-chips" aria-label="一眼辨識點"><span>冬風與雪花</span><span>漂浮的法術書</span><span>半透明的衣襬</span></div>
+            <dl>
+              <div><dt>身分</dt><dd>住在康尼貝里附近森林的精靈女妖。生前是強大的法師，死後仍在蒐集法術書和魔法物品，用來交換情報。</dd></div>
+              <div><dt>個性</dt><dd>高傲、虛榮、喜歡被奉承；只回答帶著禮物來的人。</dd></div>
+              <div><dt>我們的設計</dt><dd>保留美麗的臉，只讓衣襬和指尖像霜一樣散開、半透明，暗示她已經死去；名字的意思是「冬風」，所以主色是霜藍，身邊飄著雪花。</dd></div>
+              <div><dt>在 Pocket DM</dt><dd>第三章規劃中：嘉蕾兒會託你帶著禮物去見她。</dd></div>
+            </dl>
+            <a class="zoom tc-sheet-fig" href="img/sheet-agatha.webp" data-cap="c02・阿嘉莎 完整設定圖（21:9）">
+              <img src="img/sheet-agatha-s.webp" alt="阿嘉莎的完整設定圖" loading="lazy" width="760" height="317">
+              <span>完整設定圖 ⤢</span>
+            </a>
+            <footer class="tc-foot">
+              <span class="tc-src">原圖：DND角色設計／阿嘉莎.png</span>
+              <button type="button" class="tc-flip">翻回正面 ↺</button>
+            </footer>
+          </div>
+        </div>
+      </article>
+      <article class="tc" id="card-venomfang" style="--c:#1f7a5c" aria-label="角色卡：毒牙（擬人）">
+        <div class="tc-inner">
+          <div class="tc-face tc-front">
+            <header class="tc-head"><span class="tc-no">c04</span><h3 style="font-family:'Chiron Hei HK',var(--serif);font-weight:800">毒牙（擬人）</h3><span class="tc-en" style="font-family:'Pirata One',var(--latin);font-weight:400;font-style:normal;font-size:13.5px;letter-spacing:.1em">VENOMFANG</span></header>
+            <div class="tc-art" data-live2d="venomfang" data-region="270,0,583,777">
+              <span class="slot-img "><img src="../cast/img/venomfang.webp" alt="毒牙（擬人）的角色立繪" loading="lazy" style="aspect-ratio:3/4;width:100%;object-fit:cover"></span>
+              <span class="tc-badge" aria-live="polite">立繪</span>
+              <span class="tc-chap">第三章・桑德樹</span>
+            </div>
+            <p class="tc-type">年輕綠龍的擬人</p>
+            <div class="tc-rule"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#A8761C" stroke-width="2.6" stroke-linejoin="round"><path d="M32 3 57 17.5v29L32 61 7 46.5v-29Z" fill="#0F1424"/><path d="M32 3 19.5 24h25ZM19.5 24 7 17.5M44.5 24 57 17.5M19.5 24 32 45l12.5-21M32 45 7 46.5M32 45l25 1.5M32 45v16M19.5 24 7 46.5M44.5 24 57 46.5" stroke="#F2B544"/></svg>
+<b>毒息</b><span>30 呎錐形毒霧，範圍內的生物要過體質豁免，成功只受一半傷害。</span></div>
+            <p class="tc-quote">「我習慣留一個活口問話。你想當那一個嗎？」</p>
+            <footer class="tc-foot">
+              <div class="gems" aria-hidden="true"><i style="background:#1F7A5C"></i><i style="background:#4FD1A5"></i><i style="background:#0F1A14"></i><i style="background:#C9A24A"></i><i style="background:#8FBF5A"></i></div>
+              <button type="button" class="tc-flip">翻面看設定 ↻</button>
+            </footer>
+          </div>
+          <div class="tc-face tc-back">
+            <header class="tc-head"><span class="tc-no">c04</span><h3 style="font-family:'Chiron Hei HK',var(--serif);font-weight:800">毒牙（擬人）</h3><span class="tc-en tc-sub">年輕綠龍的擬人</span></header>
+            <div class="tc-chips" aria-label="一眼辨識點"><span>翡翠色的鰭冠</span><span>尖牙與臉上的鱗紋</span><span>寶物堆裡的斧頭</span></div>
+            <dl>
+              <div><dt>身分</dt><dd>撕開桑德樹廢墟法師塔的塔頂、住進去的年輕綠龍。官方沒有指定性別，擬人成少女不違背設定。</dd></div>
+              <div><dt>個性</dt><dd>狡猾、愛說謊；對強者示弱，對弱者殘忍，真的受重傷就逃。</dd></div>
+              <div><dt>我們的設計</dt><dd>綠龍最明顯的特徵是從頭頂延伸到背脊的鰭冠，比龍角重要；收在背後的小翅膀、身後破掉的塔頂都照設定畫。腳邊寶物堆裡的斧頭是她收藏的附魔斧。</dd></div>
+              <div><dt>在 Pocket DM</dt><dd>第三章規劃中。</dd></div>
+            </dl>
+            <a class="zoom tc-sheet-fig" href="img/sheet-venomfang.webp" data-cap="c04・毒牙（擬人） 完整設定圖（21:9）">
+              <img src="img/sheet-venomfang-s.webp" alt="毒牙（擬人）的完整設定圖" loading="lazy" width="760" height="317">
+              <span>完整設定圖 ⤢</span>
+            </a>
+            <footer class="tc-foot">
+              <span class="tc-src">原圖：DND角色設計／毒牙（綠龍擬人）.png</span>
+              <button type="button" class="tc-flip">翻回正面 ↺</button>
+            </footer>
+          </div>
+        </div>
+      </article>
+      <article class="tc" id="card-tymora" style="--c:#3d64b8" aria-label="角色卡：幸運女神（擬人）">
+        <div class="tc-inner">
+          <div class="tc-face tc-front">
+            <header class="tc-head"><span class="tc-no">c05</span><h3 style="font-family:'Huninn',var(--serif);font-weight:400">幸運女神（擬人）</h3><span class="tc-en" style="font-family:'Cinzel Decorative',var(--latin);font-weight:700;font-style:normal;font-size:13.5px;letter-spacing:.1em">LADY LUCK</span></header>
+            <div class="tc-art" data-live2d="tymora" data-region="337,0,801,1069">
+              <span class="slot-img "><img src="../cast/img/tymora.webp" alt="幸運女神（擬人）的角色立繪" loading="lazy" style="aspect-ratio:3/4;width:100%;object-fit:cover"></span>
+              <span class="tc-badge" aria-live="polite">立繪</span>
+              <span class="tc-chap">貫穿全篇</span>
+            </div>
+            <p class="tc-type">神祇・嘉蕾兒供奉的女神</p>
+            <div class="tc-rule"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#A8761C" stroke-width="2.6" stroke-linejoin="round"><path d="M32 3 57 17.5v29L32 61 7 46.5v-29Z" fill="#0F1424"/><path d="M32 3 19.5 24h25ZM19.5 24 7 17.5M44.5 24 57 17.5M19.5 24 32 45l12.5-21M32 45 7 46.5M32 45l25 1.5M32 45v16M19.5 24 7 46.5M44.5 24 57 46.5" stroke="#F2B544"/></svg>
+<b>大成功</b><span>攻擊骰擲出 20 一定命中，而且傷害骰擲兩次。</span></div>
+            <p class="tc-quote">「好運眷顧勇者——不過這一次，算你運氣好。」</p>
+            <footer class="tc-foot">
+              <div class="gems" aria-hidden="true"><i style="background:#3D64B8"></i><i style="background:#D9DEE8"></i><i style="background:#E8C66A"></i><i style="background:#F5F5F0"></i><i style="background:#8FB4E8"></i></div>
+              <button type="button" class="tc-flip">翻面看設定 ↻</button>
+            </footer>
+          </div>
+          <div class="tc-face tc-back">
+            <header class="tc-head"><span class="tc-no">c05</span><h3 style="font-family:'Huninn',var(--serif);font-weight:400">幸運女神（擬人）</h3><span class="tc-en tc-sub">神祇・嘉蕾兒供奉的女神</span></header>
+            <div class="tc-chips" aria-label="一眼辨識點"><span>被彈出去的硬幣</span><span>額前翹起的髮絲</span><span>銀色小鳥</span></div>
+            <dl>
+              <div><dt>身分</dt><dd>掌管好運的善神，稱號之一是「閃耀鑽石骰子的女主人」，和一個用骰子說故事的系列再合拍不過。她的雙胞胎姊妹掌管厄運。</dd></div>
+              <div><dt>個性</dt><dd>開朗、好奇、愛惡作劇，不記仇，比其他神祇隨性得多。</dd></div>
+              <div><dt>我們的設計</dt><dd>照近代形象畫成白銀長髮、額前一撮頑皮髮絲、細金冠、藍袍鑲銀邊；她最愛拿硬幣當飛鏢，所以硬幣改成「正在被彈出去」；銀色小鳥是她顯現的象徵。</dd></div>
+              <div><dt>在 Pocket DM</dt><dd>遊戲裡骰出 20 時跳出的「大成功」，就是她的領域。</dd></div>
+            </dl>
+            <a class="zoom tc-sheet-fig" href="img/sheet-tymora.webp" data-cap="c05・幸運女神（擬人） 完整設定圖（21:9）">
+              <img src="img/sheet-tymora-s.webp" alt="幸運女神（擬人）的完整設定圖" loading="lazy" width="760" height="317">
+              <span>完整設定圖 ⤢</span>
+            </a>
+            <footer class="tc-foot">
+              <span class="tc-src">原圖：DND角色設計／幸運女神擬人.png</span>
+              <button type="button" class="tc-flip">翻回正面 ↺</button>
+            </footer>
+          </div>
+        </div>
+      </article>
+      <article class="tc" id="card-forge" style="--c:#2c8f86" aria-label="角色卡：法術熔爐（擬人）">
+        <div class="tc-inner">
+          <div class="tc-face tc-front">
+            <header class="tc-head"><span class="tc-no">c06</span><h3 style="font-family:'Chiron Sung HK',var(--serif);font-weight:700">法術熔爐（擬人）</h3><span class="tc-en" style="font-family:'Uncial Antiqua',var(--latin);font-weight:400;font-style:normal;font-size:13.5px;letter-spacing:.1em">FORGE OF SPELLS</span></header>
+            <div class="tc-art" data-live2d="forge" data-region="361,0,801,1069">
+              <span class="slot-img "><img src="../cast/img/forge.webp" alt="法術熔爐（擬人）的角色立繪" loading="lazy" style="aspect-ratio:3/4;width:100%;object-fit:cover"></span>
+              <span class="tc-badge" aria-live="polite">立繪</span>
+              <span class="tc-chap">第四章・迴音洞窟</span>
+            </div>
+            <p class="tc-type">迴音洞窟深處的古代魔法熔爐</p>
+            <div class="tc-rule"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#A8761C" stroke-width="2.6" stroke-linejoin="round"><path d="M32 3 57 17.5v29L32 61 7 46.5v-29Z" fill="#0F1424"/><path d="M32 3 19.5 24h25ZM19.5 24 7 17.5M44.5 24 57 17.5M19.5 24 32 45l12.5-21M32 45 7 46.5M32 45l25 1.5M32 45v16M19.5 24 7 46.5M44.5 24 57 46.5" stroke="#F2B544"/></svg>
+<b>魔法武器術</b><span>碰觸一把普通武器，讓它暫時變成 +1 魔法武器。</span></div>
+            <p class="tc-quote">「火還沒熄……把劍拿來，我還能再點亮一次。」</p>
+            <footer class="tc-foot">
+              <div class="gems" aria-hidden="true"><i style="background:#2C8F86"></i><i style="background:#6FE3C8"></i><i style="background:#B5662E"></i><i style="background:#2A2420"></i><i style="background:#D9502A"></i></div>
+              <button type="button" class="tc-flip">翻面看設定 ↻</button>
+            </footer>
+          </div>
+          <div class="tc-face tc-back">
+            <header class="tc-head"><span class="tc-no">c06</span><h3 style="font-family:'Chiron Sung HK',var(--serif);font-weight:700">法術熔爐（擬人）</h3><span class="tc-en tc-sub">迴音洞窟深處的古代魔法熔爐</span></header>
+            <div class="tc-chips" aria-label="一眼辨識點"><span>將熄的綠焰長髮</span><span>捧在手中的火盆</span><span>肩上的單眼小守護者</span></div>
+            <dl>
+              <div><dt>身分</dt><dd>九百多年前由矮人、地侏工匠和人類法師一起打造的魔法鍛造間。礦坑被獸人攻陷後魔力衰退，只剩暫時附魔的力量。</dd></div>
+              <div><dt>個性</dt><dd>沉靜、寂寞；輝煌過，如今只剩殘火。</dd></div>
+              <div><dt>我們的設計</dt><dd>頭髮是末端稀薄、快要熄滅的綠焰，護甲帶著燒焦的痕跡；手中捧著設定裡的火盆；肩上躲著一隻小小的單眼守護者，陪了她好幾百年。</dd></div>
+              <div><dt>在 Pocket DM</dt><dd>第四章的終點。遊戲裡那把凡戴爾符文長劍上的三族符文，出自打造她的同一份盟約。</dd></div>
+            </dl>
+            <a class="zoom tc-sheet-fig" href="img/sheet-forge.webp" data-cap="c06・法術熔爐（擬人） 完整設定圖（21:9）">
+              <img src="img/sheet-forge-s.webp" alt="法術熔爐（擬人）的完整設定圖" loading="lazy" width="760" height="317">
+              <span>完整設定圖 ⤢</span>
+            </a>
+            <footer class="tc-foot">
+              <span class="tc-src">原圖：DND角色設計／法術熔爐擬人.png</span>
+              <button type="button" class="tc-flip">翻回正面 ↺</button>
+            </footer>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+<script>
+  // 角色卡翻面：看不到的那一面設為 inert，鍵盤與讀屏軟體只會讀到朝向你的那一面
+  document.querySelectorAll('.tc').forEach(card => {
+    const front = card.querySelector('.tc-front'), back = card.querySelector('.tc-back');
+    const set = flipped => {
+      card.classList.toggle('flipped', flipped);
+      front.inert = flipped; back.inert = !flipped;
+      front.setAttribute('aria-hidden', String(flipped)); back.setAttribute('aria-hidden', String(!flipped));
+    };
+    set(false);
+    card.querySelectorAll('.tc-flip').forEach(b => b.addEventListener('click', () => {
+      Live2DCards.visible(card);
+      set(!card.classList.contains('flipped'));
+      (card.classList.contains('flipped') ? back : front).querySelector('.tc-flip').focus({ preventScroll: true });
+    }));
+  });
+
+  // 角色卡 Live2D：卡片進入畫面就自動載入並循環播放（一次只載一個，模型每個 3～8 MB），離開畫面或翻到背面就暫停。
+  // 載入前與失敗時都保留靜態立繪。直接開檔（file://）時每個檔案是不透明來源，訊息改用 '*' 並比對 iframe 本身。
+  const Live2DCards = (() => {
+    const ENGINE = '../live2d/engine/index.html';
+    const FILE = location.protocol === 'file:', TARGET = FILE ? '*' : location.origin;
+    const queue = [], seen = new Set();
+    let busy = false;
+    const badge = (art, t) => (art.querySelector('.tc-badge').textContent = t);
+    const post = (art, msg) => art.querySelector('iframe')?.contentWindow?.postMessage(msg, TARGET);
+    function next() {
+      if (busy || !queue.length) return;
+      const art = queue.shift(); busy = true;
+      art.classList.add('loading'); badge(art, 'Live2D 載入中');
+      const f = document.createElement('iframe');
+      f.title = art.closest('.tc').querySelector('h3').textContent + ' 的 Live2D 動態立繪';
+      f.tabIndex = -1; f.setAttribute('aria-hidden', 'true'); f.loading = 'eager';
+      f.src = `${ENGINE}?obs=1&model=models/${art.dataset.live2d}.psd&region=${art.dataset.region}`;
+      const done = ok => {
+        if (art.dataset.state) return;
+        art.dataset.state = ok ? 'live' : 'error';
+        art.classList.remove('loading'); art.classList.toggle('live', ok);
+        badge(art, ok ? 'Live2D' : '立繪');
+        if (!ok) f.remove(); else {
+          refresh(art);
+          // 換成去掉角色的背景，頭髮飄開時不會露出原圖上的角色
+          const im = art.querySelector('.slot-img img');
+          if (im) setTimeout(() => (im.src = im.getAttribute('src').replace(/\.webp$/, '-bg.webp')), 700);   // 等動態淡入完成再換
+        }
+        busy = false; next();
+      };
+      art._done = done;
+      setTimeout(() => done(false), 45000);
+      art.appendChild(f);
+    }
+    addEventListener('message', e => {
+      if ((!FILE && e.origin !== location.origin) || e.data?.type !== 'd20-rig') return;
+      const art = [...document.querySelectorAll('.tc-art')].find(a => a.querySelector('iframe')?.contentWindow === e.source);
+      art?._done?.(e.data.state === 'ready');
+    });
+    function want(art) { if (!seen.has(art)) { seen.add(art); queue.push(art); next(); } }
+    const onScreen = new Map();
+    function refresh(art) {
+      const card = art.closest('.tc');
+      post(art, { type: 'd20-pause', paused: !onScreen.get(art) || card.classList.contains('flipped') });
+    }
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      const art = e.target; onScreen.set(art, e.isIntersecting);
+      if (e.isIntersecting) want(art);
+      refresh(art);
+    }), { threshold: 0.25 });
+    document.querySelectorAll('.tc-art[data-live2d]').forEach(art => {
+      if (!art.dataset.region || !window.WebGLRenderingContext) return;
+      io.observe(art);
+    });
+    return { visible: card => { const art = card.querySelector('.tc-art'); if (art) setTimeout(() => refresh(art), 0); } };
+  })();
+</script>
+
+<section class="band" id="route" aria-labelledby="route-h">
+  <div class="sec">
+    <header><h2 id="route-h"><span class="num">ROUTE</span>四章冒險，第一章可以玩<span class="sub">角色依出場章節排列。</span></h2></header>
+    <div>
+      <div class="tbl route"><table>
+        <thead><tr><th>章節</th><th>舞台</th><th>發生什麼</th><th>登場角色</th><th>Pocket DM</th></tr></thead>
+        <tbody>
+          <tr><td>一・哥布林之箭</td><td>凡達林、三豬小徑、克拉格莫藏身洞</td><td>委託人要找的矮人剛德倫失蹤，路上只剩插滿黑羽箭的死馬；沿著哥布林的足跡找到藏身洞</td><td>艾登、哈莉亞、托布倫、嘉蕾兒、席達、克拉格</td><td class="on">✅ 可遊玩</td></tr>
+          <tr><td>二・凡達林</td><td>礦業小鎮凡達林</td><td>紅印幫在鎮上作威作福，幕後是自稱「玻璃杖」的法師</td><td>哈莉亞、嘉蕾兒、玻璃杖</td><td>規劃中</td></tr>
+          <tr><td>三・蜘蛛網</td><td>桑德樹廢墟、康尼貝里、克拉格莫城堡</td><td>追查被擄的剛德倫與「黑蜘蛛」；荒野裡有綠龍與女妖</td><td>毒牙、阿嘉莎、葛洛王、哈曼</td><td>規劃中</td></tr>
+          <tr><td>四・迴音洞窟</td><td>失落的凡戴爾礦坑</td><td>深入傳說中的礦坑，爭奪古老的法術熔爐</td><td>黑蜘蛛、法術熔爐</td><td>規劃中</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+<section class="band plates" id="leads" aria-labelledby="leads-h">
+  <div class="wrap">
+    <div class="split">
+      <h2 id="leads-h">主角與說書人</h2>
+      <p>玩家操作艾登；Pocket DM 不屬於冒險裡的任何陣營，是把故事講給你聽的人。</p>
+    </div>
+    <article class="who" style="--c:var(--crimsonL)">
+      <a class="zoom slot-img " href="../weeks/w12/img/char-aiden.webp" data-cap="艾登・瓦倫 角色設定圖"><img src="../weeks/w12/img/char-aiden.webp" alt="艾登・瓦倫 角色設定圖" loading="lazy" style="aspect-ratio:3/4;width:100%;object-fit:cover"></a>
+      <div>
+        <h3>艾登・瓦倫</h3><span class="en">AIDEN・PLAYER CHARACTER</span>
+        <dl>
+          <dt>身分</dt><dd>人類戰士，1 級。玩家在遊戲裡操作的角色。</dd>
+          <dt>辨識點</dt><dd>深棕短髮、側邊剃短、左眉一道細疤；鋼灰板甲胸口有金色 d20 紋章；<strong>奧術紅短披風只蓋左肩</strong>；長劍與紅底金邊的 d20 圓盾。</dd>
+          <dt>個性</dt><dd>直來直往、說到做到，不擅長講價，比較擅長把門撞開。</dd>
+          <dt>在遊戲中</dt><dd>從石丘旅店出發。拿到剛德倫的符文長劍後，命中與傷害各 +1。</dd>
+          <dt>對應規則</dt><dd>優勢與劣勢（W12 作品）</dd>
+        </dl>
+        <div class="stat"><span>HP 12</span><span>AC 16</span><span>力 16</span><span>敏 14</span><span>體 14</span><span>智 10</span><span>感 12</span><span>魅 10</span><span>熟練：運動・察覺・威嚇・求生</span></div>
+        <div class="gems"><i style="background:#9F1239"></i><i style="background:#8A93A3"></i><i style="background:#D4A017"></i><i style="background:#16131A"></i><i style="background:#EDE6D6"></i></div>
+      </div>
+    </article>
+    <article class="who" style="--c:var(--azureL)">
+      <a class="zoom slot-img " href="../weeks/w12/img/char-pocket-dm.webp" data-cap="Pocket DM 角色設定圖"><img src="../weeks/w12/img/char-pocket-dm.webp" alt="Pocket DM 角色設定圖" loading="lazy" style="aspect-ratio:3/4;width:100%;object-fit:cover"></a>
+      <div>
+        <h3>Pocket DM</h3><span class="en">THE STORYTELLER</span>
+        <dl>
+          <dt>身分</dt><dd>AI 地下城主的擬人，整份作品集的吉祥物。</dd>
+          <dt>辨識點</dt><dd>銀白漸層琥珀金的長髮、左側麻花辮；<strong>右眼瞳孔有金色二十面體圖紋</strong>；午夜藍短斗篷內襯星圖，手抱發光的戰役手札。</dd>
+          <dt>個性</dt><dd>自信、有點得意；骰子結果一個數字都不肯改。</dd>
+          <dt>在遊戲中</dt><dd>敘事框的旁白。規劃 Agent 拆檢定、Python 擲骰，她只負責把結果說成故事。</dd>
+          <dt>對應規則</dt><dd>核心公式：d20 ＋ 調整值 ≥ DC（W12 系列封面）</dd>
+        </dl>
+        <div class="gems"><i style="background:#1E2A5A"></i><i style="background:#D4A84B"></i><i style="background:#F2EBDD"></i><i style="background:#16131A"></i><i style="background:#6FC3C9"></i></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="band" id="phandalin" aria-labelledby="phandalin-h">
+  <div class="sec">
+    <header><h2 id="phandalin-h"><span class="num">CHAPTER I</span>第一章登場角色<span class="sub">官方設定決定身分與關係；臉、服裝和配色是我們的設計。</span></h2></header>
+    <div>
+      <article class="who" style="--c:var(--crimson)">
+        <a class="zoom slot-img " href="../cast/img/halia.webp" data-cap="哈莉亞・桑頓 角色設定圖"><img src="../cast/img/halia.webp" alt="哈莉亞・桑頓 角色設定圖" loading="lazy" style="aspect-ratio:3/4;width:100%;object-fit:cover"></a>
+        <div>
+          <h3>哈莉亞・桑頓</h3><span class="en">HALIA THORNTON</span>
+          <dl>
+            <dt>身分</dt><dd>人類，凡達林礦工交易所的會長；暗地裡替一個商會網絡做事，想慢慢把小鎮握在手裡。</dd>
+            <dt>辨識點</dt><dd>酒紅高領長袍、黑髮盤成髮髻、單片眼鏡；帳本裡夾著一張蓋紅蠟的懸賞令；喉間別著有翼黑蛇胸針。</dd>
+            <dt>個性</dt><dd>耐心的危險。對有用的人很大方，背叛起來也毫不猶豫。</dd>
+            <dt>在遊戲中</dt><dd>第一幕的委託人：出 50 金幣請你沿三豬小徑找回剛德倫的補給。<b>說服 DC 12</b> 可以把報酬談到 75；<b>洞察 DC 13</b> 看得出她在意的是貨，不是人。</dd>
+            <dt>對應規則</dt><dd>對抗檢定：欺瞞 vs 洞察（W12 作品 c03）</dd>
+          </dl>
+          <div class="gems"><i style="background:#6B1D2A"></i><i style="background:#C9A24A"></i><i style="background:#1A1416"></i><i style="background:#E8D9C0"></i><i style="background:#3A2A22"></i></div>
+        </div>
+      </article>
+      <article class="who" style="--c:var(--azure)">
+        <a class="zoom slot-img " href="../cast/img/garaele.webp" data-cap="嘉蕾兒修女 角色設定圖"><img src="../cast/img/garaele.webp" alt="嘉蕾兒修女 角色設定圖" loading="lazy" style="aspect-ratio:3/4;width:100%;object-fit:cover"></a>
+        <div>
+          <h3>嘉蕾兒修女</h3><span class="en">SISTER GARAELE</span>
+          <dl>
+            <dt>身分</dt><dd>精靈牧師，看顧凡達林的幸運女神神殿；也是秘密組織的成員。</dd>
+            <dt>辨識點</dt><dd>淡金色編辮長髮、精靈尖耳；白銀祭司袍配天藍內襯；胸前的硬幣聖徽；<strong>前臂纏著繃帶</strong>；腰間一排治療藥水小瓶。</dd>
+            <dt>個性</dt><dd>熱血、話多、傳教傳得有點用力過度，但本性善良，鎮上的人都喜歡她。</dd>
+            <dt>在遊戲中</dt><dd>你接下委託時，她塞給你一瓶治療藥水，祝你好運。</dd>
+            <dt>對應規則</dt><dd>祝福術：攻擊與豁免加 1d4（W12 作品 c01）</dd>
+          </dl>
+          <div class="gems"><i style="background:#D8DEE6"></i><i style="background:#7DB3E0"></i><i style="background:#E8D18A"></i><i style="background:#2B3A5C"></i><i style="background:#F5F2EA"></i></div>
+        </div>
+      </article>
+      <div class="grid2">
+        <article class="who" style="--c:var(--gold)">
+          <a class="zoom slot-img " href="../cast/img/toblen.webp" data-cap="托布倫・石丘 角色設定圖"><img src="../cast/img/toblen.webp" alt="托布倫・石丘 角色設定圖" loading="lazy" style="aspect-ratio:3/4;width:100%;object-fit:cover"></a>
+          <div>
+            <h3>托布倫・石丘</h3><span class="en">TOBLEN STONEHILL</span>
+            <dl>
+              <dt>身分</dt><dd>石丘旅店老闆，消息最靈通的人。</dd>
+              <dt>辨識點</dt><dd>棕色短髮與短鬍、捲起的袖子、白圍裙。</dd>
+              <dt>在遊戲中</dt><dd><b>歷史 DC 10</b>：告訴你凡戴爾盟約的誓詞，還提醒哥布林洞裡有絆索。</dd>
+            </dl>
+          </div>
+        </article>
+        <article class="who" style="--c:var(--moss)">
+          <a class="zoom slot-img " href="../cast/img/sildar.webp" data-cap="席達・霍溫特 角色設定圖"><img src="../cast/img/sildar.webp" alt="席達・霍溫特 角色設定圖" loading="lazy" style="aspect-ratio:3/4;width:100%;object-fit:cover"></a>
+          <div>
+            <h3>席達・霍溫特</h3><span class="en">SILDAR HALLWINTER</span>
+            <dl>
+              <dt>身分</dt><dd>人類騎士，護送剛德倫的同伴。</dd>
+              <dt>辨識點</dt><dd>灰白短髮與鬍子、褪色的紅罩袍，被俘後滿身傷痕。</dd>
+              <dt>在遊戲中</dt><dd>被綁在克拉格巢穴的木樁上。解開符文箱後他會站起來，跟你回到旅店。</dd>
+            </dl>
+          </div>
+        </article>
+        <article class="who" style="--c:var(--teal)">
+          <a class="zoom slot-img " href="../cast/img/gundren.webp" data-cap="剛德倫・岩尋 角色設定圖"><img src="../cast/img/gundren.webp" alt="剛德倫・岩尋 角色設定圖" loading="lazy" style="aspect-ratio:3/4;width:100%;object-fit:cover"></a>
+          <div>
+            <h3>剛德倫・岩尋</h3><span class="en">GUNDREN ROCKSEEKER</span>
+            <dl>
+              <dt>身分</dt><dd>矮人，宣稱找到了失落礦坑的位置，在路上被哥布林擄走。</dd>
+              <dt>辨識點</dt><dd>紅褐色編辮大鬍子、礦工皮帽、腰間的地圖筒。</dd>
+              <dt>在遊戲中</dt><dd>第一章不現身；他的符文箱和補給是你要找回的東西。</dd>
+            </dl>
+          </div>
+        </article>
+        <article class="who" style="--c:var(--crimson)">
+          <a class="zoom slot-img " href="../cast/img/rune-sword.webp" data-cap="凡戴爾符文長劍 道具設定圖"><img src="../cast/img/rune-sword.webp" alt="凡戴爾符文長劍 道具設定圖" loading="lazy" style="aspect-ratio:3/4;width:100%;object-fit:cover"></a>
+          <div>
+            <h3>凡戴爾符文長劍</h3><span class="en">RUNE LONGSWORD (+1)</span>
+            <dl>
+              <dt>身分</dt><dd>剛德倫符文箱裡的長劍（遊戲原創道具）。</dd>
+              <dt>辨識點</dt><dd>劍身刻著三個符文：矮人鍛造、地侏巧思、人類施法。</dd>
+              <dt>在遊戲中</dt><dd>說對凡戴爾盟約的誓詞才打得開；裝備後 HP 回滿，攻擊與傷害 +1。</dd>
+            </dl>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band plates" id="bestiary" aria-labelledby="bestiary-h">
+  <div class="wrap">
+    <div class="split">
+      <h2 id="bestiary-h">怪物圖鑑</h2>
+      <p>怪物走另一條美術線：木刻、墨線的圖鑑風，和人物誌海報分開。數值是遊戲為單人 1 級角色調整過的版本。</p>
+    </div>
+    <article class="who" style="--c:var(--mossL)">
+      <a class="zoom slot-img " href="../cast/img/goblin.webp" data-cap="克拉格莫哥布林 圖鑑"><img src="../cast/img/goblin.webp" alt="克拉格莫哥布林 圖鑑" loading="lazy" style="aspect-ratio:4/5;width:100%;object-fit:cover"></a>
+      <div>
+        <h3>克拉格莫哥布林</h3><span class="en">CRAGMAW GOBLINS</span>
+        <dl>
+          <dt>辨識點</dt><dd>綠皮、長尖耳、發光的黃眼；彎刀，背上掛短弓和黑羽箭袋。</dd>
+          <dt>習性</dt><dd>喜歡埋伏和拉絆索，打不過就逃。</dd>
+          <dt>在遊戲中</dt><dd>三豬小徑的兩隻伏兵；藏身洞口烤火的兩隻哨兵。潛行時看得到牠們的視野扇形。</dd>
+        </dl>
+        <div class="stat"><span>HP 7</span><span>AC 12</span><span>攻擊 +4</span><span>傷害 1d6+2</span></div>
+      </div>
+    </article>
+    <article class="who" style="--c:var(--goldL)">
+      <a class="zoom slot-img " href="../cast/img/klarg.webp" data-cap="熊地精首領・克拉格 圖鑑"><img src="../cast/img/klarg.webp" alt="熊地精首領・克拉格 圖鑑" loading="lazy" style="aspect-ratio:4/5;width:100%;object-fit:cover"></a>
+      <div>
+        <h3>熊地精首領・克拉格</h3><span class="en">KLARG THE BUGBEAR</span>
+        <dl>
+          <dt>辨識點</dt><dd>高大多毛、熊頭短吻、長臂垂到膝蓋；生鏽的釘頭錘；坐在獅盾商會補給箱疊成的王座上，椅背鋪著熊皮。</dd>
+          <dt>個性</dt><dd>自大、愛炫耀搶來的戰利品。</dd>
+          <dt>在遊戲中</dt><dd>第三幕首領。你走近王座時，他會站起來。</dd>
+        </dl>
+        <div class="stat"><span>HP 16</span><span>AC 14</span><span>攻擊 +4</span><span>傷害 1d8+2</span></div>
+      </div>
+    </article>
+    <article class="who" style="--c:var(--pmuted)">
+      <a class="zoom slot-img " href="../cast/img/ripper.webp" data-cap="狼・撕裂者 圖鑑"><img src="../cast/img/ripper.webp" alt="狼・撕裂者 圖鑑" loading="lazy" style="aspect-ratio:4/5;width:100%;object-fit:cover"></a>
+      <div>
+        <h3>狼・撕裂者</h3><span class="en">RIPPER THE WOLF</span>
+        <dl>
+          <dt>辨識點</dt><dd>灰色長毛、黃眼，窩在堆滿骨頭的稻草堆裡。</dd>
+          <dt>在遊戲中</dt><dd>符文箱說出血腥的誓詞，牠就會從陰影撲出來。</dd>
+        </dl>
+        <div class="stat"><span>HP 9</span><span>AC 13</span><span>攻擊 +4</span><span>傷害 1d4+2</span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="band" id="posters" aria-labelledby="posters-h">
+  <div class="sec">
+    <header><h2 id="posters-h"><span class="num">W12</span>人物誌海報<span class="sub">每位角色展示一條和她故事有關的規則。</span></h2></header>
+    <div>
+      <p>海報的版面規範、提示詞與迭代紀錄在 <a href="../weeks/w12/index.html">第 12 週《d20 法典》</a>。下面是同一組圖，依出場章節排列。</p>
+      <div class="posters" style="--pale:var(--ink);--pmuted:var(--muted)">
+        <figure><a class="zoom slot-img " href="../weeks/w12/img/work-00-pocket-dm.webp" data-cap="00 Pocket DM × 核心公式"><img src="../weeks/w12/img/work-00-pocket-dm.webp" alt="00 Pocket DM × 核心公式" loading="lazy" style="aspect-ratio:21/9;width:100%;object-fit:cover"></a><figcaption><b>00・Pocket DM</b>d20 ＋ 調整值 ≥ DC</figcaption></figure>
+        <figure><a class="zoom slot-img " href="../weeks/w12/img/work-c01-garaele.webp" data-cap="c01 嘉蕾兒修女 × 祝福術"><img src="../weeks/w12/img/work-c01-garaele.webp" alt="c01 嘉蕾兒修女 × 祝福術" loading="lazy" style="aspect-ratio:21/9;width:100%;object-fit:cover"></a><figcaption><b>c01・嘉蕾兒修女</b>祝福術：三顆 d4 連到 d20</figcaption></figure>
+        <figure><a class="zoom slot-img " href="../weeks/w12/img/work-c02-agatha.webp" data-cap="c02 阿嘉莎 × 女妖的哀號"><img src="../weeks/w12/img/work-c02-agatha.webp" alt="c02 阿嘉莎 × 女妖的哀號" loading="lazy" style="aspect-ratio:21/9;width:100%;object-fit:cover"></a><figcaption><b>c02・阿嘉莎</b>女妖的哀號與體質豁免</figcaption></figure>
+        <figure><a class="zoom slot-img " href="../weeks/w12/img/work-c03-halia.webp" data-cap="c03 哈莉亞 × 欺瞞 vs 洞察"><img src="../weeks/w12/img/work-c03-halia.webp" alt="c03 哈莉亞 × 欺瞞 vs 洞察" loading="lazy" style="aspect-ratio:21/9;width:100%;object-fit:cover"></a><figcaption><b>c03・哈莉亞・桑頓</b>對抗檢定：欺瞞 vs 洞察</figcaption></figure>
+        <figure><a class="zoom slot-img " href="../weeks/w12/img/work-c04-venomfang.webp" data-cap="c04 毒牙 × 毒息"><img src="../weeks/w12/img/work-c04-venomfang.webp" alt="c04 毒牙 × 毒息" loading="lazy" style="aspect-ratio:21/9;width:100%;object-fit:cover"></a><figcaption><b>c04・毒牙（擬人）</b>毒息：錐形範圍＋體質豁免</figcaption></figure>
+        <figure><a class="zoom slot-img " href="../weeks/w12/img/work-c05-tymora.webp" data-cap="c05 幸運女神 × 大成功"><img src="../weeks/w12/img/work-c05-tymora.webp" alt="c05 幸運女神 × 大成功" loading="lazy" style="aspect-ratio:21/9;width:100%;object-fit:cover"></a><figcaption><b>c05・幸運女神（擬人）</b>激勵與大成功</figcaption></figure>
+        <figure><a class="zoom slot-img " href="../weeks/w12/img/work-c06-forge.webp" data-cap="c06 法術熔爐 × 魔法武器術"><img src="../weeks/w12/img/work-c06-forge.webp" alt="c06 法術熔爐 × 魔法武器術" loading="lazy" style="aspect-ratio:21/9;width:100%;object-fit:cover"></a><figcaption><b>c06・法術熔爐（擬人）</b>魔法武器術：普通的劍變成 +1</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="later" aria-labelledby="later-h" style="border-top:1px solid var(--line)">
+  <div class="sec">
+    <header><h2 id="later-h"><span class="num">LATER</span>之後的章節<span class="sub">設定已規劃，圖像之後補。</span></h2></header>
+    <div class="later">
+      <div><a class="zoom slot-img " href="../cast/img/glasstaff.webp" data-cap="玻璃杖"><img src="../cast/img/glasstaff.webp" alt="玻璃杖" loading="lazy" style="aspect-ratio:4/5;width:100%;object-fit:cover"></a><b>伊爾諾「玻璃杖」</b>紅印幫的幕後首領，背叛同伴的人類法師。第二章。</div>
+      <div><a class="zoom slot-img " href="../cast/img/king-grol.webp" data-cap="葛洛王"><img src="../cast/img/king-grol.webp" alt="葛洛王" loading="lazy" style="aspect-ratio:4/5;width:100%;object-fit:cover"></a><b>葛洛王</b>克拉格莫城堡的熊地精王，剛德倫被關在他那裡。第三章。</div>
+      <div><a class="zoom slot-img " href="../cast/img/hamun.webp" data-cap="哈曼・寇斯特"><img src="../cast/img/hamun.webp" alt="哈曼・寇斯特" loading="lazy" style="aspect-ratio:4/5;width:100%;object-fit:cover"></a><b>哈曼・寇斯特</b>在古老廢墟裡搜尋墳墓的紅袍法師。第三章。</div>
+      <div><a class="zoom slot-img " href="../cast/img/venomfang-true.webp" data-cap="毒牙（真身）"><img src="../cast/img/venomfang-true.webp" alt="毒牙（真身）" loading="lazy" style="aspect-ratio:4/5;width:100%;object-fit:cover"></a><b>毒牙（真身）</b>撕開法師塔頂、盤踞在裡面的年輕綠龍。第三章。</div>
+      <div><a class="zoom slot-img " href="../cast/img/black-spider.webp" data-cap="黑蜘蛛"><img src="../cast/img/black-spider.webp" alt="黑蜘蛛" loading="lazy" style="aspect-ratio:4/5;width:100%;object-fit:cover"></a><b>黑蜘蛛</b>一切的幕後黑手，想搶先找到法術熔爐的卓爾法師。第四章。</div>
+    </div>
+  </div>
+</section>
+</main>
+
+
+<footer class="band foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4>Pocket DM 法典</h4>
+        <p style="margin:0">政大「文字與圖像生成原理」・2026 秋季學期<br>一學期的作業，一條主線：做出一位 AI 地下城主。</p>
+      </div>
+      <div><h4>序章</h4><ul><li><a href="../weeks/w01/index.html">第 01 週・優勢值多少？</a></li><li><a href="../weeks/w02/index.html">第 02 週・角色卡讀卡機</a></li></ul></div>
+      <div><h4>主線</h4><ul><li><a href="../weeks/w03/index.html">第 03 週・找不到 DM 的玩家</a></li><li><a href="../weeks/w04/index.html">第 04 週・三小時的冒險</a></li><li><a href="../weeks/w05/index.html">第 05 週・Pocket DM v0.1</a></li><li><a href="../weeks/w06-07/index.html">第 06–07 週・會查規則書的 DM</a></li><li><a href="../weeks/w08/index.html">第 08 週・真的擲骰</a></li></ul></div>
+      <div><h4>完成</h4><ul><li><a href="../weeks/w09/index.html">第 09 週・給 AI 的協作規範</a></li><li><a href="../weeks/w10/index.html">第 10 週・一顆 d20 開始的冒險</a></li><li><a href="../weeks/w12/index.html">第 12 週・d20 法典</a></li><li><a href="../final/index.html">期末專案・Pocket DM</a></li><li><a href="../cast/index.html">角色設定・冒險人物誌</a></li></ul></div>
+    </div>
+    <div class="fine"><p>本作品為非官方同人創作，與 Wizards of the Coast 無關，亦未經其認可。Dungeons &amp; Dragons 及《失落的凡戴爾礦坑》中的角色、地名為 Wizards of the Coast 之商標與智慧財產；規則術語引用自 SRD 5.1（CC-BY-4.0）。本站僅作課堂作品集展示、不販售。自己撰寫的文字與程式碼以 MIT 授權釋出。最後更新：2026-12-13</p></div>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

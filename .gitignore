@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+.env
+.claude/
+
+# 留在本機、不上傳（重新產生立牌／重跑建置時才用得到）
+final/play/standees/src/
+final/play/standees/*.webp
+live2d/engine/models/*.psd
+ASSETS-TODO.md

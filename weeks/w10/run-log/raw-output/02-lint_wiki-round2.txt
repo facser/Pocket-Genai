@@ -1,0 +1,4 @@
+## lint_wiki：15 頁，ERROR 1、WARN 0
+
+- **ERROR** ability-checks.md:7 數字 ['1d20'] 在引用來源 ['S3'] 的 raw 筆記中找不到：1. 擲 `1d20`，加上相關的屬性調整值（熟練時再加熟練加值，見 [[proficiency]]
+exit=1

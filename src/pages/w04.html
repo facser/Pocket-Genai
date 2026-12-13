@@ -1,0 +1,134 @@
+{% extends "templates/base.html" %}
+{% block head %}
+<style>
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:18px;max-width:1120px;margin:clamp(28px,3.4vw,46px) auto 0;text-align:left}
+.vs .card{padding:20px 22px;border:1px solid var(--line);border-radius:16px;background:rgb(255 255 255/.7)}
+.vs .card.dark{background:var(--plate);color:var(--pale);border-color:var(--plate)}
+.vs .card.dark b,.vs .card.dark h3{color:var(--goldL)}
+.vs h3{margin:0 0 8px;font-size:13px;letter-spacing:.2em;font-family:var(--latin);color:var(--crimson)}
+.vs blockquote{margin:0;font:17px/1.8 var(--serif);color:var(--ink)}
+.anat{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.anat li{display:grid;grid-template-columns:4.5em 1fr;gap:10px;margin:0;font-size:14.5px;line-height:1.6;color:var(--pmuted)}
+.anat li b{color:var(--pale);font-size:14px}
+.anat li span b{display:inline;color:var(--goldL)}
+.meter{display:grid;gap:10px;margin:1.2em 0 2em;max-width:46em}
+.meter div{display:grid;grid-template-columns:9em 1fr 5em;gap:12px;align-items:center;font-size:14.5px}
+.meter i{display:block;height:12px;border-radius:6px;background:var(--c)}
+.meter span:last-child{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:1.4em 0 2em}
+.mod{display:flex;flex-direction:column;gap:6px;padding:18px;border:1px solid var(--line);border-radius:12px;background:#FBF7EE;text-decoration:none;box-shadow:0 16px 30px -26px rgb(31 26 23/.5)}
+.mod:hover{border-color:var(--gold)}
+.mod small{font-size:12.5px;color:var(--muted)}
+.mod b{font-family:var(--serif);font-size:17px;color:var(--crimson)}
+.mod span{font-size:14px;color:var(--text)}
+@media(max-width:899px){.vs,.mods{grid-template-columns:minmax(0,1fr)}.meter div{grid-template-columns:7em 1fr 4em}}
+</style>
+{% endblock %}
+{% block main %}
+<section class="stage" id="top">
+  <span class="kicker"><i></i>{{ page.no }}・Prompt Engineering</span>
+  <span class="eyebrow">Chapter IV・A Three-Hour Adventure</span>
+  <h1>三小時的冒險</h1>
+  <p class="lede">新手 DM 最怕的是準備團本。這一章用同一個題目——<strong>一場 2 到 4 小時、可以直接帶的廢棄修道院冒險</strong>——比較「一句話 prompt」和「結構化規格 prompt」差多少，再把同一份規格交給兩個模型，看誰寫出真正能上桌的團本。</p>
+  <div class="vs">
+    <div class="card">
+      <h3>V1・一句話</h3>
+      <blockquote>「我是一個新人 DM，想完成一份在廢棄修道院探索與戰鬥的短期副本，請協助我完成劇本，預計採用 5e 的 D&amp;D 規則書。」</blockquote>
+      <p class="note" style="margin:12px 0 0">結果：《聖灰之淚》，約 1,500 字。流程與情境過於簡化，缺少怪物、背景、角色刻畫，也沒說怎麼埋線索——比較像大綱。</p>
+    </div>
+    <div class="card dark">
+      <h3>FINAL・五段式規格</h3>
+      <ol class="anat">
+        <li><b>參數</b><span>4 名 1 級冒險者、輕鬆喜劇調性、柏德之門下城區、委託動機</span></li>
+        <li><b>世界觀</b><span>范德米爾家族、家徽「<b>口含黃金鑰匙的青銅貓頭鷹</b>」、發家史，要求<b>反覆呼應</b></span></li>
+        <li><b>地城</b><span>四個區域，各自指定機制：DC 10 調查、家徽解謎、地形掩蔽、高地優勢與召喚祭壇</span></li>
+        <li><b>NPC</b><span>幽靈院長，對話線索必須對應到解謎區</span></li>
+        <li><b>格式</b><span>每區都要有<b>朗讀方框文字</b>、<b>機制與 DC</b>、<b>遭遇內容</b>，嚴守 5e 術語</span></li>
+      </ol>
+    </div>
+  </div>
+  <div class="summary-cards">
+    <div class="scard rv"><b>規格寫清楚，篇幅長 2.4 倍</b><p>同一個模型（Gemini 3.5 Flash-Lite），一句話寫出約 1,500 字，五段式規格寫出約 3,700 字，而且每區都有朗讀文字。</p></div>
+    <div class="scard rv"><b>同一份規格，兩個模型差 5 倍</b><p>GPT-5.6 Luna 寫出約 18,000 字、39 個 DC 檢定、怪物數值與搞笑對話；Gemini 只有 3 個 DC。</p></div>
+    <div class="scard rv"><b>三份團本都能直接讀</b><p>整理成冒險手冊版面：朗讀文字用方框標示，也可以直接列印帶團。</p></div>
+  </div>
+</section>
+
+<section class="band" id="compare" aria-labelledby="compare-h">
+  <div class="sec">
+    <header><h2 id="compare-h"><span class="num">COMPARE</span>量化比較<span class="sub">用 5e 術語出現次數，粗略估計團本的「可執行度」。</span></h2></header>
+    <div>
+      <p>好的團本不只要故事好看，還要 DM 拿到就能判定。我用字數、DC 檢定次數和朗讀文字數量，比較三個版本：</p>
+      <div class="tbl"><table>
+        <thead><tr><th>版本</th><th class="n">字數</th><th class="n">章節標題</th><th class="n">DC 檢定</th><th class="n">朗讀文字</th><th class="n">豁免</th></tr></thead>
+        <tbody>
+          <tr><td>V1 一句話（Gemini）</td><td class="n">1,509</td><td class="n">9</td><td class="n">3</td><td class="n">0</td><td class="n">2</td></tr>
+          <tr><td>規格版（Gemini 3.5 Flash-Lite）</td><td class="n">3,680</td><td class="n">23</td><td class="n">3</td><td class="n">9</td><td class="n">1</td></tr>
+          <tr><td>規格版（GPT-5.6 Luna）</td><td class="n">18,062</td><td class="n">131</td><td class="n">39</td><td class="n">14</td><td class="n">23</td></tr>
+        </tbody>
+      </table></div>
+      <div class="meter" aria-label="字數比較">
+        <div style="--c:var(--line2)"><span>V1 一句話</span><i style="width:8.4%"></i><span>1.5k 字</span></div>
+        <div style="--c:var(--gold)"><span>規格版 Gemini</span><i style="width:20.4%"></i><span>3.7k 字</span></div>
+        <div style="--c:var(--crimson)"><span>規格版 GPT</span><i style="width:100%"></i><span>18.1k 字</span></div>
+      </div>
+      <div class="callout"><p><b>觀察：</b>結構化 prompt 解決的是「有沒有」：朗讀文字、DC、遭遇這些欄位從無到有。模型能力決定的是「夠不夠」：Gemini 照格式填滿每一格就停了，GPT 會自己補上怪物數值區塊、戰術說明、地形機制和 NPC 對話樹。</p></div>
+      <h3>完整團本</h3>
+      <div class="mods">
+        <a class="mod" href="modules/v1-gemini-initial.html"><small>V1・Gemini・一句話 prompt</small><b>《聖灰之淚》</b><span>大綱式的第一版，用來對照。</span></a>
+        <a class="mod" href="modules/final-gemini.html"><small>規格版・Gemini 3.5 Flash-Lite</small><b>《柏德之門的遺產》</b><span>結構完整，每區都有朗讀文字。</span></a>
+        <a class="mod" href="modules/final-gpt.html"><small>規格版・GPT-5.6 Luna</small><b>《柏德之門的遺產》</b><span>最完整：怪物數值、對話樹、頭目個性。</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="prompt" aria-labelledby="prompt-h">
+  <div class="sec">
+    <header><h2 id="prompt-h"><span class="num">PROMPT</span>最終 prompt 全文</h2></header>
+    <div>
+      <details class="tech"><summary>展開完整 prompt（五段式規格）</summary><div class="inner">
+<div class="code-box"><pre>請根據以下詳細設定，為 D&amp;D 5e 新手 DM 撰寫一份結構完整、可以直接帶團的短篇廢棄修道院劇本《柏德之門的遺產》（遊玩時間約 2-4 小時，輕鬆調性）。
+
+一、基本參數與規則設定
+冒險者隊伍：4 名 1 級新手冒險者。
+遊戲調性：輕鬆、歡樂、帶點輕微冒險喜劇感，避免過度血腥或沉重。
+背景地點：位於柏德之門下城區的一座廢棄家族修道院。
+冒險動機：上城區某貴族家族發布委託（報酬為金幣），冒險者直接從冒險者工會接取任務，不會與該家族直接接觸，調查修道院內的「鬧鬼事件」。實則修道院已被低階魔鬼霸佔，且內部藏有一件該家族先祖留下的綠色品質強力武器（隱藏任務道具）。
+
+二、貴族背景設定（請在劇本中詳細描述並反覆呼應）
+家族名稱：范德米爾家族（House Vandermire）
+家族家徽：一隻「口含黃金鑰匙的展翅青銅貓頭鷹」，象徵智慧、財富與守護秘密。
+發家史：范德米爾家族早期靠著在下城區經營古董貿易與地下黑市發跡，後來其中一位先祖「艾德溫・范德米爾」轉性成為正義的冒險者，曾遠赴九層地獄邊緣探險，並帶回一把蘊含聖光與地獄火的傳奇戰錘——《破曉者的誓言》。後來家族將此地改建為家族修道院，用以供奉與壓制該武器帶來的魔鬼低語。
+
+三、地城結構與動線規劃（需包含明確機制與 DM 朗讀文字）
+入口／緩衝區（大廳）：陰暗的門廳，到處是惡作劇般的魔鬼腳印與抓痕。包含一個簡單的調查檢定（DC 10），讓玩家發現魔鬼其實沒那麼可怕。
+探索／解謎區（圖書館／檔案室）：玩家需調查家族歷史與家徽線索；透過比對發家史與家徽擺設（例如旋轉貓頭鷹雕像的鑰匙方向），開啟隱藏壁櫥，取得《破曉者的誓言》或其線索；說明這把武器在修道院內的場地 Buff。
+遭遇／戰鬥區（修士宿舍／走廊）：配置適合 4 名 1 級玩家的低階魔鬼雜兵，結合狹窄走廊、翻倒書架等地形，讓玩家學習善用掩蔽。
+頭目戰區（地下聖所／祭壇）：帶有魔鬼召喚祭壇的地下大廳。高地優勢：損壞的石階可讓遠攻職業取得優勢。召喚祭壇：頭目每回合透過祭壇聚集能量，玩家必須破壞祭壇或利用武器的場地 Buff 中斷其法術。
+
+四、NPC 與劇情互動
+關鍵 NPC：修道院院長（留有殘存執念的幽靈修士）。會介紹修道院歷史、家族祕辛與家徽含義，對話線索直接對應到解謎區。
+
+五、輸出格式要求
+以結構化 Markdown 輸出。每個區域皆須包含：「環境描述（供 DM 朗讀的方框文字）」、「區域機制／檢定 DC」與「遭遇內容」。嚴格遵守 D&amp;D 5e 規則術語（如 DC、優勢、豁免檢定等）。</pre></div>
+      </div></details>
+      <ol class="iter">
+        <li data-v="v1" class="fail"><b>一句話 prompt</b><p>模型只知道「廢棄修道院、5e、新手」，於是寫出一份安全但空洞的大綱。</p></li>
+        <li data-v="分析"><b>找出缺什麼</b><p>缺怪物、缺背景、缺角色、缺「線索怎麼埋」、缺戰鬥機制。把這些缺口直接變成規格的五個段落。</p></li>
+        <li data-v="v2" class="ok"><b>五段式規格</b><p>指定世界觀並要求反覆呼應，每個區域指定機制，最後鎖定輸出格式。兩個模型都照結構寫出完整團本。</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="link" aria-labelledby="link-h">
+  <div class="sec">
+    <header><h2 id="link-h"><span class="num">FOR POCKET DM</span>它為主線帶來什麼</h2></header>
+    <div>
+      {{ slot("weeks/w04/img/cover.webp", "16/9", "章節插畫：三小時的冒險", "同首頁章節卡封面") }}
+      <p style="margin-top:1.4em">「每區都有朗讀文字、機制與 DC、遭遇」這個三段結構，後來直接變成 Pocket DM 劇本節點的資料格式：期末的三幕冒險每一幕都用同一套欄位描述——最初是《迪利安之墓》，後來改編成《失落的凡戴爾礦坑》第一章（石丘旅店 → 三豬小徑 → 克拉格莫藏身洞），換了冒險，格式完全沒變。這一章也讓我確定：<strong>AI 很會寫故事，但規則數字要另外把關</strong>——這是第 08 週工具呼叫 Agent 的起點。</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

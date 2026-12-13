@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一顆 d20 開始的冒險：D&amp;D 5e 新手入門</title>
+<style>
+  :root{
+    --bg:#070b14; --bg2:#0f172a; --card:#151d31; --line:rgba(245,158,11,.28);
+    --gold:#fbbf24; --gold2:#f59e0b; --rose:#9f1239; --rose2:#fb7185;
+    --text:#e2e8f0; --muted:#94a3b8; --ok:#34d399; --bad:#f87171;
+    --serif:"Noto Serif TC","Source Han Serif TC","PMingLiU","MingLiU",serif;
+    --sans:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+    --mono:"JetBrains Mono","Cascadia Code",Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:var(--sans);overflow:hidden}
+  body{background:
+      radial-gradient(1200px 600px at 80% -10%,rgba(159,18,57,.22),transparent 60%),
+      radial-gradient(900px 500px at -10% 110%,rgba(245,158,11,.10),transparent 60%),var(--bg)}
+  .deck{position:relative;width:100vw;height:100vh}
+  .slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;
+    padding:5vh 7vw 9vh;opacity:0;pointer-events:none;transform:translateY(12px);
+    transition:opacity .35s ease,transform .35s ease}
+  .slide.active{opacity:1;pointer-events:auto;transform:none}
+  .kicker{font-family:var(--mono);color:var(--gold2);letter-spacing:.18em;font-size:clamp(12px,1.2vw,15px);text-transform:uppercase;margin-bottom:.6em}
+  h1,h2{font-family:var(--serif);letter-spacing:.04em;margin:0 0 .5em;color:#fff7e6}
+  h1{font-size:clamp(34px,5.4vw,72px);line-height:1.15}
+  h2{font-size:clamp(26px,3.4vw,46px)}
+  h2 .q{color:var(--gold)}
+  p,li,td,th{font-size:clamp(16px,1.65vw,23px);line-height:1.6}
+  .lead{color:var(--muted);font-size:clamp(17px,1.9vw,26px);max-width:52ch}
+  ul{margin:.2em 0;padding-left:1.2em} li{margin:.25em 0} li::marker{color:var(--gold2)}
+  code,.n{font-family:var(--mono);background:rgba(251,191,36,.12);border:1px solid var(--line);color:var(--gold);
+    padding:.05em .4em;border-radius:6px;font-size:.92em;white-space:nowrap}
+  .grid{display:grid;gap:clamp(12px,1.6vw,24px)}
+  .g2{grid-template-columns:repeat(2,minmax(0,1fr))} .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .card{background:linear-gradient(180deg,rgba(21,29,49,.95),rgba(15,23,42,.95));border:1px solid var(--line);
+    border-radius:16px;padding:clamp(14px,1.8vw,26px)}
+  .card h3{font-family:var(--serif);margin:0 0 .35em;color:var(--gold);font-size:clamp(18px,1.9vw,26px)}
+  .card p{margin:.2em 0;color:#cbd5e1}
+  .tag{display:inline-block;font-size:.75em;color:var(--rose2);border:1px solid rgba(251,113,133,.4);border-radius:999px;padding:.05em .6em;margin-left:.4em;vertical-align:middle}
+  table{border-collapse:collapse;width:100%;margin-top:.4em}
+  th,td{border-bottom:1px solid rgba(148,163,184,.2);padding:.45em .6em;text-align:center}
+  th{color:var(--gold);font-family:var(--serif);font-weight:700}
+  td:first-child,th:first-child{text-align:left}
+  .callout{border-left:4px solid var(--gold2);background:rgba(245,158,11,.08);padding:.7em 1em;border-radius:0 12px 12px 0;margin-top:1em}
+  .callout.rose{border-color:var(--rose2);background:rgba(159,18,57,.15)}
+  .loop{display:flex;align-items:stretch;gap:12px;flex-wrap:wrap;margin:.6em 0}
+  .step{flex:1 1 200px;position:relative}
+  .step .num{font-family:var(--mono);color:var(--bg);background:var(--gold);border-radius:999px;width:2em;height:2em;display:grid;place-items:center;font-weight:700;margin-bottom:.4em}
+  .formula{font-family:var(--mono);font-size:clamp(20px,2.6vw,38px);color:#fff;text-align:center;padding:.6em;border:1px dashed var(--line);border-radius:14px;margin:.4em 0;background:rgba(0,0,0,.25)}
+  .formula b{color:var(--gold)}
+  .cover-die{font-size:clamp(80px,12vw,160px);line-height:1;filter:drop-shadow(0 0 30px rgba(251,191,36,.35))}
+  .footer{position:fixed;left:0;right:0;bottom:0;height:7vh;display:flex;align-items:center;justify-content:space-between;
+    padding:0 2.5vw;font-size:clamp(11px,1vw,14px);color:var(--muted);background:linear-gradient(0deg,rgba(7,11,20,.95),transparent);z-index:5}
+  .footer .src{font-family:var(--mono);color:#a8a29e}
+  .nav button{background:transparent;color:var(--gold);border:1px solid var(--line);border-radius:8px;padding:.35em .8em;font-size:inherit;cursor:pointer;margin-left:.4em}
+  .nav button:hover,.nav button:focus-visible{background:rgba(251,191,36,.12);outline:none}
+  .progress{position:fixed;left:0;top:0;height:3px;background:linear-gradient(90deg,var(--rose2),var(--gold));transition:width .3s;z-index:6}
+  /* 擲骰器 */
+  .roller{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(14px,2vw,32px);align-items:start}
+  .ctrl label{display:block;color:var(--muted);font-size:clamp(14px,1.3vw,18px);margin:.55em 0 .2em}
+  .ctrl select{width:100%;background:var(--bg2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:.45em .6em;font-size:clamp(15px,1.4vw,19px);font-family:var(--sans)}
+  .seg{display:flex;gap:6px}
+  .seg button{flex:1;background:var(--bg2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:.45em;font-size:clamp(14px,1.35vw,18px);cursor:pointer}
+  .seg button[aria-pressed="true"]{background:rgba(251,191,36,.18);color:var(--gold);border-color:var(--gold2)}
+  .rollbtn{margin-top:1em;width:100%;font-family:var(--serif);font-size:clamp(18px,1.9vw,26px);padding:.55em;border-radius:12px;border:none;cursor:pointer;color:#1c1306;background:linear-gradient(180deg,var(--gold),var(--gold2));box-shadow:0 6px 24px rgba(245,158,11,.25)}
+  .dice{display:flex;gap:16px;justify-content:center;margin:.3em 0 .6em;min-height:120px}
+  .d20{width:110px;height:110px;display:grid;place-items:center;font-family:var(--mono);font-size:40px;font-weight:700;color:#fff;
+    clip-path:polygon(50% 0,95% 25%,95% 75%,50% 100%,5% 75%,5% 25%);background:linear-gradient(160deg,#be123c,#4c0519)}
+  .d20.dim{opacity:.35;filter:grayscale(.6)}
+  .d20.spin{animation:spin .55s ease-out}
+  @keyframes spin{0%{transform:rotate(-200deg) scale(.6)}100%{transform:none}}
+  .result{font-family:var(--mono);text-align:center;font-size:clamp(15px,1.5vw,20px);color:#cbd5e1;min-height:3.2em}
+  .verdict{font-family:var(--serif);font-size:clamp(24px,2.8vw,38px);text-align:center;margin-top:.2em}
+  .verdict.ok{color:var(--ok)} .verdict.bad{color:var(--bad)}
+  /* 測驗 */
+  .quiz .qcard{margin-bottom:.6em}
+  .quiz .opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:.35em}
+  .quiz .opts button{background:var(--bg2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:.35em .9em;font-size:clamp(14px,1.35vw,18px);cursor:pointer}
+  .quiz .opts button.right{background:rgba(52,211,153,.18);border-color:var(--ok);color:var(--ok)}
+  .quiz .opts button.wrong{background:rgba(248,113,113,.15);border-color:var(--bad);color:var(--bad)}
+  .quiz .why{color:var(--muted);font-size:clamp(13px,1.2vw,16px);min-height:1.3em;margin-top:.2em}
+  .src-list{list-style:none;padding-left:0}
+  .src-list li{font-size:clamp(12px,1.12vw,15px);line-height:1.45;margin:.12em 0}
+  .src-list a{color:var(--gold)}
+  .legal{font-size:clamp(11px,.95vw,13px);color:var(--muted);margin-top:.8em;line-height:1.5}
+  @media (max-width:820px){.g2,.g3,.roller{grid-template-columns:1fr}.slide{padding:4vh 6vw 10vh;overflow-y:auto;justify-content:flex-start}}
+  @media (prefers-reduced-motion:reduce){.slide,.d20.spin{transition:none;animation:none}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<main class="deck" id="deck">
+
+<!-- 1 -->
+<section class="slide" data-role="cover" data-wiki="what-is-dnd">
+  <div class="cover-die" aria-hidden="true">🎲</div>
+  <div class="kicker">文字與圖像生成原理｜第十週｜LLM Wiki 教學簡報</div>
+  <h1>一顆 <span style="color:var(--gold)">d20</span> 開始的冒險<br>D&amp;D 第五版新手入門</h1>
+  <p class="lead">不用讀完《玩家手冊》，也能坐上桌。今晚我們跟著《迪利安之墓》，把核心規則走一遍。</p>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-role="agenda" data-wiki="what-is-dnd">
+  <div class="kicker">今天的路線</div>
+  <h2>坐上桌，你只需要懂這幾件事</h2>
+  <div class="grid g3">
+    <div class="card"><h3>🧭 怎麼玩</h3><p>DM 與玩家各做什麼、遊戲怎麼往前走</p></div>
+    <div class="card"><h3>📜 角色卡</h3><p>屬性值、屬性調整值、熟練加值</p></div>
+    <div class="card"><h3>🎲 檢定</h3><p>一顆 d20 決定成敗，還有優勢與劣勢</p></div>
+    <div class="card"><h3>⚔️ 戰鬥</h3><p>先攻、回合、攻擊與重擊</p></div>
+    <div class="card"><h3>💀 倒下</h3><p>生命值歸零後的死亡豁免</p></div>
+    <div class="card"><h3>🏛️ 實戰</h3><p>在《迪利安之墓》把規則串起來</p></div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-role="concept" data-wiki="what-is-dnd">
+  <div class="kicker">Q1｜D&amp;D 是什麼？</div>
+  <h2>大家一起說故事，<span class="q">骰子</span>決定不確定的事</h2>
+  <div class="grid g2">
+    <div class="card"><h3>🎭 玩家</h3>
+      <p>每人扮演一位自己建立的冒險者，能力寫在<strong>角色卡</strong>上。</p>
+      <p>建議 <span class="n">4～6</span> 位玩家，但更少人也能玩。</p></div>
+    <div class="card"><h3>📖 地下城主（DM）</h3>
+      <p>主要說書人兼裁判，身兼三職：</p>
+      <ul><li><strong>導演</strong>：描述遭遇、掌控節奏</li><li><strong>老師</strong>：教新手怎麼玩</li><li><strong>世界建構者</strong>：打造冒險舞台</li></ul></div>
+  </div>
+  <div class="callout">沒有固定的輸贏。一連串相連的冒險，叫做一個「戰役（campaign）」。</div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-role="concept" data-wiki="what-is-dnd">
+  <div class="kicker">Q1｜到底怎麼「玩」？</div>
+  <h2>遊戲就是不停重複這<span class="q">三步驟</span></h2>
+  <div class="loop">
+    <div class="card step"><div class="num">1</div><h3>DM 描述環境</h3><p>「酒館的門被撞開，鐵匠滿身是泥衝了進來……」</p></div>
+    <div class="card step"><div class="num">2</div><h3>玩家說要做什麼</h3><p>「我上前扶住他，問發生了什麼事。」</p></div>
+    <div class="card step"><div class="num">3</div><h3>DM 敘述結果</h3><p>不確定時先叫你擲骰，再說發生了什麼 → 回到第 1 步</p></div>
+  </div>
+  <p>冒險的<strong>三大支柱</strong>：<span class="tag">探索</span><span class="tag">社交互動</span><span class="tag">戰鬥</span>　戰鬥是其中最有規則結構的一環。</p>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-role="concept" data-wiki="dice">
+  <div class="kicker">Q3 前置｜骰子怎麼看？</div>
+  <h2><code>3d8 + 5</code> 是什麼意思？</h2>
+  <div class="grid g2">
+    <div class="card"><h3>dX ＝ X 面骰</h3>
+      <p>標準骰：<code>d4</code> <code>d6</code> <code>d8</code> <code>d10</code> <code>d12</code> <code>d20</code></p>
+      <p>百分骰 <code>d100</code>：兩顆 <code>d10</code>，一顆當十位、一顆當個位。</p></div>
+    <div class="card"><h3>讀法</h3>
+      <p><code>3d8 + 5</code> ＝ 擲三顆八面骰加總，再加 5。</p>
+      <p>前面的數字是<strong>顆數</strong>，後面的加號是<strong>固定加值</strong>。</p></div>
+  </div>
+  <div class="callout">主角是 <code>d20</code>：幾乎所有「成不成功」都由它決定。</div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-role="concept" data-wiki="ability-scores">
+  <div class="kicker">Q2｜角色卡上的六個數字</div>
+  <h2>大數字是<span class="q">屬性值</span>，真正拿去加骰子的是<span class="q">調整值</span></h2>
+  <div class="grid g3" style="margin-bottom:.6em">
+    <div class="card"><h3>力量・敏捷・體質</h3><p>身體：推門攀爬、靈巧反應、耐力與生命值</p></div>
+    <div class="card"><h3>智力・感知・魅力</h3><p>心智：推理記憶、直覺察覺、說服與威嚇</p></div>
+    <div class="card"><h3>範圍</h3><p>一般人約 <span class="n">10～11</span>；冒險者最高 <span class="n">20</span></p></div>
+  </div>
+  <div class="formula">調整值 ＝ ( <b>屬性值</b> − 10 ) ÷ 2　<span style="color:var(--muted);font-size:.6em">無條件捨去</span></div>
+  <table>
+    <tr><th>屬性值</th><td>8～9</td><td>10～11</td><td>12～13</td><td>14～15</td><td>16～17</td><td>18～19</td><td>20</td></tr>
+    <tr><th>調整值</th><td>−1</td><td>+0</td><td>+1</td><td>+2</td><td>+3</td><td>+4</td><td>+5</td></tr>
+  </table>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-role="concept" data-wiki="proficiency,character-creation">
+  <div class="kicker">Q2｜熟練加值</div>
+  <h2>受過訓練的事，就<span class="q">多加一點</span></h2>
+  <div class="grid g2">
+    <div class="card"><h3>多少？</h3><p><span class="n">1</span> 級角色的熟練加值是 <span class="n">+2</span>，隨等級成長。</p></div>
+    <div class="card"><h3>加在哪？</h3><p>熟練的技能或工具檢定、熟練的豁免檢定、熟練武器的攻擊檢定。</p></div>
+  </div>
+  <div class="callout">⚠️ 同一次擲骰只能加<strong>一次</strong>，就算好幾條規則都說你熟練。</div>
+  <div class="callout rose">墓穴範例：<span class="n">1</span> 級遊蕩者（敏捷 <span class="n">16</span> → <span class="n">+3</span>）用熟練的盜賊工具撬開密門：<code>1d20 + 3 + 2</code></div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-role="concept" data-wiki="character-creation">
+  <div class="kicker">Q2｜建立第一個角色</div>
+  <h2>六個步驟，填滿一張角色卡</h2>
+  <div class="grid g2">
+    <div class="card"><h3>步驟</h3>
+      <ul><li>① 選種族　② 選職業</li><li>③ 決定屬性值　④ 描述角色</li><li>⑤ 選裝備　⑥ 和隊友組隊</li></ul></div>
+    <div class="card"><h3>新手速成</h3>
+      <p>不想擲骰？用<strong>標準數列</strong>自由分配：</p>
+      <p><code>15</code> <code>14</code> <code>13</code> <code>12</code> <code>10</code> <code>8</code></p>
+      <p><span class="n">1</span> 級生命值＝生命骰最大值＋體質調整值；例：戰士 <code>d10</code> → <code>10 + 體質調整值</code></p></div>
+  </div>
+  <p style="color:var(--muted)">基本規則的 12 個職業：野蠻人、吟遊詩人、牧師、德魯伊、戰士、武僧、聖騎士、遊俠、遊蕩者、術士、邪術師、法師</p>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-role="concept" data-wiki="ability-checks">
+  <div class="kicker">Q3｜擲一次檢定</div>
+  <h2>所有判定都是同一條公式</h2>
+  <div class="formula"><b>d20</b> ＋ 屬性調整值 ＋ 熟練加值 ≥ <b>DC</b> → 成功</div>
+  <table>
+    <tr><th>難度</th><td>非常簡單</td><td>簡單</td><td>中等</td><td>困難</td><td>非常困難</td><td>幾乎不可能</td></tr>
+    <tr><th>DC</th><td>5</td><td>10</td><td>15</td><td>20</td><td>25</td><td>30</td></tr>
+  </table>
+  <div class="callout">失敗不一定是「什麼都沒發生」：可能沒有進展，也可能有進展但要付出代價，由 DM 決定。<br>
+  墓穴範例：在鐵匠鋪追蹤地精足跡 → 感知（求生）<code>DC 10</code></div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-role="demo" data-wiki="ability-checks,ability-scores,proficiency,advantage">
+  <div class="kicker">動手試試｜互動擲骰器</div>
+  <h2>你能撬開<span class="q">迪利安之墓</span>的密門嗎？</h2>
+  <div class="roller">
+    <div class="ctrl card">
+      <label for="score">相關屬性值（例：敏捷）</label>
+      <select id="score">
+        <option>8</option><option>10</option><option>12</option><option>14</option><option selected>16</option><option>18</option><option>20</option>
+      </select>
+      <label>熟練（盜賊工具）？</label>
+      <div class="seg" id="prof"><button type="button" aria-pressed="true" data-v="2">熟練 +2</button><button type="button" aria-pressed="false" data-v="0">不熟練</button></div>
+      <label for="dc">難度等級</label>
+      <select id="dc">
+        <option value="5">非常簡單 DC 5</option><option value="10">簡單 DC 10</option><option value="15" selected>中等 DC 15</option>
+        <option value="20">困難 DC 20</option><option value="25">非常困難 DC 25</option><option value="30">幾乎不可能 DC 30</option>
+      </select>
+      <label>情境</label>
+      <div class="seg" id="mode"><button type="button" aria-pressed="true" data-v="normal">一般</button><button type="button" aria-pressed="false" data-v="adv">優勢</button><button type="button" aria-pressed="false" data-v="dis">劣勢</button></div>
+    </div>
+    <div class="card" aria-live="polite">
+      <div class="dice" id="dice"><div class="d20" id="die1">?</div></div>
+      <div class="result" id="calc">選好條件後按下擲骰</div>
+      <div class="verdict" id="verdict"></div>
+      <button type="button" class="rollbtn" id="roll">🎲 擲骰（也可以按 R 鍵）</button>
+    </div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-role="concept" data-wiki="advantage,ability-checks">
+  <div class="kicker">Q4｜優勢、劣勢與被動檢定</div>
+  <h2>情況有利擲兩顆取<span class="q">高</span>，不利擲兩顆取<span class="q">低</span></h2>
+  <div class="grid g2">
+    <div class="card"><h3>⚖️ 優勢／劣勢</h3>
+      <ul><li>多個優勢來源<strong>不會疊加</strong>，還是只多擲一顆</li>
+      <li>優勢＋劣勢同時存在 → <strong>抵銷</strong>，只擲一顆</li>
+      <li>例：撬棍能用槓桿時，力量檢定有優勢</li></ul></div>
+    <div class="card"><h3>👁️ 被動檢定</h3>
+      <p>不擲骰時的平均表現：</p>
+      <p><code>10 + 所有調整值</code>　優勢 <span class="n">+5</span>／劣勢 <span class="n">−5</span></p>
+      <p>例：<span class="n">1</span> 級、感知 <span class="n">15</span>、熟練察覺 → 被動感知 <span class="n">14</span></p></div>
+  </div>
+  <div class="callout rose">墓穴範例：走廊地上的壓力板，DM 拿你的被動感知和 <code>DC 12</code> 比，你不知道自己差點踩到。</div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-role="concept" data-wiki="combat">
+  <div class="kicker">Q5｜戰鬥開始</div>
+  <h2>戰鬥＝照<span class="q">先攻</span>順序輪流行動</h2>
+  <div class="loop">
+    <div class="card step"><div class="num">1</div><h3>突襲？</h3><p>隱匿 vs 被動感知；沒察覺的人第一回合不能動</p></div>
+    <div class="card step"><div class="num">2</div><h3>站位</h3><p>DM 擺好所有角色與怪物</p></div>
+    <div class="card step"><div class="num">3</div><h3>擲先攻</h3><p>敏捷檢定，由高到低排序</p></div>
+    <div class="card step"><div class="num">4</div><h3>輪流行動</h3><p>依先攻順序</p></div>
+    <div class="card step"><div class="num">5</div><h3>下一輪</h3><p>直到戰鬥結束</p></div>
+  </div>
+  <div class="callout">一「輪（round）」約遊戲內 <span class="n">6</span> 秒；每個人在一輪裡有一個自己的「回合（turn）」。</div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-role="concept" data-wiki="combat">
+  <div class="kicker">Q5｜輪到我了！</div>
+  <h2>一個回合 ＝ <span class="q">移動</span> ＋ <span class="q">一個動作</span></h2>
+  <div class="grid g2">
+    <div class="card"><h3>🏃 移動</h3><p>不超過你的速度，可以拆成兩段：走過去、攻擊、再退開。</p></div>
+    <div class="card"><h3>⚔️ 動作（選一個）</h3><p>攻擊、衝刺、撤離、閃避、協助、躲藏、預備、搜尋、使用物品……</p></div>
+    <div class="card"><h3>✨ 附贈動作</h3><p>只有職業能力或法術明確給你時才有。</p></div>
+    <div class="card"><h3>⚡ 反應</h3><p>在別人回合也能用的即時回應（例：借機攻擊），到你下個回合前只能用一次。</p></div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-role="concept" data-wiki="attacks">
+  <div class="kicker">Q5｜打中了嗎？</div>
+  <h2>攻擊也是 <span class="q">d20</span> 檢定，目標換成 <span class="q">AC</span></h2>
+  <div class="formula"><b>d20</b> ＋ 屬性調整值 ＋ 熟練加值 ≥ 目標 <b>AC</b> → 命中</div>
+  <div class="grid g3">
+    <div class="card"><h3>🛡️ 護甲等級</h3><p>角色的 AC 建角時決定；怪物的 AC 寫在屬性卡上。</p></div>
+    <div class="card"><h3>🌟 天然 20</h3><p>不管加值與 AC 都命中，而且是<strong>重擊</strong>：傷害骰擲兩倍，調整值不加倍。</p></div>
+    <div class="card"><h3>💥 天然 1</h3><p>必定失手。</p></div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-role="concept" data-wiki="death-saves">
+  <div class="kicker">Q6｜生命值歸零</div>
+  <h2>歸零不會馬上死，先擲<span class="q">死亡豁免</span></h2>
+  <div class="grid g2">
+    <div class="card"><h3>怎麼擲</h3>
+      <p>倒地昏迷後，每個回合開始擲 <code>1d20</code>：</p>
+      <p><span class="n">10</span> 以上成功，否則失敗。</p>
+      <p>累積 <span class="n">3</span> 次成功 → 穩定；<span class="n">3</span> 次失敗 → 死亡（不必連續）</p></div>
+    <div class="card"><h3>特殊結果</h3>
+      <p>天然 <span class="n">20</span>：立刻恢復 <span class="n">1</span> 點生命值，醒來！</p>
+      <p>天然 <span class="n">1</span>：算 <span class="n">2</span> 次失敗。</p>
+      <p>恢復任何生命值就會醒來，所以隊友的治療很重要。</p></div>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="slide" data-role="example" data-wiki="delian-tomb">
+  <div class="kicker">實戰｜《迪利安之墓》</div>
+  <h2>一個晚上，把今天的規則全部用一次</h2>
+  <table>
+    <tr><th>場景</th><th>用到的規則</th><th>數值</th></tr>
+    <tr><td>🍺 酒館：鐵匠的女兒被地精擄走</td><td>社交互動</td><td>—</td></tr>
+    <tr><td>👣 鐵匠鋪：追蹤足跡</td><td>屬性檢定</td><td>感知（求生）<code>DC 10</code></td></tr>
+    <tr><td>🌲 森林：地精巡邏隊</td><td>突襲與先攻</td><td><span class="n">2</span> 隻地精</td></tr>
+    <tr><td>🪤 走廊：壓力板</td><td>被動感知</td><td><code>DC 12</code></td></tr>
+    <tr><td>🔪 鐮刀陷阱觸發</td><td>豁免檢定</td><td>敏捷豁免 <code>DC 15</code>，失敗 <code>1d8</code> 揮砍</td></tr>
+    <tr><td>👹 首領房：熊地精</td><td>攻擊 vs AC、死亡豁免</td><td>—</td></tr>
+  </table>
+  <p style="color:var(--muted);margin-top:.6em">原作：Matt Colville《Running the Game》第一集。本系列期末專案《Pocket DM》也重現了這三幕冒險。</p>
+</section>
+
+<!-- 17 -->
+<section class="slide quiz" data-role="quiz" data-wiki="ability-scores,advantage,attacks,death-saves">
+  <div class="kicker">小測驗</div>
+  <h2>學會了嗎？點選答案</h2>
+  <div class="grid g2">
+    <div class="card qcard" data-answer="b"><p><strong>1.</strong> 敏捷 <span class="n">16</span> 的屬性調整值是？</p>
+      <div class="opts"><button data-k="a">+2</button><button data-k="b">+3</button><button data-k="c">+8</button></div>
+      <div class="why" data-why="(16 − 10) ÷ 2 ＝ 3"></div></div>
+    <div class="card qcard" data-answer="a"><p><strong>2.</strong> 同時有優勢和劣勢，要擲幾顆 <code>d20</code>？</p>
+      <div class="opts"><button data-k="a">1 顆</button><button data-k="b">2 顆</button><button data-k="c">3 顆</button></div>
+      <div class="why" data-why="優勢與劣勢互相抵銷，只擲一顆。"></div></div>
+    <div class="card qcard" data-answer="c"><p><strong>3.</strong> 攻擊擲出天然 <span class="n">20</span>，但加總後仍低於 AC？</p>
+      <div class="opts"><button data-k="a">沒打中</button><button data-k="b">DM 決定</button><button data-k="c">命中而且重擊</button></div>
+      <div class="why" data-why="天然 20 不管加值與 AC 都命中，而且是重擊。"></div></div>
+    <div class="card qcard" data-answer="b"><p><strong>4.</strong> 死亡豁免擲出天然 <span class="n">1</span>，記幾次失敗？</p>
+      <div class="opts"><button data-k="a">1 次</button><button data-k="b">2 次</button><button data-k="c">直接死亡</button></div>
+      <div class="why" data-why="天然 1 算兩次失敗；三次失敗才會死亡。"></div></div>
+  </div>
+</section>
+
+<!-- 18 -->
+<section class="slide" data-role="recap" data-wiki="ability-checks,versions">
+  <div class="kicker">重點回顧</div>
+  <h2>今天只要記住一條公式</h2>
+  <div class="formula"><b>d20</b> ＋ 調整值 ≥ <b>目標數字</b>（DC 或 AC）</div>
+  <ul>
+    <li>DM 描述 → 玩家行動 → DM 敘述結果，不確定就擲骰</li>
+    <li>有利擲兩顆取高、不利取低；同時存在就抵銷</li>
+    <li>戰鬥照先攻輪流：移動＋一個動作</li>
+    <li>歸零不會馬上死：死亡豁免三成三敗</li>
+  </ul>
+  <div class="callout rose">📌 查資料前先看版本：本簡報採 <span class="n">2014</span> 規則（SRD 5.1）。<span class="n">2024</span> 新版改了部分規則，例如突襲。</div>
+</section>
+
+<!-- 19 -->
+<section class="slide" data-role="sources" data-wiki="index">
+  <div class="kicker">資料來源（LLM Wiki 原始資料層 S1～S9）</div>
+  <h2>參考資料</h2>
+  <ul class="src-list">
+    <li>S1　SRD 5.1 — Using Ability Scores（<a href="https://5e.d20srd.org/srd/usingAbilityScores.htm">5e.d20srd.org</a>）</li>
+    <li>S2　SRD 5.1 — Combat（<a href="https://5e.d20srd.org/srd/combat/theOrderofCombat.htm">戰鬥順序</a>、<a href="https://5thsrd.org/combat/making_an_attack/">發動攻擊</a>、<a href="https://dandwiki.com/wiki/5e_SRD:Death_Saving_Throw">死亡豁免</a>）</li>
+    <li>S3　D&amp;D Basic Rules（2014）— <a href="https://www.dndbeyond.com/compendium/rules/basic-rules/introduction">Introduction</a></li>
+    <li>S4　D&amp;D Basic Rules（2014）— <a href="https://www.dndbeyond.com/sources/dnd/basic-rules-2014/step-by-step-characters">Step-by-Step Characters</a></li>
+    <li>S5　D&amp;D Beyond — <a href="https://dndbeyond.com/posts/1480-what-is-dungeons-dragons">What is Dungeons &amp; Dragons?</a>、<a href="https://www.dndbeyond.com/sources/dnd/free-rules/the-basics">The Basics</a></li>
+    <li>S6　Wizards of the Coast — <a href="https://dnd.wizards.com/resources/systems-reference-document">Systems Reference Document</a></li>
+    <li>S7　MCDM Wiki — <a href="https://mcdm.fandom.com/wiki/The_Delian_Tomb">The Delian Tomb</a></li>
+    <li>S8　GM Binder — <a href="https://www.gmbinder.com/share/-L_0WX-KKXsZA22VHr5j/-L_0W_Ipo-hPrqMDMMQ6/source">The Delian Tomb（改編版）</a></li>
+    <li>S9　《Pocket DM》期末專案 rules_fallback.json（自有資料，譯名與交叉驗證）</li>
+  </ul>
+  <p class="legal">This work includes material taken from the System Reference Document 5.1 ("SRD 5.1") by Wizards of the Coast LLC and available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License available at https://creativecommons.org/licenses/by/4.0/legalcode.<br>
+  Dungeons &amp; Dragons 為 Wizards of the Coast 的商標；《迪利安之墓》原作為 Matt Colville。本簡報為課程作業之非商業教學用途，僅做規則摘要。</p>
+</section>
+
+</main>
+
+<footer class="footer">
+  <span class="src" id="src">Wiki 來源：—</span>
+  <span class="nav"><span id="count"></span><button type="button" id="prev" aria-label="上一張">◀</button><button type="button" id="next" aria-label="下一張">▶</button></span>
+</footer>
+
+<script>
+(function(){
+  const slides=[...document.querySelectorAll('.slide')];
+  const prog=document.getElementById('progress'), count=document.getElementById('count'), src=document.getElementById('src');
+  let i=Math.max(0,Math.min(slides.length-1,(parseInt(location.hash.slice(1),10)||1)-1));
+  function show(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach((s,k)=>{s.classList.toggle('active',k===i);s.setAttribute('aria-hidden',k===i?'false':'true');});
+    prog.style.width=((i+1)/slides.length*100)+'%';
+    count.textContent=(i+1)+' / '+slides.length+' ';
+    src.textContent='Wiki 來源：'+slides[i].dataset.wiki.split(',').map(w=>w.trim()+'.md').join('、');
+    history.replaceState(null,'','#'+(i+1));
+  }
+  document.getElementById('prev').onclick=()=>show(i-1);
+  document.getElementById('next').onclick=()=>show(i+1);
+  document.addEventListener('keydown',e=>{
+    if(e.target.tagName==='SELECT')return;
+    if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(i+1);}
+    else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(i-1);}
+    else if(e.key==='Home')show(0); else if(e.key==='End')show(slides.length-1);
+    else if((e.key==='r'||e.key==='R')&&slides[i].dataset.role==='demo')roll();
+  });
+  let x0=null;
+  document.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+  document.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>60)show(i+(dx<0?1:-1));x0=null;});
+
+  /* 擲骰器：規則來自 wiki（ability-scores / proficiency / ability-checks / advantage） */
+  function seg(id){const box=document.getElementById(id);box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));});
+    return ()=>box.querySelector('[aria-pressed="true"]').dataset.v;}
+  const getProf=seg('prof'), getMode=seg('mode');
+  const d20=()=>1+Math.floor(Math.random()*20);
+  const fmt=v=>(v>=0?'+ ':'− ')+Math.abs(v);
+  function roll(){
+    const score=+document.getElementById('score').value, mod=Math.floor((score-10)/2);
+    const prof=+getProf(), dc=+document.getElementById('dc').value, mode=getMode();
+    const a=d20(), b=d20(); const two=mode!=='normal';
+    const kept= mode==='adv'?Math.max(a,b): mode==='dis'?Math.min(a,b): a;
+    const dice=document.getElementById('dice');
+    dice.innerHTML='';
+    const mk=(v,dim)=>{const d=document.createElement('div');d.className='d20 spin'+(dim?' dim':'');d.textContent=v;dice.appendChild(d);};
+    if(two){const keepA=(kept===a);mk(a,!keepA);mk(b,keepA);} else mk(a,false);
+    const total=kept+mod+prof;
+    document.getElementById('calc').textContent='d20（'+kept+'） '+fmt(mod)+'（調整值） '+fmt(prof)+'（熟練） ＝ '+total+'　vs　DC '+dc;
+    const v=document.getElementById('verdict'); const ok=total>=dc;
+    v.textContent= ok?'✅ 成功！石門緩緩打開':'❌ 失敗……開鎖器卡住了';
+    v.className='verdict '+(ok?'ok':'bad');
+  }
+  document.getElementById('roll').onclick=roll;
+
+  /* 測驗 */
+  document.querySelectorAll('.qcard').forEach(card=>{
+    card.querySelectorAll('.opts button').forEach(btn=>btn.addEventListener('click',()=>{
+      const right=btn.dataset.k===card.dataset.answer;
+      card.querySelectorAll('.opts button').forEach(x=>x.classList.remove('right','wrong'));
+      btn.classList.add(right?'right':'wrong');
+      const why=card.querySelector('.why'); why.textContent=(right?'答對！':'再想想：')+why.dataset.why;
+    }));
+  });
+  show(i);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{% extends "templates/base.html" %}
+{% block main %}
+<section class="stage" style="padding-bottom:20px">
+  <span class="kicker"><i></i>{{ page.no }}</span>
+  <h1 style="font-size:clamp(28px,3.2vw,42px)">{{ page.title }}</h1>
+  <p class="lede">{{ page.desc }}</p>
+  <div class="cta">
+    <a class="btn" href="{{ root }}{{ page.back }}">← 回到章節</a>
+    <a class="btn" href="{{ site.repo }}/blob/main/{{ page.source }}">{{ gh|safe }}Markdown 原檔</a>
+    <button class="btn" type="button" onclick="print()">列印成冒險手冊</button>
+  </div>
+</section>
+<section class="band" style="padding-top:20px">
+  <article class="doc">
+{{ page.body }}
+  </article>
+</section>
+{% endblock %}

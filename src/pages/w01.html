@@ -1,0 +1,204 @@
+{% extends "templates/base.html" %}
+{% block head %}
+<style>
+.lab{max-width:1080px;margin:clamp(28px,3.2vw,46px) auto 0;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;text-align:left}
+.lab .panel{border:1px solid var(--line);border-radius:16px;background:rgb(255 255 255/.7);padding:18px 20px}
+.lab svg{width:100%;height:auto;display:block;font-family:var(--sans)}
+.ctrl{display:grid;gap:14px}
+.ctrl label{display:grid;gap:4px;font-size:14px;color:var(--muted)}
+.ctrl label b{font-size:15px}
+.ctrl output{font-family:var(--latin);color:var(--ink);font-weight:600}
+.ctrl input[type=range]{width:100%;accent-color:var(--gold)}
+.odds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.odds div{padding:10px;border-radius:10px;background:var(--paper2);text-align:center}
+.odds small{display:block;font-size:12.5px;color:var(--muted)}
+.odds b{font:600 24px/1.3 var(--latin)}
+.eq{padding:12px 14px;border-radius:10px;background:var(--plate);color:var(--pale);font-size:14.5px}
+.eq b{color:var(--goldL);font:600 22px/1 var(--latin)}
+.dice{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.die{width:52px;height:52px;display:grid;place-items:center;font:700 20px var(--latin);color:var(--pale);background:var(--plate);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);transition:transform .5s}
+.die.lo{opacity:.35}
+.die.spin{transform:rotate(360deg)}
+#rollMsg{font-size:14px;color:var(--text)}
+@media(max-width:899px){.lab{grid-template-columns:minmax(0,1fr)}}
+</style>
+{% endblock %}
+{% block main %}
+<section class="stage" id="top">
+  <span class="kicker"><i></i>{{ page.no }}・創意複合函數 × 手繪風視覺化</span>
+  <span class="eyebrow">Chapter I・The Value of Advantage</span>
+  <h1>優勢值多少？</h1>
+  <p class="lede">D&amp;D 玩家常說「<strong>優勢大概等於 +5</strong>」。這一章用一個複合函數、一張 xkcd 手繪風圖表和十萬次擲骰模擬，把這句口耳相傳的經驗法則算清楚：它只在某個難度成立，而且剛好是一條拋物線。</p>
+  <div class="cta">
+    <a class="btn pri" href="#lab">親手調調看</a>
+    <a class="btn" href="https://colab.research.google.com/github/facser/genai-portfolio/blob/main/weeks/w01/w01_advantage.ipynb">在 Colab 開啟</a>
+    <a class="btn" href="{{ site.repo }}/blob/main/weeks/w01/w01_advantage.ipynb">{{ gh|safe }}看 notebook</a>
+  </div>
+
+  <div class="lab" id="lab" aria-label="命中機率互動實驗室">
+    <div class="panel">
+      <svg id="chart" viewBox="0 0 640 380" role="img" aria-label="命中機率對 DC 的曲線圖"></svg>
+    </div>
+    <div class="panel ctrl">
+      <label><span><b>難度 DC</b>：<output id="dcOut">15</output></span><input id="dc" type="range" min="5" max="25" value="15"></label>
+      <label><span><b>你的調整值</b>：<output id="modOut">+3</output></span><input id="mod" type="range" min="-1" max="11" value="3"></label>
+      <div class="odds">
+        <div><small>劣勢</small><b id="pDis">–</b></div>
+        <div><small>一般</small><b id="pNor">–</b></div>
+        <div><small>優勢</small><b id="pAdv">–</b></div>
+      </div>
+      <div class="eq">在這個難度，優勢等於 <b id="bonus">+0</b> 點加值<br><span id="eqNote" style="color:var(--pmuted);font-size:13.5px"></span></div>
+      <div class="dice">
+        <button class="btn" type="button" id="roll">擲兩顆 d20（優勢）</button>
+        <span class="die" id="d1">?</span><span class="die" id="d2">?</span>
+      </div>
+      <div id="rollMsg" aria-live="polite">按下按鈕，用優勢擲一次看看。</div>
+    </div>
+  </div>
+
+  <div class="summary-cards">
+    <div class="scard rv"><b>「優勢 ≈ +5」只對了一半</b><p>只有在需要擲 10–11 點時成立；需要擲 19 以上時，優勢只值 +1.8。</p></div>
+    <div class="scard rv"><b>一條拋物線就說完了</b><p>等效加值 b(x) = 20·p(x)·(1−p(x))，線性函數包在二次函數裡的複合函數。</p></div>
+    <div class="scard rv"><b>十萬次模擬驗證</b><p>numpy 擲十萬組骰子，所有難度的理論值和模擬值誤差都小於 0.31 個百分點。</p></div>
+  </div>
+</section>
+
+<section class="band plates" aria-labelledby="works-h">
+  <div class="wrap">
+    <div class="split">
+      <h2 id="works-h">三張手繪風圖表</h2>
+      <p>全部由 notebook 產生，<code>plt.xkcd()</code> 手繪效果，加上中文字型備援與箭頭註解。點圖可以放大。</p>
+    </div>
+    <div class="grid3">
+      <figure class="fig"><a class="zoom" href="img/fig1-hit-curves.png" data-cap="圖一：優勢、一般、劣勢三條命中率曲線，點點是十萬次模擬"><img src="img/fig1-hit-curves.png" alt="三條命中率曲線" loading="lazy"></a><figcaption><b>圖一・命中率曲線</b>金色區域最寬處，就是優勢最值錢的地方。</figcaption></figure>
+      <figure class="fig"><a class="zoom" href="img/fig2-equiv-bonus.png" data-cap="圖二：優勢的等效加值是一條拋物線，最高 +5"><img src="img/fig2-equiv-bonus.png" alt="等效加值拋物線" loading="lazy"></a><figcaption><b>圖二・等效加值</b>DC 11 左右到達 +5 的頂點。</figcaption></figure>
+      <figure class="fig"><a class="zoom" href="img/fig3-ability-scores.png" data-cap="圖三：3d6 與 4d6 去最低的屬性值分布"><img src="img/fig3-ability-scores.png" alt="屬性值分布長條圖" loading="lazy"></a><figcaption><b>圖三・建角擲屬性</b>4d6 去最低平均 12.25，比 3d6 多 1.8 點。</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="how" aria-labelledby="how-h">
+  <div class="sec">
+    <header><h2 id="how-h"><span class="num">HOW</span>怎麼算的<span class="sub">從一顆 d20 的機率，推到優勢的等效加值。</span></h2></header>
+    <div>
+      <h3>1. 三個機率函數</h3>
+      <p>令「需要擲出的點數」<code>x = DC − 調整值</code>。一顆 d20 成功的機率是 <code>p(x) = (21 − x) / 20</code>，限制在 0 到 1 之間。</p>
+      <div class="tbl"><table>
+        <thead><tr><th>情況</th><th>規則</th><th>成功機率</th></tr></thead>
+        <tbody>
+          <tr><td>一般</td><td>擲一顆</td><td><code>p</code></td></tr>
+          <tr><td>優勢</td><td>擲兩顆取高：一顆成功就成功</td><td><code>1 − (1 − p)²</code></td></tr>
+          <tr><td>劣勢</td><td>擲兩顆取低：兩顆都要成功</td><td><code>p²</code></td></tr>
+        </tbody>
+      </table></div>
+      <h3>2. 換算成加值</h3>
+      <p>一點加值等於 5% 命中率，所以優勢多出的命中率除以 0.05，就是它「等於幾點加值」：</p>
+      <div class="callout"><p><code>b(x) = (p_adv − p) / 0.05 = 20 · p(x) · (1 − p(x))</code></p><p>p = 0.5 時有最大值 5，也就是需要擲 10.5 點（DC 11 左右）時，優勢最值錢。</p></div>
+      <h3>3. 用模擬驗證</h3>
+      <p>用 <code>numpy</code> 一次產生 10 萬組兩顆 d20，算出每個難度下取高、取低的成功率，和理論值逐一比對（完整表格在 <code>advantage_simulation.csv</code>）：</p>
+      <div class="tbl"><table>
+        <thead><tr><th class="n">需要點數</th><th class="n">一般（理論／模擬）</th><th class="n">優勢（理論／模擬）</th><th class="n">劣勢（理論／模擬）</th></tr></thead>
+        <tbody>
+          <tr><td class="n">5</td><td class="n">0.800／0.802</td><td class="n">0.960／0.961</td><td class="n">0.640／0.640</td></tr>
+          <tr><td class="n">11</td><td class="n">0.500／0.500</td><td class="n">0.750／0.750</td><td class="n">0.250／0.249</td></tr>
+          <tr><td class="n">16</td><td class="n">0.250／0.251</td><td class="n">0.438／0.437</td><td class="n">0.063／0.062</td></tr>
+        </tbody>
+      </table></div>
+      <details class="tech"><summary>核心程式碼</summary><div class="inner">
+<div class="code-box"><pre>def p_normal(x):
+    return np.clip((21 - np.asarray(x, dtype=float)) / 20, 0, 1)
+
+def p_adv(x):
+    p = p_normal(x)
+    return 1 - (1 - p) ** 2
+
+def equiv_bonus(x):          # 優勢等於幾點加值
+    p = p_normal(x)
+    return 20 * p * (1 - p)
+
+rng = np.random.default_rng(20)
+d1, d2 = rng.integers(1, 21, (2, 100_000))
+sim_adv = (np.maximum(d1, d2) >= need).mean()</pre></div>
+      </div></details>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="iter" aria-labelledby="iter-h">
+  <div class="sec">
+    <header><h2 id="iter-h"><span class="num">REQUIREMENTS</span>作業要求對照<span class="sub">每一項技術要求，都用來回答同一個跑團問題。</span></h2></header>
+    <div>
+      <div class="tbl"><table>
+        <thead><tr><th>要求</th><th>在這份作業裡</th></tr></thead>
+        <tbody>
+          <tr><td>自訂複合函數</td><td>優勢的等效加值 b(x) = 20·p(x)·(1−p(x))：線性函數包在二次函數裡，有清楚的數學結論</td></tr>
+          <tr><td>numpy 取樣</td><td>對每個目標值計算三個機率函數，並用模擬擲骰驗證</td></tr>
+          <tr><td>pandas 表格</td><td>把理論值與十萬次模擬整理成對照表（<code>advantage_simulation.csv</code>）</td></tr>
+          <tr><td>xkcd 手繪風</td><td>三張圖表都用 <code>plt.xkcd()</code> 繪製</td></tr>
+          <tr><td>annotate 註解</td><td>用箭頭標出「優勢最值錢」的 DC 11、「太簡單」的區間和模擬點</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="link" aria-labelledby="link-h">
+  <div class="sec">
+    <header><h2 id="link-h"><span class="num">FOR POCKET DM</span>它為主線帶來什麼</h2></header>
+    <div>
+      {{ slot("weeks/w01/img/cover.webp", "16/9", "章節插畫：優勢值多少？", "同首頁章節卡封面") }}
+      <p style="margin-top:1.4em">Pocket DM 的規劃 Agent（第 08 週）要替玩家的行動決定 DC。這一章的結論變成它的設計原則：<strong>讓 DC 落在「需要擲 8 到 14」之間</strong>，優勢與劣勢才會有感；第三張圖的屬性值分布，則是第 02 週「角色卡讀卡機」要辨識的數字範圍。</p>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const p = need => Math.min(1, Math.max(0, (21 - need) / 20));
+  const adv = need => 1 - (1 - p(need)) ** 2;
+  const dis = need => p(need) ** 2;
+  const svg = $('chart'), W = 640, H = 380, L = 46, R = 16, T = 18, B = 40;
+  const X = dc => L + (dc - 5) / 20 * (W - L - R);
+  const Y = v => T + (1 - v) * (H - T - B);
+  const ns = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs, text) => { const e = document.createElementNS(ns, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; svg.appendChild(e); return e; };
+
+  function draw() {
+    const dc = +$('dc').value, mod = +$('mod').value;
+    svg.innerHTML = '';
+    for (let v = 0; v <= 1.001; v += .25) { el('line', { x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: '#D8CDB8' }); el('text', { x: L - 8, y: Y(v) + 4, 'text-anchor': 'end', 'font-size': 11, fill: '#6B6157' }, Math.round(v * 100) + '%'); }
+    for (let d = 5; d <= 25; d += 5) el('text', { x: X(d), y: H - 18, 'text-anchor': 'middle', 'font-size': 11, fill: '#6B6157' }, 'DC ' + d);
+    const path = f => { let s = ''; for (let d = 5; d <= 25; d += .25) s += (s ? 'L' : 'M') + X(d).toFixed(1) + ',' + Y(f(d - mod)).toFixed(1); return s; };
+    let area = path(adv); for (let d = 25; d >= 5; d -= .25) area += 'L' + X(d).toFixed(1) + ',' + Y(p(d - mod)).toFixed(1);
+    el('path', { d: area + 'Z', fill: 'rgb(242 181 68 / .18)' });
+    el('path', { d: path(adv), fill: 'none', stroke: '#C8901E', 'stroke-width': 3 });
+    el('path', { d: path(p), fill: 'none', stroke: '#1F1A17', 'stroke-width': 2.2 });
+    el('path', { d: path(dis), fill: 'none', stroke: '#9F1239', 'stroke-width': 3 });
+    el('line', { x1: X(dc), x2: X(dc), y1: T, y2: H - B, stroke: '#3B4F9A', 'stroke-dasharray': '4 4' });
+    for (const [f, c] of [[adv, '#C8901E'], [p, '#1F1A17'], [dis, '#9F1239']]) el('circle', { cx: X(dc), cy: Y(f(dc - mod)), r: 5, fill: c, stroke: '#fff', 'stroke-width': 2 });
+    el('text', { x: W - R, y: T + 12, 'text-anchor': 'end', 'font-size': 12, fill: '#6B6157' }, '金＝優勢　黑＝一般　紅＝劣勢');
+
+    const need = dc - mod, pn = p(need), b = 20 * pn * (1 - pn);
+    $('dcOut').textContent = dc; $('modOut').textContent = (mod >= 0 ? '+' : '') + mod;
+    $('pDis').textContent = Math.round(dis(need) * 100) + '%';
+    $('pNor').textContent = Math.round(pn * 100) + '%';
+    $('pAdv').textContent = Math.round(adv(need) * 100) + '%';
+    $('bonus').textContent = '+' + b.toFixed(1);
+    $('eqNote').textContent = need <= 1 ? '不擲也會成功，優勢沒有用。' : need > 20 ? '擲 20 也不夠，優勢也救不了。'
+      : `你需要擲出 ${need} 以上；${Math.abs(need - 10.5) < 2 ? '正好在優勢最值錢的區間。' : need < 10.5 ? '目標偏簡單，優勢效果變小。' : '目標偏難，優勢效果變小。'}`;
+  }
+  $('dc').addEventListener('input', draw); $('mod').addEventListener('input', draw); draw();
+
+  $('roll').addEventListener('click', () => {
+    const a = 1 + Math.floor(Math.random() * 20), c = 1 + Math.floor(Math.random() * 20);
+    const hi = Math.max(a, c), dc = +$('dc').value, mod = +$('mod').value;
+    for (const [id, v] of [['d1', a], ['d2', c]]) { const d = $(id); d.classList.remove('spin', 'lo'); void d.offsetWidth; d.classList.add('spin'); d.textContent = v; if (v !== hi || (a === c && id === 'd2')) d.classList.add('lo'); }
+    const total = hi + mod;
+    $('rollMsg').innerHTML = `取高 <b>${hi}</b> ${mod >= 0 ? '+' : '−'} ${Math.abs(mod)} = <b>${total}</b>，對上 DC ${dc}：<b style="color:${total >= dc ? 'var(--moss)' : 'var(--crimson)'}">${total >= dc ? '成功' : '失敗'}</b>` + (Math.min(a, c) + mod < dc && total >= dc ? '（沒有優勢就失敗了！）' : '');
+  });
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>角色卡讀卡機：讓神經網路讀懂手寫的屬性值｜Pocket DM 法典</title>
+<meta name="description" content="自己設計 MLP 辨識手寫數字，再延伸成讀取紙本角色卡、換算屬性調整值。">
+<meta property="og:title" content="角色卡讀卡機：讓神經網路讀懂手寫的屬性值｜Pocket DM 法典">
+<meta property="og:description" content="自己設計 MLP 辨識手寫數字，再延伸成讀取紙本角色卡、換算屬性調整值。">
+<meta name="theme-color" content="#0F1424">
+<link rel="icon" href="../../assets/d20.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+.reader{max-width:1100px;margin:clamp(28px,3.2vw,46px) auto 0;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;text-align:left}
+.reader .panel{border:1px solid var(--line);border-radius:16px;background:rgb(255 255 255/.7);padding:18px 20px}
+#ask{font:600 18px/1.4 var(--serif);color:var(--ink);margin:0 0 10px}
+#pad{width:100%;aspect-ratio:2/1;border-radius:12px;border:1.5px solid var(--line2);background:#fff;touch-action:none;cursor:crosshair;
+  background-image:linear-gradient(90deg,transparent calc(50% - .5px),var(--line) calc(50% - .5px),var(--line) calc(50% + .5px),transparent calc(50% + .5px))}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.row .btn{min-height:40px}
+#seen{display:flex;gap:10px;min-height:76px;margin-top:12px}
+#seen figure{margin:0;text-align:center}
+#seen canvas{width:56px;height:56px;image-rendering:pixelated;border:1px solid var(--line);border-radius:6px}
+#seen figcaption{font-size:12.5px;color:var(--muted)}
+#seen figcaption b{font:600 16px var(--latin);color:var(--ink)}
+#result{font-size:15px}
+#result .big{font:600 24px var(--latin);color:var(--crimson)}
+#sheet{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+#sheet .cell{display:grid;justify-items:center;padding:10px 6px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+#sheet .cell.now{border-color:var(--crimson);box-shadow:0 0 0 2px rgb(159 18 57/.15)}
+#sheet small{font-size:12.5px;color:var(--muted)}
+#sheet b{font:600 24px/1.2 var(--latin)}
+#sheet span{font-size:13px;color:var(--gold);min-height:1.3em}
+#json{margin:0;max-height:150px;font-size:12px;padding:12px 14px}
+#status{font-size:13px;color:var(--muted);margin:10px 0 0}
+@media(max-width:899px){.reader{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body style="--c:var(--azure)">
+<nav class="bar" aria-label="主導覽列">
+  <a class="mark" href="../../index.html"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#A8761C" stroke-width="2.6" stroke-linejoin="round"><path d="M32 3 57 17.5v29L32 61 7 46.5v-29Z" fill="#0F1424"/><path d="M32 3 19.5 24h25ZM19.5 24 7 17.5M44.5 24 57 17.5M19.5 24 32 45l12.5-21M32 45 7 46.5M32 45l25 1.5M32 45v16M19.5 24 7 46.5M44.5 24 57 46.5" stroke="#F2B544"/></svg>
+Pocket DM 法典</a>
+  <div class="links">
+    <a href="../../index.html#chapters">十一個章節</a>
+    <a href="../../index.html#path">主線</a>
+    <a href="../../final/index.html">期末 Pocket DM</a>
+    <a href="../../cast/index.html">角色設定</a>
+    <a href="../../index.html#about">關於</a>
+  </div>
+  <a class="gh" href="https://github.com/facser/genai-portfolio" aria-label="GitHub 原始碼"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>GitHub</a>
+</nav>
+
+<main>
+<section class="stage" id="top">
+  <span class="kicker"><i></i>第 02 週・設計你的神經網路</span>
+  <span class="eyebrow">Chapter II・The Sheet Reader</span>
+  <h1>角色卡讀卡機</h1>
+  <p class="lede">跑團時大家常在紙本角色卡上手寫屬性值。這一章完成課堂要求的 MNIST 手寫數字辨識，比較四種網路架構，再多走一步：<strong>把兩位數切開、逐位辨識、換算成調整值</strong>，輸出 Pocket DM 可以匯入的角色資料。下面的辨識模型就在你的瀏覽器裡執行。</p>
+
+  <div class="reader" id="reader" aria-label="手寫屬性值辨識">
+    <div class="panel">
+      <p id="ask">請寫下「力量」的屬性值</p>
+      <canvas id="pad" width="336" height="168" aria-label="手寫板：寫一個 3 到 18 的數字"></canvas>
+      <div class="row">
+        <button class="btn pri" type="button" id="ok" disabled>確認，下一項</button>
+        <button class="btn" type="button" id="clear">清除重寫</button>
+      </div>
+      <div id="seen" aria-label="模型看到的 28×28 圖像"></div>
+      <div id="result" aria-live="polite"></div>
+      <p id="status">模型載入中…</p>
+    </div>
+    <div class="panel">
+      <div id="sheet" aria-label="角色卡"></div>
+      <div class="code-box" style="margin:0"><pre id="json"></pre></div>
+      <div class="row"><button class="btn" type="button" id="reset">重填角色卡</button></div>
+    </div>
+  </div>
+
+  <div class="summary-cards">
+    <div class="scard rv"><b>四種架構的實驗</b><p>從 7,850 個參數的線性模型到 23 萬參數的兩層網路，準確率 92.6% → 98.0%。</p></div>
+    <div class="scard rv"><b>107 KB，在瀏覽器裡跑</b><p>選用 128-64 的兩層網路，int8 量化後只有 107 KB，準確率 97.63% → 97.61%，幾乎沒掉。</p></div>
+    <div class="scard rv"><b>讀整張角色卡</b><p>200 張合成角色卡，單格屬性值正確率 96.8%，六格全對 83.0%。</p></div>
+  </div>
+</section>
+
+<section class="band" id="design" aria-labelledby="design-h">
+  <div class="sec">
+    <header><h2 id="design-h"><span class="num">DESIGN</span>設計網路：一次只改一件事<span class="sub">每個架構訓練 8 個 epoch，留 10% 當驗證集。</span></h2></header>
+    <div>
+      <div class="tbl"><table>
+        <thead><tr><th>架構</th><th class="n">參數量</th><th class="n">測試準確率</th><th class="n">訓練秒數（CPU）</th></tr></thead>
+        <tbody>
+          <tr><td>A 線性（無隱藏層）</td><td class="n">7,850</td><td class="n">92.58%</td><td class="n">5.5</td></tr>
+          <tr><td>B 一層 128</td><td class="n">101,770</td><td class="n">97.55%</td><td class="n">7.7</td></tr>
+          <tr><td><b>C 兩層 128-64（選用）</b></td><td class="n">109,386</td><td class="n">97.63%</td><td class="n">10.9</td></tr>
+          <tr><td>D 兩層 256-128＋Dropout</td><td class="n">235,146</td><td class="n">97.96%</td><td class="n">15.2</td></tr>
+        </tbody>
+      </table></div>
+      <figure class="fig"><a class="zoom" href="img/fig1-architectures.png" data-cap="四種架構的驗證準確率與參數量"><img src="img/fig1-architectures.png" alt="四種架構的驗證準確率曲線與參數量散布圖" loading="lazy"></a><figcaption><b>加一層隱藏層是最大的跳躍</b>（+4.97 個百分點）；之後加寬、加深、加 Dropout 只再多 0.4 個百分點，參數卻翻倍。</figcaption></figure>
+      <div class="callout"><p><b>為什麼選 C 不選 D：</b>D 準確率高 0.33 個百分點，但參數多一倍、檔案大一倍。讀卡機要在瀏覽器上即時執行，C 是準確率和大小之間最好的平衡。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band plates" aria-labelledby="err-h">
+  <div class="wrap">
+    <div class="split">
+      <h2 id="err-h">模型錯在哪裡？</h2>
+      <p>最常搞混的三組：5 被看成 3（20 次）、9 被看成 4（12 次）、8 被看成 2（9 次）。對讀卡機影響最大的是 5 和 3：屬性值 15 和 13 的調整值都是 +2 和 +1，差一點就差一級。</p>
+    </div>
+    <div class="pair">
+      <figure class="fig"><a class="zoom" href="img/fig2-confusion.png" data-cap="混淆矩陣（只顯示錯誤）"><img src="img/fig2-confusion.png" alt="混淆矩陣" loading="lazy"></a><figcaption><b>混淆矩陣</b>對角線以外的格子，就是模型犯的錯。</figcaption></figure>
+      <figure class="fig"><a class="zoom" href="img/fig3-mistakes.png" data-cap="錯誤範例"><img src="img/fig3-mistakes.png" alt="辨識錯誤的手寫數字範例" loading="lazy"></a><figcaption><b>錯誤範例</b>不少連人都要看兩次。</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="reader-how" aria-labelledby="rh-h">
+  <div class="sec">
+    <header><h2 id="rh-h"><span class="num">PIPELINE</span>讀卡機怎麼運作<span class="sub">notebook 和網頁用同一套四步驟。</span></h2></header>
+    <div>
+      <ol class="iter">
+        <li data-v="1"><b>切格子</b><p>角色卡的六個欄位位置固定，直接裁切。</p></li>
+        <li data-v="2"><b>切數字</b><p>對每一格做直行投影：整行都是空白的地方，就是兩個數字的分界。</p></li>
+        <li data-v="3"><b>正規化成 MNIST 的樣子</b><p>裁掉邊界、縮到 20×20、依重心放進 28×28——MNIST 原始資料就是這樣處理的，少了這步辨識率會大幅下降。上方互動區顯示的小圖就是模型實際看到的輸入。</p></li>
+        <li data-v="4" class="ok"><b>辨識與換算</b><p>模型逐位辨識，組回屬性值，調整值 = ⌊(屬性值 − 10) ÷ 2⌋，輸出成 JSON。</p></li>
+      </ol>
+      <figure class="fig"><a class="zoom" href="img/fig4-sheet.png" data-cap="合成角色卡與讀卡結果"><img src="img/fig4-sheet.png" alt="用 MNIST 手寫數字合成的角色卡與讀卡結果" loading="lazy"></a><figcaption><b>合成角色卡</b>屬性值用第 01 週的 4d6 去最低擲出，數字取自 MNIST 測試集（模型沒看過）。</figcaption></figure>
+      <div class="callout warn"><p><b>限制：</b>合成角色卡比真實照片乾淨得多。拿手機拍紙本卡片，還需要透視校正、光線補償和二值化，這是讀卡機下一步要做的事。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="iter" aria-labelledby="iter-h">
+  <div class="sec">
+    <header><h2 id="iter-h"><span class="num">NOTEBOOK</span>筆記本與程式<span class="sub">四種架構對照、錯誤分析、int8 量化匯出、兩位數切割與讀卡流程，最後輸出 Pocket DM 的角色資料。</span></h2></header>
+    <div>
+      <a class="zoom slot-img " href="../../weeks/w02/img/cover.webp" data-cap="章節插畫：角色卡讀卡機"><img src="../../weeks/w02/img/cover.webp" alt="章節插畫：角色卡讀卡機" loading="lazy" style="aspect-ratio:16/9;width:100%;object-fit:cover"></a>
+      <p style="margin-top:1.4em"><a href="https://colab.research.google.com/github/facser/genai-portfolio/blob/main/weeks/w02/w02_sheet_reader.ipynb">在 Colab 開啟 notebook</a>・<a href="https://github.com/facser/genai-portfolio/blob/main/weeks/w02/w02_sheet_reader.ipynb">在 GitHub 檢視</a>・<a href="reader.js">網頁辨識程式 reader.js</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="band" aria-label="上一章與下一章" style="border-top:1px solid var(--line)">
+  <div class="pager">
+<a href="../../weeks/w01/index.html"><small>← 上一章・第 01 週</small><b>優勢值多少？用一條函數曲線回答跑團老問題</b></a><a class="next" href="../../weeks/w03/index.html"><small>下一章・第 03 週 →</small><b>找不到 DM 的玩家：AI 地下城主的需求定義</b></a>  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4>Pocket DM 法典</h4>
+        <p style="margin:0">政大「文字與圖像生成原理」・2026 秋季學期<br>一學期的作業，一條主線：做出一位 AI 地下城主。</p>
+      </div>
+      <div><h4>序章</h4><ul><li><a href="../../weeks/w01/index.html">第 01 週・優勢值多少？</a></li><li><a href="../../weeks/w02/index.html">第 02 週・角色卡讀卡機</a></li></ul></div>
+      <div><h4>主線</h4><ul><li><a href="../../weeks/w03/index.html">第 03 週・找不到 DM 的玩家</a></li><li><a href="../../weeks/w04/index.html">第 04 週・三小時的冒險</a></li><li><a href="../../weeks/w05/index.html">第 05 週・Pocket DM v0.1</a></li><li><a href="../../weeks/w06-07/index.html">第 06–07 週・會查規則書的 DM</a></li><li><a href="../../weeks/w08/index.html">第 08 週・真的擲骰</a></li></ul></div>
+      <div><h4>完成</h4><ul><li><a href="../../weeks/w09/index.html">第 09 週・給 AI 的協作規範</a></li><li><a href="../../weeks/w10/index.html">第 10 週・一顆 d20 開始的冒險</a></li><li><a href="../../weeks/w12/index.html">第 12 週・d20 法典</a></li><li><a href="../../final/index.html">期末專案・Pocket DM</a></li><li><a href="../../cast/index.html">角色設定・冒險人物誌</a></li></ul></div>
+    </div>
+    <div class="fine"><p>本作品為非官方同人創作，與 Wizards of the Coast 無關，亦未經其認可。Dungeons &amp; Dragons 及《失落的凡戴爾礦坑》中的角色、地名為 Wizards of the Coast 之商標與智慧財產；規則術語引用自 SRD 5.1（CC-BY-4.0）。本站僅作課堂作品集展示、不販售。自己撰寫的文字與程式碼以 MIT 授權釋出。最後更新：2026-12-13</p></div>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/d20data.js"></script><script src="reader.js" defer></script></body>
+</html>

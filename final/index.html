@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pocket DM：一位會查規則、真的擲骰、看得見戰場的 AI 地下城主｜Pocket DM 法典</title>
+<meta name="description" content="前面十章的能力全部組在一起：RAG、多 Agent、真實擲骰、Three.js 3D 場景，改編《失落的凡戴爾礦坑》第一章。">
+<meta property="og:title" content="Pocket DM：一位會查規則、真的擲骰、看得見戰場的 AI 地下城主｜Pocket DM 法典">
+<meta property="og:description" content="前面十章的能力全部組在一起：RAG、多 Agent、真實擲骰、Three.js 3D 場景，改編《失落的凡戴爾礦坑》第一章。">
+<meta name="theme-color" content="#0F1424">
+<link rel="icon" href="../assets/d20.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:1.2em 0 2em}
+.modes div{padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:rgb(255 255 255/.6);font-size:14.5px;line-height:1.65}
+.modes b{display:block;font-size:16px;margin-bottom:4px}
+.modes .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:.5em;vertical-align:.05em}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.acts figcaption{font-size:14px;line-height:1.6;color:var(--pmuted);padding-top:12px}
+.acts figcaption b{display:block;color:var(--pale);font-weight:500}
+.tree{font:13.5px/1.75 var(--mono);white-space:pre;overflow:auto;padding:16px 18px;border-radius:12px;background:var(--plate);color:var(--pale)}
+.tree i{color:var(--pmuted);font-style:normal}
+@media(max-width:899px){.modes,.acts{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body style="--c:var(--gold)">
+<nav class="bar" aria-label="主導覽列">
+  <a class="mark" href="../index.html"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#A8761C" stroke-width="2.6" stroke-linejoin="round"><path d="M32 3 57 17.5v29L32 61 7 46.5v-29Z" fill="#0F1424"/><path d="M32 3 19.5 24h25ZM19.5 24 7 17.5M44.5 24 57 17.5M19.5 24 32 45l12.5-21M32 45 7 46.5M32 45l25 1.5M32 45v16M19.5 24 7 46.5M44.5 24 57 46.5" stroke="#F2B544"/></svg>
+Pocket DM 法典</a>
+  <div class="links">
+    <a href="../index.html#chapters">十一個章節</a>
+    <a href="../index.html#path">主線</a>
+    <a href="../final/index.html">期末 Pocket DM</a>
+    <a href="../cast/index.html">角色設定</a>
+    <a href="../index.html#about">關於</a>
+  </div>
+  <a class="gh" href="https://github.com/facser/genai-portfolio" aria-label="GitHub 原始碼"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>GitHub</a>
+</nav>
+
+<main>
+<section class="stage" id="top">
+  <span class="kicker"><i></i>期末專案・RAG × Multi-Agent × Three.js</span>
+  <span class="eyebrow">Finale・Lost Mine of Phandelver</span>
+  <h1>Pocket DM</h1>
+  <p class="lede">一位放在口袋裡的地下城主。冒險改編自新手模組《失落的凡戴爾礦坑》第一章〈哥布林之箭〉：<strong>石丘旅店接任務 → 三豬小徑伏擊戰 → 克拉格莫藏身洞首領戰</strong>。畫面上沒有劇情按鈕：你要點場景裡的人和物件、觀察四周，或用自己的話宣告行動；Agent 判斷你做到了哪個藏起來的劇本條件、程式真的擲骰、DM 再把結果說成故事。戰鬥照 5e 的先攻、動作、附贈動作與反應進行。整學期每一章都是它的一個零件。</p>
+  <div class="cta">
+    <a class="btn pri" href="play/index.html">開始冒險</a>
+    <a class="btn" href="../cast/index.html">角色設定</a>
+    <a class="btn" href="#rules">玩法規則</a>
+    <a class="btn" href="#arch">系統架構</a>
+    <a class="btn" href="https://github.com/facser/genai-portfolio/tree/main/final/source">原始碼</a>
+  </div>
+  <div class="device">
+    <div class="screen wide">
+      <button class="play" type="button" data-src="play/index.html" data-title="Pocket DM">
+        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#A8761C" stroke-width="2.6" stroke-linejoin="round"><path d="M32 3 57 17.5v29L32 61 7 46.5v-29Z" fill="#0F1424"/><path d="M32 3 19.5 24h25ZM19.5 24 7 17.5M44.5 24 57 17.5M19.5 24 32 45l12.5-21M32 45 7 46.5M32 45l25 1.5M32 45v16M19.5 24 7 46.5M44.5 24 57 46.5" stroke="#F2B544"/></svg>
+
+        <span>點一下，在這裡開始遊玩<small>不需要後端：在「⚙️ 設定」填自己的免費 Gemini 金鑰，就由 AI 當 DM；沒填也能玩（瀏覽器內建的模擬 Agent）</small></span>
+      </button>
+    </div>
+  </div>
+  <div class="summary-cards">
+    <div class="scard rv"><b>LLM 只提案，程式才擲骰</b><p>規劃 Agent 輸出結構化 JSON，驗證層強制劇本 DC、背包道具與戰鬥資源，骰子和扣血全由程式執行。</p></div>
+    <div class="scard rv"><b>零成本、全部在前端</b><p>放上 GitHub Pages 就能玩：玩家自備免費的 Gemini 金鑰，瀏覽器直接呼叫 Gemini，不必架伺服器。額度用完或斷線時一層層降級：內建判斷、關鍵字規則檢索、模板敘事，遊戲不會卡住。</p></div>
+    <div class="scard rv"><b>3D 場景與角色</b><p>Three.js 打造旅店、林間小徑與洞穴；主角艾登和哥布林是圖生 3D（Hunyuan3D-2.1）再經 Mixamo 綁骨的模型，會走、會砍、會倒地。角色站在 5 呎方格上，距離與近戰範圍直接由格子算出來。</p></div>
+  </div>
+</section>
+
+<section class="band plates" aria-labelledby="acts-h">
+  <div class="wrap">
+    <div class="split">
+      <h2 id="acts-h">三幕冒險</h2>
+      <p>每一幕都有劇本寫死的 DC 與條件，但不會列成選項給玩家挑；玩家的自由宣告和點擊會被對應回這些條件，所以劇情不會被 LLM 帶歪，也不會被按鈕劇透。</p>
+    </div>
+    <div class="acts">
+      <figure style="margin:0"><a class="zoom slot-img " href="../final/img/act1-tavern.webp" data-cap="第一幕・石丘旅店"><img src="../final/img/act1-tavern.webp" alt="第一幕・石丘旅店" loading="lazy" style="aspect-ratio:16/10;width:100%;object-fit:cover"></a><figcaption><b>第一幕・凡達林鎮石丘旅店</b>點哈莉亞交談：講價、打聽傳聞、看穿她的盤算都要自己開口</figcaption></figure>
+      <figure style="margin:0"><a class="zoom slot-img " href="../final/img/act2-forest.webp" data-cap="第二幕・三豬小徑伏擊"><img src="../final/img/act2-forest.webp" alt="第二幕・三豬小徑伏擊" loading="lazy" style="aspect-ratio:16/10;width:100%;object-fit:cover"></a><figcaption><b>第二幕・三豬小徑</b>插滿黑羽箭的死馬、荊棘叢裡的伏兵：識破後繞過視野偷襲</figcaption></figure>
+      <figure style="margin:0"><a class="zoom slot-img " href="../final/img/act3-hideout.webp" data-cap="第三幕・克拉格莫藏身洞"><img src="../final/img/act3-hideout.webp" alt="第三幕・克拉格莫藏身洞" loading="lazy" style="aspect-ratio:16/10;width:100%;object-fit:cover"></a><figcaption><b>第三幕・克拉格莫藏身洞</b>摸到哨兵身邊偷襲、木柵門、絆索、熊地精首領與符文箱</figcaption></figure>
+    </div>
+    <figure style="margin:1.6em 0 0"><a class="zoom slot-img " href="../final/img/3d-ingame.webp" data-cap="第二幕・3D 艾登對上哥布林伏兵"><img src="../final/img/3d-ingame.webp" alt="第二幕・3D 艾登對上哥布林伏兵" loading="lazy" style="aspect-ratio:16/10;width:100%;object-fit:cover"></a><figcaption><b>3D 角色</b>伏擊戰中的艾登（藍圈）與兩名克拉格莫伏兵都是從 A 字站姿圖生成的模型，劍、盾、彎刀在執行時掛到手部骨頭上。製作過程見 <a href="../weeks/w12/index.html#model3d" style="color:var(--goldL)">第 12 章・圖生 3D</a>。</figcaption></figure>
+    <p style="margin-top:1.4em;font-size:14px;color:var(--pmuted)">非官方同人改編，與 Wizards of the Coast 無關，亦未經其認可。模組中的角色與地名屬 Wizards of the Coast；劇情以自己的話改寫，角色外觀重新設計，見<a href="../cast/index.html" style="color:var(--goldL)">角色設定</a>。</p>
+  </div>
+</section>
+
+<section class="band" id="rules" aria-labelledby="rules-h">
+  <div class="sec">
+    <header><h2 id="rules-h"><span class="num">RULES</span>照 5e 規則玩<span class="sub">沒有選項按鈕：線索要自己找，規則由程式執行。</span></h2></header>
+    <div>
+      <p>參考 CRPG 的做法，對話框下方只留幾個基本圖示（觀察四周、前往、短休、提示）。劇本的條件和 DC 都還在，只是不列出來：玩家要點場景裡的人和物件、跟 NPC 交談，或用自己的話說出想做的事，規劃 Agent 再判斷這句話有沒有做到某個藏起來的條件。</p>
+      <div class="tbl"><table>
+        <thead><tr><th>機制</th><th>在遊戲裡怎麼運作（SRD 5.1）</th></tr></thead>
+        <tbody>
+          <tr><td>先攻與突襲</td><td>進入戰鬥時每個角色擲 d20＋敏捷，由高到低輪流。沒察覺對方的一方被突襲，第一輪不能移動、不能行動，回合結束前也不能用反應。</td></tr>
+          <tr><td>行動經濟</td><td>每回合 1 個動作、1 個附贈動作、6 格移動；每輪 1 次反應。動作可以攻擊、衝刺、撤離、閃避或喝藥水；戰士的「回氣」是附贈動作，短休後才能再用。</td></tr>
+          <tr><td>借機攻擊</td><td>離開敵人身邊會被砍一刀，先「撤離」就不會。受傷的哥布林會用「靈巧脫逃」（附贈動作撤離）退開再射箭。</td></tr>
+          <tr><td>潛行</td><td>開始潛行時擲一次隱匿（艾登穿重甲有劣勢）。踏進敵人的視野扇形就被看見；在扇形外靠近到 3 格內，敵人的被動察覺達到你的隱匿就會聽見。摸到沒察覺的敵人身邊可以偷襲：牠被突襲，你的攻擊有優勢。</td></tr>
+          <tr><td>伏擊</td><td>DM 暗中替伏兵擲隱匿，先對上你的被動察覺；不夠就要自己停下來觀察。識破後可以沿路邊的樹林繞過視野，反過來突襲牠們。</td></tr>
+          <tr><td>隱藏的劇本條件</td><td>例如跟哈莉亞說「這趟路很危險，你得多付一點」，會對到說服 DC 12 的講價條件；符文箱的誓詞要從托布倫或席達口中拼湊出來，再自己說出口。</td></tr>
+        </tbody>
+      </table></div>
+      <div class="pair">
+        <figure class="fig"><a class="zoom slot-img " href="../final/img/hotspot-gate.webp" data-cap="第三幕・點木柵門跳出能做的事"><img src="../final/img/hotspot-gate.webp" alt="第三幕・點木柵門跳出能做的事" loading="lazy" style="aspect-ratio:16/10;width:100%;object-fit:cover"></a><figcaption><b>點物件互動</b>點木柵門跳出「貼著門聽」「推開」；這次察覺失敗，只聽得到水聲；成功的話會聽見首領的罵聲，絆索的線索就藏在裡面</figcaption></figure>
+        <figure class="fig"><a class="zoom slot-img " href="../final/img/combat-ai.webp" data-cap="戰鬥：用自己的話下指令"><img src="../final/img/combat-ai.webp" alt="戰鬥：用自己的話下指令" loading="lazy" style="aspect-ratio:16/10;width:100%;object-fit:cover"></a><figcaption><b>戰鬥也能用說的</b>「我舉盾慢慢退開，別讓牠砍到我」被判成撤離：花掉動作，這回合移動不吃借機攻擊；下方是先攻順序與剩餘資源</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="arch" aria-labelledby="arch-h">
+  <div class="sec">
+    <header><h2 id="arch-h"><span class="num">ARCHITECTURE</span>一回合怎麼跑<span class="sub">以「我用撬棍撬開木柵門，然後喝下治療藥水」為例；預設全部在瀏覽器裡跑。</span></h2></header>
+    <div>
+      <ol class="iter">
+        <li data-v="前端"><b>Three.js 桌面送出回合</b><p>角色卡、背包、玩家看得到的物件、正在交談的對象、戰鬥資源（剩幾個動作），以及玩家看不到的劇本條件（含 DC），一起交給 AI。直連模式在瀏覽器裡處理；有架 Python 後端時則送到 <code>/api/turn</code>，流程相同。</p></li>
+        <li data-v="①"><b>規劃 Agent（Gemini 結構化 JSON）</b><p>拆成「運動檢定 DC 12，使用撬棍」＋「喝治療藥水」，對應隱藏條件 <code>PUSH_OPEN_GATE</code>。<code>validate_plan</code> 把 DC 鎖回劇本、過濾背包沒有的道具；戰鬥中「我退開，別讓牠砍到」會變成 <code>combat_action: disengage</code>，動作不夠就退回並寫進校正紀錄。</p></li>
+        <li data-v="②"><b>工具層（程式擲骰）</b><p>依道具目錄給撬棍「優勢」、擲 2d4+2 治療並扣掉藥水、檢索「撬棍」「運動檢定」「治療藥水」的規則摘要。瀏覽器版和 Python 版（<code>roll_dnd_checks</code>、<code>update_character</code>、<code>search_dnd_rules</code>）用同一套規則。</p></li>
+        <li data-v="③"><b>敘事 Agent</b><p>把工具結果寫成 2–4 句台灣繁體中文的故事；不列選項、不說 DC、不洩漏還沒發現的伏兵或陷阱，交談時用 NPC 的口吻回話。</p></li>
+        <li data-v="④" class="ok"><b>數字稽核</b><p>敘事裡出現工具結果以外的數字就退回重寫，兩次不過改用模板。前端再依結果播放擲骰動畫、更新 HP 與劇情。</p></li>
+      </ol>
+      <h3>四種執行模式</h3>
+      <div class="modes">
+        <div><b><span class="dot" style="background:#22C55E"></span>Gemini 直連（預設）</b>只要 GitHub Pages：玩家在「⚙️ 設定」貼上自己在 Google AI Studio 建立的免費金鑰，瀏覽器直接呼叫 Gemini 2.5 Flash 規劃與敘事，規則檢索用 Gemini embedding 對 28 條規則摘要做語意比對。不需要任何伺服器。</div>
+        <div><b><span class="dot" style="background:#22C55E"></span>Gemini 後端（選用）</b>自己用 Colab 或本機跑 FastAPI，在設定填後端網址。差別是規則檢索改用 EmbeddingGemma ＋ FAISS 查完整的規則書索引（索引含手冊原文，不放上 GitHub）。</div>
+        <div><b><span class="dot" style="background:#EAB308"></span>後端模擬</b>後端有啟動但沒有 API Key：模擬規劃器＋模板敘事，骰子與驗證照常運作。第 08 週的 notebook 就是用這個模式跑的。</div>
+        <div><b><span class="dot" style="background:#F97316"></span>瀏覽器模擬</b>沒有金鑰、也沒有後端：瀏覽器內建關鍵字 Agent 與 28 條規則摘要。Gemini 額度用完或斷線時也會自動退回這裡，遊戲不會卡住。</div>
+      </div>
+      <h3>每一章是哪個零件</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>章節</th><th>在 Pocket DM 裡的位置</th></tr></thead>
+        <tbody>
+          <tr><td><a href="../weeks/w01/index.html">01 優勢的數學</a></td><td>優勢／劣勢的擲骰規則與 UI 提示</td></tr>
+          <tr><td><a href="../weeks/w02/index.html">02 讀懂角色卡</a></td><td>角色卡資料結構與屬性調整值</td></tr>
+          <tr><td><a href="../weeks/w03/index.html">03 AI DM 的藍圖</a></td><td>整體輸入／輸出設計</td></tr>
+          <tr><td><a href="../weeks/w04/index.html">04 三小時的冒險</a></td><td>劇本節點的格式：朗讀文字、DC 與選項</td></tr>
+          <tr><td><a href="../weeks/w05/index.html">05 3D 戰棋桌面</a></td><td>Three.js 前端與探索／戰鬥狀態機的第一版</td></tr>
+          <tr><td><a href="../weeks/w06-07/index.html">06–07 會查規則書的 DM</a></td><td><code>rag.py</code> 與 <code>build_index.py</code></td></tr>
+          <tr><td><a href="../weeks/w08/index.html">08 真的擲骰</a></td><td><code>agents.py</code> 與 <code>tools.py</code></td></tr>
+          <tr><td><a href="../weeks/w09/index.html">09 給 AI 的協作規範</a></td><td>UI 配色與用語規範</td></tr>
+          <tr><td><a href="../weeks/w10/index.html">10 一顆 d20 開始的冒險</a></td><td>規則摘要（瀏覽器模式的知識來源）</td></tr>
+          <tr><td><a href="../weeks/w12/index.html">12 d20 法典</a></td><td>人物誌海報與<a href="../cast/index.html">角色設定</a></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="source" aria-labelledby="src-h">
+  <div class="sec">
+    <header><h2 id="src-h"><span class="num">SOURCE</span>原始碼與部署<span class="sub">遊戲本身是單一 HTML；Python 後端是第 06–08 週的實作，選用。</span></h2></header>
+    <div>
+<div class="tree">final/
+├── play/                    <i>遊戲（GitHub Pages 直接提供，含 Gemini 直連）</i>
+│   ├── index.html           <i>Three.js 3D 虛擬桌面＋瀏覽器版規劃／驗證／敘事</i>
+│   ├── config.js            <i>AI 後端網址、.glb 模型路徑</i>
+│   ├── data/rules_fallback.json  <i>28 條自己改寫的規則摘要</i>
+│   └── models/              <i>艾登、哥布林與武器的 .glb（載入失敗就用內建模型）</i>
+├── 3d/                      <i>圖生 3D 工具：Hunyuan 安裝腳本、提示詞、fbx2glb.mjs、貼圖修正</i>
+└── source/
+    ├── backend/             <i>選用：完整 RAG 版的後端</i>
+    │   ├── app.py           <i>FastAPI：/api/turn、/api/health</i>
+    │   ├── agents.py        <i>規劃＋敘事 Agent、數字稽核</i>
+    │   ├── tools.py         <i>擲骰、攻擊、角色狀態</i>
+    │   ├── rag.py           <i>EmbeddingGemma＋FAISS，失敗時降級</i>
+    │   ├── build_index.py   <i>從規則書 PDF 重建索引</i>
+    │   ├── gradio_console.py
+    │   └── test_core.py     <i>12 個單元測試，不需要 API</i>
+    └── colab/PocketDM_Colab.ipynb  <i>一鍵啟動後端並產生 https 網址</i></div>
+      <p style="margin-top:1.4em">玩遊戲不需要下面這段；想跑查完整規則書的 RAG 版本才要啟動後端：</p>
+      <div class="code-box"><pre>cd final/source/backend
+pip install -r requirements.txt
+$env:GEMINI_API_KEY = "你的金鑰"     # 不設也能跑（後端模擬模式）
+uvicorn app:app --port 8000</pre></div>
+      <div class="callout"><p><b>金鑰不進倉庫：</b>倉庫裡沒有任何金鑰。玩家的 Gemini 金鑰只存在他自己的瀏覽器（預設關掉分頁就清掉，勾「記住」才長期保存），只會送到 Google 的 Gemini API；設定裡有「清除」按鈕，也建議玩家在 Google Cloud 把金鑰限制為只能從遊戲網址使用。後端版則用 Colab「密鑰」設定 <code>GEMINI_API_KEY</code> 與 <code>HF_TOKEN</code>。</p></div>
+      <p>規劃與敘事 Agent 的完整提示詞、輸出格式和前後端兩份的差異整理在 <a href="https://github.com/facser/genai-portfolio/blob/main/final/source/PROMPTS.md">final/source/PROMPTS.md</a>；3D 角色的製作步驟在 <a href="https://github.com/facser/genai-portfolio/blob/main/final/3d/README.md">final/3d/README.md</a>。</p>
+      <div class="pair">
+        <figure class="fig"><a class="zoom slot-img " href="../final/img/gameplay-dice.webp" data-cap="擲骰動畫與戰鬥日誌"><img src="../final/img/gameplay-dice.webp" alt="擲骰動畫與戰鬥日誌" loading="lazy" style="aspect-ratio:16/10;width:100%;object-fit:cover"></a><figcaption><b>擲骰與日誌</b>公式、骰點、DC 一律等寬顯示</figcaption></figure>
+        <figure class="fig"><a class="zoom slot-img " href="../final/img/settings-backend.webp" data-cap="設定面板：Gemini 金鑰與後端網址"><img src="../final/img/settings-backend.webp" alt="設定面板：Gemini 金鑰與後端網址" loading="lazy" style="aspect-ratio:16/10;width:100%;object-fit:cover"></a><figcaption><b>設定</b>貼上自己的 Gemini 金鑰即可；後端網址是選用的</figcaption></figure>
+      </div>
+      <span class="slot " style="aspect-ratio:16/9" role="img" aria-label="預留圖像：期末展示影片封面或 GIF"><b>期末展示影片封面或 GIF</b><code>final/img/demo.webp</code><small>比例 16:9・可放 30 秒遊玩錄影（mp4 另存）</small></span>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="band" aria-label="上一章與下一章" style="border-top:1px solid var(--line)">
+  <div class="pager">
+<a href="../weeks/w12/index.html"><small>← 上一章・第 12 週</small><b>《d20 法典》：統一風格圖像 Agent</b></a>  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4>Pocket DM 法典</h4>
+        <p style="margin:0">政大「文字與圖像生成原理」・2026 秋季學期<br>一學期的作業，一條主線：做出一位 AI 地下城主。</p>
+      </div>
+      <div><h4>序章</h4><ul><li><a href="../weeks/w01/index.html">第 01 週・優勢值多少？</a></li><li><a href="../weeks/w02/index.html">第 02 週・角色卡讀卡機</a></li></ul></div>
+      <div><h4>主線</h4><ul><li><a href="../weeks/w03/index.html">第 03 週・找不到 DM 的玩家</a></li><li><a href="../weeks/w04/index.html">第 04 週・三小時的冒險</a></li><li><a href="../weeks/w05/index.html">第 05 週・Pocket DM v0.1</a></li><li><a href="../weeks/w06-07/index.html">第 06–07 週・會查規則書的 DM</a></li><li><a href="../weeks/w08/index.html">第 08 週・真的擲骰</a></li></ul></div>
+      <div><h4>完成</h4><ul><li><a href="../weeks/w09/index.html">第 09 週・給 AI 的協作規範</a></li><li><a href="../weeks/w10/index.html">第 10 週・一顆 d20 開始的冒險</a></li><li><a href="../weeks/w12/index.html">第 12 週・d20 法典</a></li><li><a href="../final/index.html">期末專案・Pocket DM</a></li><li><a href="../cast/index.html">角色設定・冒險人物誌</a></li></ul></div>
+    </div>
+    <div class="fine"><p>本作品為非官方同人創作，與 Wizards of the Coast 無關，亦未經其認可。Dungeons &amp; Dragons 及《失落的凡戴爾礦坑》中的角色、地名為 Wizards of the Coast 之商標與智慧財產；規則術語引用自 SRD 5.1（CC-BY-4.0）。本站僅作課堂作品集展示、不販售。自己撰寫的文字與程式碼以 MIT 授權釋出。最後更新：2026-12-13</p></div>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

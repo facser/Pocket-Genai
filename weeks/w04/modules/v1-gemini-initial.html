@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>《聖灰之淚》第一版（一句話 prompt）｜Pocket DM 法典</title>
+<meta name="description" content="只給一句話時，Gemini 寫出的團本：比較像大綱。">
+<meta property="og:title" content="《聖灰之淚》第一版（一句話 prompt）｜Pocket DM 法典">
+<meta property="og:description" content="只給一句話時，Gemini 寫出的團本：比較像大綱。">
+<meta name="theme-color" content="#0F1424">
+<link rel="icon" href="../../../assets/d20.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body style="--c:var(--crimson)">
+<nav class="bar" aria-label="主導覽列">
+  <a class="mark" href="../../../index.html"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#A8761C" stroke-width="2.6" stroke-linejoin="round"><path d="M32 3 57 17.5v29L32 61 7 46.5v-29Z" fill="#0F1424"/><path d="M32 3 19.5 24h25ZM19.5 24 7 17.5M44.5 24 57 17.5M19.5 24 32 45l12.5-21M32 45 7 46.5M32 45l25 1.5M32 45v16M19.5 24 7 46.5M44.5 24 57 46.5" stroke="#F2B544"/></svg>
+Pocket DM 法典</a>
+  <div class="links">
+    <a href="../../../index.html#chapters">十一個章節</a>
+    <a href="../../../index.html#path">主線</a>
+    <a href="../../../final/index.html">期末 Pocket DM</a>
+    <a href="../../../cast/index.html">角色設定</a>
+    <a href="../../../index.html#about">關於</a>
+  </div>
+  <a class="gh" href="https://github.com/facser/genai-portfolio" aria-label="GitHub 原始碼"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>GitHub</a>
+</nav>
+
+<main>
+<section class="stage" style="padding-bottom:20px">
+  <span class="kicker"><i></i>第 04 週・團本</span>
+  <h1 style="font-size:clamp(28px,3.2vw,42px)">《聖灰之淚》第一版（一句話 prompt）</h1>
+  <p class="lede">只給一句話時，Gemini 寫出的團本：比較像大綱。</p>
+  <div class="cta">
+    <a class="btn" href="../../../weeks/w04/index.html">← 回到章節</a>
+    <a class="btn" href="https://github.com/facser/genai-portfolio/blob/main/weeks/w04/modules/v1-gemini-initial.md"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>Markdown 原檔</a>
+    <button class="btn" type="button" onclick="print()">列印成冒險手冊</button>
+  </div>
+</section>
+<section class="band" style="padding-top:20px">
+  <article class="doc">
+<h2>劇本名稱：《聖灰之淚》（Tears of the Holy Ash）</h2>
+<h2>一、 劇本背景與前情提要（DM 專用）</h2>
+<p>數十年前，「晨曦修道院」因保管一件被詛咒的邪惡聖物而遭受滅頂之災。當時的高階牧師為了阻止邪物侵蝕世界，選擇將整座修道院連同自己和邪物一同封印在結界之中。</p>
+<p>隨著時間推移，結界力量減弱，修道院周遭的死靈氣息開始外洩。玩家們的任務很簡單：<strong>進入修道院深處，尋找當年的核心聖物，並將其徹底淨化或摧毀。</strong></p>
+<h2>二、 冒險開場：血月之門</h2>
+<blockquote>
+<p><strong>開場白宣讀：</strong></p>
+<p>「秋夜的寒風吹拂著荒涼的山徑，你們的眼前出現了一座輪廓陰森的石造建築。這裡曾是遠近馳名的『晨曦修道院』，但在二十年前的一場大火與神祕災難後便荒廢至今。如今，修道院上空盤旋著不祥的烏鴉，沉重的橡木大門半掩著，門縫中透出微弱而病態的藍紫色幽光。你們握緊了武器，踏入了這片被遺忘的聖地……」</p>
+</blockquote>
+<h3>1. 迎賓大廳（Area 1: The Foyer）</h3>
+<ul>
+<li><strong>環境描述：</strong> 破碎的彩繪玻璃灑下月光，地上積滿厚厚的灰塵，空氣中瀰漫著陳舊的焚香與腐臭味。正前方是一尊毀損的女神像（晨曦之神拉坦修）。</li>
+<li><strong>調查與線索：</strong><ul>
+<li><strong>智力（調查）DC 12：</strong> 在神像後方發現一具具白骨，其中一具緊握著一本《修道院日誌殘頁》，上面記錄：「……惡魔的低語穿透了地窖，大修道院長決定將自己反鎖在地下聖所中……」</li>
+<li><strong>陷阱（若有人亂動神像）：</strong> 觸動機關，石像雙眼射出魔法飛彈（或掉落落石），需進行 <strong>DC 11 敏捷豁免</strong>，失敗受 $1d6$ 鈍擊/力場傷害。</li>
+</ul>
+</li>
+</ul>
+<h2>三、 探索與遭遇：腐化的走廊</h2>
+<p>穿過大廳後，玩家會面臨一個簡單的分支：往左是昔日的<strong>修士宿舍</strong>（可以找補給），往右則是通往<strong>地下聖所</strong>的樓梯。</p>
+<h3>2. 廢棄宿舍（Area 2: The Dormitory）</h3>
+<ul>
+<li><strong>環境描述：</strong> 一排排傾倒的木床，空氣陰冷。</li>
+<li><strong>遭遇戰：</strong> 當玩家搜尋房間時，2 隻殭屍（Zombies）從床鋪下的陰影中緩步爬出，對生者的氣息發動攻擊。</li>
+<li><strong>戰鬥提示（DM 參考）：</strong> 殭屍擁有「不死韌性」（Undead Fortitude），當生命值歸零時可進行憲質豁免來試著殘血復活一次，這對新手玩家來說是學習應付特殊怪物機制的絕佳機會。</li>
+<li><strong>戰利品：</strong> 在其中一個破損的木箱中，可找到 1 瓶治癒藥水（Potion of Healing）與 15 枚銀幣。</li>
+</ul>
+<h2>四、 高潮戰役：地下聖所與最終頭目</h2>
+<p>當玩家走下陰暗的螺旋石梯，來到地下的「晨曦聖所」。</p>
+<h3>3. 地下聖所（Area 3: The Undercroft）</h3>
+<ul>
+<li><strong>環境描述：</strong> 中央是一個巨大的乾涸祭壇，祭壇上方懸浮著一團扭曲的黑霧與一顆散發紫光的寶石（被詛咒的聖物）。四周的牆壁上刻滿了剝落的祈禱文。</li>
+<li><strong>遭遇配置：</strong><ul>
+<li><strong>頭目：墮落守衛長（Corrupted Abbot）</strong> —— 使用「骷髏騎士/威權亡靈」<strong>的數值（若隊伍為 1 級，可用 1 個</strong>鬼魂（Ghost）<strong>或 1 個</strong>wight（屍妖）弱化版；若隊伍為 3 級，可直接使用 <strong>1 名 3 級敵對NPC法師或屍妖</strong>搭配 2 個骷髏小兵）。</li>
+<li><strong>戰鬥機制：</strong> 頭目在戰鬥中會使用「恐怖視線」或「寒冰觸碰」。當頭目血量低於 50% 時，中央祭壇的紫光會爆發，每回合對全場造成 $1d4$ 的 necrotic（死靈）傷害，增加緊張感。</li>
+</ul>
+</li>
+</ul>
+<h2>五、 結局與獎勵</h2>
+<ul>
+<li><strong>勝利條件：</strong> 擊敗守衛長後，玩家必須決定如何處理那顆被詛咒的聖物。<ul>
+<li><strong>奧力/宗教檢定（DC 13）：</strong> 成功者可以引導神聖力量或法術將其淨化；若直接破壞，則會引發一小場爆炸（全體受到 $1d6$ 傷害）。</li>
+</ul>
+</li>
+<li><strong>獎勵：</strong><ul>
+<li>獲得任務賞金（每人若干金幣）。</li>
+<li>獲得一件實用的魔法小飾品（例如：<em>防護戒指</em> 或 <em>驅邪護符</em>）</li>
+</ul>
+</li>
+</ul>
+
+  </article>
+</section>
+</main>
+
+
+<footer class="band foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4>Pocket DM 法典</h4>
+        <p style="margin:0">政大「文字與圖像生成原理」・2026 秋季學期<br>一學期的作業，一條主線：做出一位 AI 地下城主。</p>
+      </div>
+      <div><h4>序章</h4><ul><li><a href="../../../weeks/w01/index.html">第 01 週・優勢值多少？</a></li><li><a href="../../../weeks/w02/index.html">第 02 週・角色卡讀卡機</a></li></ul></div>
+      <div><h4>主線</h4><ul><li><a href="../../../weeks/w03/index.html">第 03 週・找不到 DM 的玩家</a></li><li><a href="../../../weeks/w04/index.html">第 04 週・三小時的冒險</a></li><li><a href="../../../weeks/w05/index.html">第 05 週・Pocket DM v0.1</a></li><li><a href="../../../weeks/w06-07/index.html">第 06–07 週・會查規則書的 DM</a></li><li><a href="../../../weeks/w08/index.html">第 08 週・真的擲骰</a></li></ul></div>
+      <div><h4>完成</h4><ul><li><a href="../../../weeks/w09/index.html">第 09 週・給 AI 的協作規範</a></li><li><a href="../../../weeks/w10/index.html">第 10 週・一顆 d20 開始的冒險</a></li><li><a href="../../../weeks/w12/index.html">第 12 週・d20 法典</a></li><li><a href="../../../final/index.html">期末專案・Pocket DM</a></li><li><a href="../../../cast/index.html">角色設定・冒險人物誌</a></li></ul></div>
+    </div>
+    <div class="fine"><p>本作品為非官方同人創作，與 Wizards of the Coast 無關，亦未經其認可。Dungeons &amp; Dragons 及《失落的凡戴爾礦坑》中的角色、地名為 Wizards of the Coast 之商標與智慧財產；規則術語引用自 SRD 5.1（CC-BY-4.0）。本站僅作課堂作品集展示、不販售。自己撰寫的文字與程式碼以 MIT 授權釋出。最後更新：2026-12-13</p></div>
+  </div>
+</footer>
+<script src="../../../assets/site.js" defer></script>
+</body>
+</html>

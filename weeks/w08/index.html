@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>真的擲骰：規劃＋工具呼叫的跑團 Agent｜Pocket DM 法典</title>
+<meta name="description" content="規劃 Agent 拆解檢定、Python 真實擲骰、敘事 Agent 只負責說故事，數字一個都不能改。">
+<meta property="og:title" content="真的擲骰：規劃＋工具呼叫的跑團 Agent｜Pocket DM 法典">
+<meta property="og:description" content="規劃 Agent 拆解檢定、Python 真實擲骰、敘事 Agent 只負責說故事，數字一個都不能改。">
+<meta name="theme-color" content="#0F1424">
+<link rel="icon" href="../../assets/d20.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+.replay{max-width:1120px;margin:clamp(28px,3.2vw,46px) auto 0;text-align:left;border-radius:18px;background:var(--plate);color:var(--pale);padding:clamp(16px,2vw,26px);box-shadow:0 36px 60px -36px rgb(15 20 36/.6)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.tabs button{min-height:36px;padding:0 14px;border-radius:9px;border:1px solid var(--plate-line);background:transparent;color:var(--pmuted);font:500 13.5px var(--sans);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--goldL);border-color:var(--goldL);color:var(--plate)}
+.decl{font:600 clamp(17px,1.6vw,21px)/1.5 var(--serif);margin:0 0 16px;color:var(--pale)}
+.decl::before{content:"🎲 ";}
+.steps{display:grid;gap:10px;list-style:none;margin:0;padding:0}
+.steps li{display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:12px;margin:0;padding:12px 14px;border:1px solid var(--plate-line);border-radius:12px;opacity:.25;transition:opacity .45s,border-color .45s,transform .45s;transform:translateX(-6px)}
+.steps li.on{opacity:1;transform:none}
+.steps li.now{border-color:var(--goldL)}
+.steps .n{font:600 15px/1 var(--latin);color:var(--goldL);padding-top:3px}
+.steps b{display:block;font-size:14.5px;color:var(--pale)}
+.steps small{color:var(--pmuted);font-size:12.5px;margin-left:6px;font-weight:400}
+.steps pre{margin:8px 0 0;padding:10px 12px;background:#0A0E1B;border-color:#202842;font-size:12.5px;max-height:190px}
+.steps p{margin:6px 0 0;color:var(--pale);font-size:15px}
+.steps .ok{color:#9FD8A6}.steps .bad{color:var(--crimsonL)}
+.formula{display:inline-block;margin-top:6px;padding:4px 10px;border-radius:8px;background:rgb(242 181 68/.12);color:var(--goldL);font:13.5px var(--mono)}
+.ctl{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.ctl .btn{min-height:40px;background:transparent;color:var(--pale);border-color:var(--plate-line)}
+.ctl .btn.pri{background:var(--goldL);color:var(--plate);border-color:var(--goldL)}
+</style>
+</head>
+<body style="--c:var(--crimson)">
+<nav class="bar" aria-label="主導覽列">
+  <a class="mark" href="../../index.html"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#A8761C" stroke-width="2.6" stroke-linejoin="round"><path d="M32 3 57 17.5v29L32 61 7 46.5v-29Z" fill="#0F1424"/><path d="M32 3 19.5 24h25ZM19.5 24 7 17.5M44.5 24 57 17.5M19.5 24 32 45l12.5-21M32 45 7 46.5M32 45l25 1.5M32 45v16M19.5 24 7 46.5M44.5 24 57 46.5" stroke="#F2B544"/></svg>
+Pocket DM 法典</a>
+  <div class="links">
+    <a href="../../index.html#chapters">十一個章節</a>
+    <a href="../../index.html#path">主線</a>
+    <a href="../../final/index.html">期末 Pocket DM</a>
+    <a href="../../cast/index.html">角色設定</a>
+    <a href="../../index.html#about">關於</a>
+  </div>
+  <a class="gh" href="https://github.com/facser/genai-portfolio" aria-label="GitHub 原始碼"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>GitHub</a>
+</nav>
+
+<main>
+<section class="stage" id="top">
+  <span class="kicker"><i></i>第 08 週・Agent：Tool Use ＋ Planning</span>
+  <span class="eyebrow">Chapter VIII・Honest Dice</span>
+  <h1>真的擲骰</h1>
+  <p class="lede">讓 LLM 當 DM，它會自己編骰點、算錯加值、把失敗寫成成功。這一章把 DM 拆成兩個 Agent 和一層程式：<strong>規劃 Agent 只能提案、Python 負責擲骰與驗證、敘事 Agent 只能說故事</strong>，而且敘事裡的每個數字都要經過稽核。</p>
+
+  <div class="replay" id="replay" aria-label="Agent 回合重播">
+    <div class="tabs" id="tabs" role="group" aria-label="選擇一個回合"></div>
+    <p class="decl" id="decl"></p>
+    <ol class="steps" id="steps"></ol>
+    <div class="ctl">
+      <button class="btn pri" type="button" id="next">下一步</button>
+      <button class="btn" type="button" id="all">全部展開</button>
+      <button class="btn" type="button" id="restart">重播</button>
+    </div>
+  </div>
+
+  <div class="summary-cards">
+    <div class="scard rv"><b>LLM 改不了劇本 DC</b><p>規劃 Agent 把聆聽判成 DC 25，驗證層依劇本改回 11；背包沒有的「火球」直接被過濾。</p></div>
+    <div class="scard rv"><b>敘事數字全部稽核</b><p>敘事出現工具結果以外的數字（例如「12 點傷害、50 枚金幣」）就退回重寫，兩次不過改用模板。</p></div>
+    <div class="scard rv"><b>9 個單元測試全過</b><p>加值、優勢、藥水上限、傷害上限、距離、DC 強制、複合行動拆解、稽核，都不需要 API 就能測。</p></div>
+  </div>
+</section>
+
+<section class="band" id="arch" aria-labelledby="arch-h">
+  <div class="sec">
+    <header><h2 id="arch-h"><span class="num">ARCHITECTURE</span>誰能做什麼<span class="sub">權限切開，LLM 就沒機會作弊。</span></h2></header>
+    <div>
+      <div class="tbl"><table>
+        <thead><tr><th>階段</th><th>由誰負責</th><th>能做</th><th>不能做</th></tr></thead>
+        <tbody>
+          <tr><td>① 規劃</td><td>Gemini 2.5 Flash（JSON schema 輸出）</td><td>拆成 1–3 項檢定、選技能與 DC、挑道具、寫規則檢索關鍵字</td><td>決定結果、決定加值</td></tr>
+          <tr><td>② 驗證</td><td>Python</td><td>強制沿用劇本 DC、過濾背包沒有的道具、非戰鬥不能攻擊、最多 3 項檢定</td><td>—</td></tr>
+          <tr><td>③ 工具</td><td>Python</td><td>真的擲 d20、計算屬性與熟練加值、優勢劣勢、扣血、藥水回復</td><td>—</td></tr>
+          <tr><td>④ 檢索</td><td>RAG（第 06–07 週）</td><td>依關鍵字查規則片段，附在敘事裡當依據</td><td>—</td></tr>
+          <tr><td>⑤ 敘事</td><td>Gemini 2.5 Flash</td><td>把工具結果說成 2–4 句故事</td><td>改寫、捏造任何數字</td></tr>
+          <tr><td>⑥ 稽核</td><td>Python</td><td>比對敘事中的每個數字，不在工具結果裡就退回重寫</td><td>—</td></tr>
+        </tbody>
+      </table></div>
+      <details class="tech"><summary>規劃 Agent 的系統提示詞</summary><div class="inner"><div class="code-box"><pre>你是 D&amp;D 5e 的「規則裁判與檢定規劃 Agent」。你的工作不是說故事，而是把玩家的自然語言行動宣告，拆解成可被程式執行的結構化指令。
+
+【裁判原則】
+1. 只有「結果不確定且失敗有意義」的行動才需要檢定；喝藥水、走路、閒聊不用擲骰。
+2. 每次最多 1~3 項檢定。複合行動要拆開：撬鎖是檢定，喝藥水放在 use_items。
+3. DC 參考：簡單 10、中等 12~13、困難 15、非常困難 20。場景選項附有 check 時必須沿用該 DC 與技能。
+4. 道具只能從背包清單挑選。你不能自己決定加值，加值由程式依道具目錄計算。
+5. 若檢定失敗會受傷，在 on_fail_damage 填 1d4 或 1d6，最多 2d6。
+6. 戰鬥中要攻擊時：intent_type=attack，填敵人 id，checks 留空。非戰鬥不可攻擊。
+7. story_action 只能填場景選項清單裡出現的 action 代碼，或空字串。
+8. rule_queries 寫 1~3 個中文關鍵字，用來檢索《玩家手冊》。
+9. 你不能決定檢定結果，也不能宣告成功或失敗。</pre></div></div></details>
+      <details class="tech"><summary>敘事 Agent 的系統提示詞</summary><div class="inner"><div class="code-box"><pre>你是一位經驗豐富、說故事很生動的 D&amp;D 5e 地下城主，正在用台灣習慣的繁體中文帶一位新手玩家跑《失落的凡戴爾礦坑》第一章〈哥布林之箭〉。
+
+【鐵則】
+1. 骰點、加值、DC、傷害、HP 全部以「工具結果」為準，絕對不能改寫、捏造或自行加減任何數字。
+2. 檢定成功就寫成功的畫面，失敗就寫失敗的後果，不可以反轉結果。
+3. 不可以發明新的戰利品、敵人或 HP 變化；劇情推進只能依照「已執行的劇情選項」。
+4. 若有規則片段，可自然地融入一句說明，不要整段照抄。
+5. 長度 2~4 句、120~200 字，第二人稱「你」。
+6. 使用台灣用語。只輸出敘事本文。
+7. 這是非官方的同人改編：可以使用模組裡的人名與地名，但一律用自己的話描寫，不要照抄官方模組的朗讀文字。</pre></div></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="band plates" aria-labelledby="fair-h">
+  <div class="wrap">
+    <div class="split">
+      <h2 id="fair-h">骰子公平嗎？</h2>
+      <p>讓 Agent 重複同一個運動檢定 3,000 次：一般擲骰的 d20 分布是平的；拿撬棍得到優勢時，分布往高點傾斜，和理論值 (2k−1)/400 吻合——也就是第 01 週那條曲線。</p>
+    </div>
+    <figure class="fig" style="margin:0"><a class="zoom" href="img/fig1-dice-fairness.png" data-cap="Agent 擲 3,000 次骰子的分布"><img src="img/fig1-dice-fairness.png" alt="一般擲骰與優勢擲骰的 d20 分布直方圖" loading="lazy" style="background:#fff"></a></figure>
+  </div>
+</section>
+
+<section class="band" id="iter" aria-labelledby="iter-h">
+  <div class="sec">
+    <header><h2 id="iter-h"><span class="num">ITERATION</span>從第八週到期末<span class="sub">第八週的 Colab 版，後來長成期末後端。</span></h2></header>
+    <div>
+      <ol class="iter">
+        <li data-v="W08"><b>第八週：兩階段 Agent ＋ FAISS 規則檢索</b><p>在 Colab 用 Gemini 2.5 Flash 做規劃與敘事，<code>random.randint(1, 20)</code> 擲骰，EmbeddingGemma ＋ FAISS 檢索《玩家手冊》。雙欄介面：左邊宣告行動，右邊即時顯示工具呼叫的 JSON。</p></li>
+        <li data-v="!" class="fail"><b>發現：LLM 會「好心」改 DC、加道具</b><p>規劃 Agent 有時會覺得劇本的 DC 太簡單而自己調高，或替玩家加上背包裡沒有的道具。</p></li>
+        <li data-v="+" class="ok"><b>期末版：加上驗證層與數字稽核</b><p>LLM 的輸出從「指令」降級成「提案」，由 Python 驗證後才執行；敘事稽核兩次不過就改用模板，確保畫面上的數字永遠和骰子一致。沒有 API Key 時，整條流程也能用本機模擬跑完。</p></li>
+      </ol>
+      <p><a href="https://colab.research.google.com/github/facser/genai-portfolio/blob/main/weeks/w08/w08_tool_agent.ipynb">在 Colab 開啟 notebook</a>・<a href="https://github.com/facser/genai-portfolio/blob/main/weeks/w08/w08_tool_agent.ipynb">在 GitHub 檢視</a>・<a href="https://github.com/facser/genai-portfolio/tree/main/final/source/backend">後端原始碼</a></p>
+      <a class="zoom slot-img " href="../../weeks/w08/img/cover.webp" data-cap="章節插畫：真的擲骰"><img src="../../weeks/w08/img/cover.webp" alt="章節插畫：真的擲骰" loading="lazy" style="aspect-ratio:16/9;width:100%;object-fit:cover"></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="band" aria-label="上一章與下一章" style="border-top:1px solid var(--line)">
+  <div class="pager">
+<a href="../../weeks/w06-07/index.html"><small>← 上一章・第 06–07 週</small><b>會查規則書的 DM：D&D 5e 規則 RAG</b></a><a class="next" href="../../weeks/w09/index.html"><small>下一章・第 09 週 →</small><b>給 AI 的協作規範：AGENTS.md 與規則圖鑑網站</b></a>  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4>Pocket DM 法典</h4>
+        <p style="margin:0">政大「文字與圖像生成原理」・2026 秋季學期<br>一學期的作業，一條主線：做出一位 AI 地下城主。</p>
+      </div>
+      <div><h4>序章</h4><ul><li><a href="../../weeks/w01/index.html">第 01 週・優勢值多少？</a></li><li><a href="../../weeks/w02/index.html">第 02 週・角色卡讀卡機</a></li></ul></div>
+      <div><h4>主線</h4><ul><li><a href="../../weeks/w03/index.html">第 03 週・找不到 DM 的玩家</a></li><li><a href="../../weeks/w04/index.html">第 04 週・三小時的冒險</a></li><li><a href="../../weeks/w05/index.html">第 05 週・Pocket DM v0.1</a></li><li><a href="../../weeks/w06-07/index.html">第 06–07 週・會查規則書的 DM</a></li><li><a href="../../weeks/w08/index.html">第 08 週・真的擲骰</a></li></ul></div>
+      <div><h4>完成</h4><ul><li><a href="../../weeks/w09/index.html">第 09 週・給 AI 的協作規範</a></li><li><a href="../../weeks/w10/index.html">第 10 週・一顆 d20 開始的冒險</a></li><li><a href="../../weeks/w12/index.html">第 12 週・d20 法典</a></li><li><a href="../../final/index.html">期末專案・Pocket DM</a></li><li><a href="../../cast/index.html">角色設定・冒險人物誌</a></li></ul></div>
+    </div>
+    <div class="fine"><p>本作品為非官方同人創作，與 Wizards of the Coast 無關，亦未經其認可。Dungeons &amp; Dragons 及《失落的凡戴爾礦坑》中的角色、地名為 Wizards of the Coast 之商標與智慧財產；規則術語引用自 SRD 5.1（CC-BY-4.0）。本站僅作課堂作品集展示、不販售。自己撰寫的文字與程式碼以 MIT 授權釋出。最後更新：2026-12-13</p></div>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/d20data.js"></script>
+<script>
+(async () => {
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  let traces;
+  try { traces = await d20Data('traces.json'); } catch { $('decl').textContent = '回合紀錄載入失敗'; return; }
+  let cur = 0, shown = 0;
+  const steps = t => {
+    const p = t.plan, out = [];
+    out.push({ n: '①', t: '規劃 Agent 提案', s: t.engine.planner, body: `<pre>${esc(JSON.stringify({ intent_type: t.raw_plan.intent_type ?? p.intent_type, checks: (t.raw_plan.checks || []).map(c => ({ label: c.label, skill: c.skill, dc: c.dc, items: c.items })), use_items: t.raw_plan.use_items, rule_queries: t.raw_plan.rule_queries ?? [] }, null, 1))}</pre>` });
+    out.push({ n: '②', t: '驗證層', s: 'Python', body: p.corrections.length ? `<p class="bad">修正：${esc(p.corrections.join('；'))}</p>` : `<p class="ok">提案合法，直接執行</p>` });
+    const tools = [];
+    for (const c of t.checks) tools.push(`<span class="formula">${esc(c.formula)}</span> <b class="${c.success ? 'ok' : 'bad'}" style="display:inline">${c.success ? '成功' : '失敗'}</b>`);
+    if (t.attack) tools.push(`<span class="formula">${esc(t.attack.formula)}</span> <b class="${t.attack.hit ? 'ok' : 'bad'}" style="display:inline">${t.attack.hit ? '命中' : '未命中'}</b>` + (t.attack.damage_formula ? `<br><span class="formula">${esc(t.attack.damage_formula)}</span>` : ''));
+    for (const e of t.state_events) tools.push(`<span class="formula">${esc(e.text || JSON.stringify(e))}</span>`);
+    out.push({ n: '③', t: '工具：真的擲骰', s: `${t.timings_ms.tools} ms`, body: tools.map(x => `<p>${x}</p>`).join('') || '<p>這個行動不需要擲骰</p>' });
+    out.push({ n: '④', t: '規則檢索', s: (t.rules[0] || {}).engine || '', body: t.rules.slice(0, 2).map(r => `<p><b style="display:inline;color:var(--goldL)">〈${esc(r.source)}〉</b>${esc(r.text.slice(0, 70))}…</p>`).join('') });
+    out.push({ n: '⑤', t: '敘事 Agent', s: t.engine.narrator, body: `<p style="font-family:var(--serif);font-size:16.5px">${esc(t.narrative)}</p>` });
+    out.push({ n: '⑥', t: '數字稽核', s: 'Python', body: t.audit.ok ? '<p class="ok">通過：敘事裡的每個數字都來自工具結果</p>' : `<p class="bad">未通過：${esc(t.audit.unknown_numbers)}</p>` });
+    return out;
+  };
+  function render() {
+    const t = traces[cur];
+    $('decl').textContent = t.declaration;
+    $('steps').innerHTML = steps(t).map((s, i) => `<li class="${i < shown ? 'on' : ''} ${i === shown - 1 ? 'now' : ''}"><span class="n">${s.n}</span><div><b>${s.t}<small>${esc(s.s)}</small></b>${s.body}</div></li>`).join('');
+    $('next').disabled = shown >= 6;
+    $('tabs').querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', i === cur));
+  }
+  $('tabs').innerHTML = traces.map((t, i) => `<button type="button" data-i="${i}">${esc(t.label)}</button>`).join('');
+  $('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; cur = +b.dataset.i; shown = 1; render(); });
+  $('next').addEventListener('click', () => { shown = Math.min(6, shown + 1); render(); });
+  $('all').addEventListener('click', () => { shown = 6; render(); });
+  $('restart').addEventListener('click', () => { shown = 1; render(); });
+  shown = 1; render();
+})();
+</script>
+</body>
+</html>

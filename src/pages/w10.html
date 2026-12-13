@@ -1,0 +1,97 @@
+{% extends "templates/base.html" %}
+{% block head %}
+<style>
+.chain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:1040px;margin:clamp(26px,3vw,40px) auto 0;text-align:left}
+.chain div{position:relative;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:rgb(255 255 255/.7)}
+.chain div:not(:last-child)::after{content:"→";position:absolute;right:-14px;top:50%;transform:translate(50%,-50%);color:var(--gold);font-size:22px}
+.chain b{display:block;font-family:var(--latin);letter-spacing:.12em;color:var(--gold);font-size:13px}
+.chain strong{display:block;font-size:17px;margin:4px 0}
+.chain span{font-size:14px;color:var(--muted);line-height:1.6;display:block}
+.rounds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:1.2em 0 2em}
+.rounds div{padding:14px;border:1px solid var(--line);border-radius:12px;background:rgb(255 255 255/.55);text-align:center}
+.rounds small{display:block;color:var(--muted);font-size:13px}
+.rounds b{font:600 26px/1.3 var(--latin);color:var(--crimson)}
+.rounds b.z{color:var(--moss)}
+@media(max-width:899px){.chain,.rounds{grid-template-columns:minmax(0,1fr)}.chain div::after{display:none}}
+</style>
+{% endblock %}
+{% block main %}
+<section class="stage" id="top">
+  <span class="kicker"><i></i>{{ page.no }}・LLM Wiki × 教學簡報</span>
+  <span class="eyebrow">Chapter X・Adventure Begins with a d20</span>
+  <h1>一顆 d20 開始的冒險</h1>
+  <p class="lede">給從沒玩過桌遊的人一份 D&amp;D 入門簡報。重點不是簡報，而是背後的<strong>證據鏈</strong>：每個數字都要能從簡報查回 wiki、再查回原始來源，而且由程式檢查，不靠 AI 自律。</p>
+  <div class="chain">
+    <div><b>RAW</b><strong>9 篇原始筆記</strong><span>SRD 5.1、2014 Basic Rules、《迪利安之墓》等，用自己的話改寫，只收 2014 規則</span></div>
+    <div><b>WIKI</b><strong>15 個概念頁</strong><span>每一行含數字的句子都標註來源 [S1]～[S9]，<code>lint_wiki.py</code> 逐一比對</span></div>
+    <div><b>SLIDES</b><strong>19 張 HTML 簡報</strong><span>每張左下角顯示引用的 wiki 頁，<code>check_slides.py</code> 檢查數字能否在 wiki 找到</span></div>
+  </div>
+  <div class="device tilt">
+    <div class="screen">
+      <button class="play" type="button" data-src="slides/index.html" data-title="一顆 d20 開始的冒險：教學簡報">
+        {{ d20|safe }}
+        <span>點一下，開始看簡報<small>用方向鍵翻頁；第 10 張是互動擲骰器</small></span>
+      </button>
+    </div>
+  </div>
+  <div class="cta">
+    <a class="btn pri" href="slides/index.html">全螢幕簡報</a>
+    <a class="btn" href="llm-wiki/wiki/index.md">Wiki 目錄</a>
+    <a class="btn" href="run-log/run-2026-11-22.md">完整執行紀錄</a>
+  </div>
+</section>
+
+<section class="band" id="loop" aria-labelledby="loop-h">
+  <div class="sec">
+    <header><h2 id="loop-h"><span class="num">LOOP</span>流程與檢查點<span class="sub">13 個節點、5 個檢查點，失敗依錯誤類型退回不同節點。</span></h2></header>
+    <div>
+      <figure class="fig"><a class="zoom" href="workflow/graph.png" data-cap="LLM Wiki 工作流程圖"><img src="workflow/graph.png" alt="從脈絡確認到視覺檢查的 13 個節點流程圖" loading="lazy"></a><figcaption><b>工作流程</b>任何檢查失敗都先進「分診」：判斷是內容錯還是檢查器誤判，再退回對應節點。</figcaption></figure>
+      <div class="tbl"><table>
+        <thead><tr><th>檢查程式</th><th>檢查什麼</th></tr></thead>
+        <tbody>
+          <tr><td><code>lint_wiki.py</code></td><td>wiki 的每個數字必須出現在它引用的 raw 筆記；另查連結、孤兒頁、台灣用語、簡體字</td></tr>
+          <tr><td><code>check_slides.py</code></td><td>投影片的每個數字必須出現在它引用的 wiki 頁；另查必要頁面與用語</td></tr>
+          <tr><td><code>render_check.py</code></td><td>無頭瀏覽器在 1280×720 與 1920×1080 逐張截圖，檢查內容有沒有超出畫面</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout"><p><b>為什麼檢查要往前放：</b>在 wiki 階段抓到錯只要改一頁；拖到簡報才抓，大綱和 HTML 都要重做。程式負責「每次都一樣嚴格」的部分（數字、用語、連結），人負責「讀起來順不順」。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="run" aria-labelledby="run-h">
+  <div class="sec">
+    <header><h2 id="run-h"><span class="num">RUN LOG</span>一次實際執行<span class="sub">2026-11-22，從討論到全部通過。</span></h2></header>
+    <div>
+      <div class="rounds">
+        <div><small>Wiki 檢查 3 輪</small><b>18 → 1 → <span class="z" style="color:var(--moss)">0</span></b><small>6 個真錯誤、12 個檢查器誤判</small></div>
+        <div><small>簡報檢查 2 輪</small><b>6 → <span style="color:var(--moss)">0</span></b><small>6 個全是檢查器誤判</small></div>
+        <div><small>最終全套檢查</small><b class="z">全部通過</b><small>wiki 15 頁、簡報 19 張、兩種螢幕</small></div>
+      </div>
+      <ol class="iter">
+        <li data-v="N1" class="fail"><b>AI 自己選了題目</b><p>還沒讀過我的系列作業，AI 就把主題定成「擴散模型」。指出整學期以 D&amp;D 5e 為主軸後改題，草稿全刪。之後把「脈絡確認」放到流程最前面。</p></li>
+        <li data-v="N3"><b>來源閘門擋下兩篇</b><p>一篇是已經改成 2024 規則的 Roll20 頁面，一篇是把死亡豁免寫錯的部落格。</p></li>
+        <li data-v="N6" class="fail"><b>最具代表性的真錯誤</b><p>AI 在 <code>attacks.md</code> 自己補了「短劍 1d6 + 3 重擊 → 2d6 + 3」的例子，來源裡根本沒有這個數字；同一頁還寫了中國大陸用語「數據卡」。兩者都被 <code>lint_wiki.py</code> 擋下。</p></li>
+        <li data-v="N11"><b>程式說 0 個問題，人又找到 2 個</b><p>按鈕文字不通順、參考資料雙重編號。視覺檢查不能只靠程式。</p></li>
+        <li data-v="✓" class="ok"><b>把「數字追溯」從簡報移到 wiki</b><p>原本只檢查「投影片的數字在不在 wiki」，但 wiki 若本身就有 AI 編的數字，簡報檢查會照樣通過，等於幫錯誤背書。改成 wiki 的每個數字都要對到 raw 筆記。</p></li>
+      </ol>
+      <div class="grid3">
+        <figure class="fig"><a class="zoom" href="run-log/screenshots/slide-01.png" data-cap="簡報封面"><img src="run-log/screenshots/slide-01.png" alt="簡報封面" loading="lazy"></a><figcaption><b>封面</b></figcaption></figure>
+        <figure class="fig"><a class="zoom" href="run-log/screenshots/demo-advantage-roll.png" data-cap="互動擲骰器"><img src="run-log/screenshots/demo-advantage-roll.png" alt="互動擲骰器" loading="lazy"></a><figcaption><b>第 10 張・互動擲骰器</b></figcaption></figure>
+        <figure class="fig"><a class="zoom" href="run-log/screenshots/quiz-answered.png" data-cap="小測驗"><img src="run-log/screenshots/quiz-answered.png" alt="小測驗作答畫面" loading="lazy"></a><figcaption><b>小測驗</b></figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="link" aria-labelledby="link-h">
+  <div class="sec">
+    <header><h2 id="link-h"><span class="num">FOR POCKET DM</span>它為主線帶來什麼</h2></header>
+    <div>
+      {{ slot("weeks/w10/img/cover.webp", "16/9", "章節插畫：一顆 d20 開始的冒險", "同首頁章節卡封面") }}
+      <p style="margin-top:1.4em">這份 wiki 的 <code>s09-pocketdm-rules-summary.md</code> 就是期末專案的規則摘要，也是第 06–07 週檢索失靈時的備援知識。更重要的是方法：<strong>AI 寫的每個數字都要能被程式追到來源</strong>——第 08 週的敘事稽核、第 12 週的圖像檢查清單，都是同一個想法。</p>
+      <div class="callout"><p><b>後記：</b>wiki 與簡報裡的《迪利安之墓》筆記是 11 月的內容，保留原樣當作紀錄。期末冒險後來改編成《失落的凡戴爾礦坑》，規則摘要（SRD 5.1）不受影響，照樣沿用。</p></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

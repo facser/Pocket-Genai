@@ -1,0 +1,525 @@
+[
+ {
+  "label": "複合行動：撬鎖＋喝藥水",
+  "declaration": "我用盜賊工具撬開木柵門的鎖，然後喝下治療藥水",
+  "engine": {
+   "planner": "mock",
+   "narrator": "template",
+   "rag": "fallback",
+   "model": null
+  },
+  "raw_plan": {
+   "intent_summary": "我用盜賊工具撬開木柵門的鎖，然後喝下治療藥水",
+   "intent_type": "story_choice",
+   "checks": [
+    {
+     "label": "用盜賊工具撬開鎖具",
+     "ability": "DEX",
+     "skill": "巧手",
+     "dc": 13,
+     "items": [
+      "盜賊工具"
+     ],
+     "advantage": "none",
+     "advantage_reason": "",
+     "on_fail_damage": ""
+    }
+   ],
+   "use_items": [
+    "治療藥水"
+   ],
+   "attack_target_id": "",
+   "rule_queries": [
+    "治療藥水",
+    "巧手 檢定",
+    "盜賊工具"
+   ],
+   "story_action": "PUSH_OPEN_GATE",
+   "story_action_requires_success": true,
+   "dm_notes": "本機模擬規劃器（關鍵字規則）"
+  },
+  "plan": {
+   "intent_summary": "我用盜賊工具撬開木柵門的鎖，然後喝下治療藥水",
+   "intent_type": "story_choice",
+   "checks": [
+    {
+     "label": "用盜賊工具撬開鎖具",
+     "ability": "DEX",
+     "skill": "巧手",
+     "dc": 13,
+     "items": [
+      "盜賊工具"
+     ],
+     "advantage": "none",
+     "advantage_reason": "",
+     "on_fail_damage": ""
+    }
+   ],
+   "use_items": [
+    "治療藥水"
+   ],
+   "attack_target_id": "",
+   "rule_queries": [
+    "治療藥水",
+    "巧手 檢定",
+    "盜賊工具"
+   ],
+   "story_action": "PUSH_OPEN_GATE",
+   "story_action_requires_success": true,
+   "dm_notes": "本機模擬規劃器（關鍵字規則）",
+   "corrections": []
+  },
+  "checks": [
+   {
+    "label": "用盜賊工具撬開鎖具",
+    "ability": "DEX",
+    "ability_name": "敏捷",
+    "skill": "巧手",
+    "dc": 13,
+    "dc_label": "",
+    "mode": "none",
+    "advantage_sources": [],
+    "disadvantage_sources": [],
+    "rolls": [
+     8
+    ],
+    "kept": 8,
+    "ability_mod": 2,
+    "proficiency": 0,
+    "modifier": 2,
+    "total": 10,
+    "success": false,
+    "natural": null,
+    "formula": "1d20(8) + 敏捷 +2 = 10 vs DC 13",
+    "notes": [
+     "使用盜賊工具（無工具熟練，不加熟練加值）"
+    ],
+    "on_fail_damage": ""
+   }
+  ],
+  "attack": null,
+  "state_events": [
+   {
+    "type": "heal",
+    "item": "治療藥水",
+    "rolls": [
+     2,
+     3
+    ],
+    "amount": 7,
+    "hp_before": 9,
+    "hp_after": 12,
+    "text": "飲用治療藥水：2d4+2(2+3) = 恢復 7 點（HP 9 → 12）"
+   }
+  ],
+  "rules": [
+   {
+    "query": "治療藥水",
+    "source": "規則摘要｜治療藥水",
+    "text": "治療藥水：喝下後恢復 2d4 + 2 點生命值。飲用或餵別人喝一瓶藥水需要使用一個動作。生命值不能超過上限。",
+    "score": 13.4,
+    "engine": "keyword-fallback"
+   },
+   {
+    "query": "盜賊工具",
+    "source": "規則摘要｜盜賊工具",
+    "text": "盜賊工具：包含小銼刀、開鎖器、小鏡子、剪刀與鉗子等。熟練此工具時，可在撬開鎖具或拆除陷阱的屬性檢定中加上熟練加值；通常以敏捷進行檢定。沒有工具時通常無法撬鎖。",
+    "score": 7.4,
+    "engine": "keyword-fallback"
+   },
+   {
+    "query": "盜賊工具",
+    "source": "規則摘要｜熟練加值",
+    "text": "熟練加值：1～4 級角色的熟練加值為 +2。只有在角色熟練該技能、工具、武器或豁免時，才能把熟練加值加到對應的擲骰上；同一次擲骰熟練加值只加一次。",
+    "score": 6.6,
+    "engine": "keyword-fallback"
+   }
+  ],
+  "story": {
+   "code": "PUSH_OPEN_GATE",
+   "label": "推開木柵門",
+   "execute": false,
+   "preroll": null
+  },
+  "narrative": "你努力用盜賊工具撬開鎖具，可惜 10 沒能達到 DC 13。你拔開瓶塞把治療藥水一飲而盡，溫暖的魔力流過全身，恢復了 7 點生命值。這條路暫時走不通，你得先解決眼前的問題。",
+  "audit": {
+   "ok": true,
+   "unknown_numbers": []
+  },
+  "timings_ms": {
+   "planner": 1,
+   "tools": 1,
+   "narrator": 1,
+   "total": 3
+  }
+ },
+ {
+  "label": "道具優勢：撬棍",
+  "declaration": "我把撬棍卡進門縫，用力把木柵門撬開",
+  "engine": {
+   "planner": "mock",
+   "narrator": "template",
+   "rag": "fallback",
+   "model": null
+  },
+  "raw_plan": {
+   "intent_summary": "我把撬棍卡進門縫，用力把木柵門撬開",
+   "intent_type": "story_choice",
+   "checks": [
+    {
+     "label": "使勁推動沉重的障礙",
+     "ability": "STR",
+     "skill": "運動",
+     "dc": 12,
+     "items": [
+      "撬棍"
+     ],
+     "advantage": "none",
+     "advantage_reason": "",
+     "on_fail_damage": ""
+    }
+   ],
+   "use_items": [],
+   "attack_target_id": "",
+   "rule_queries": [
+    "運動 檢定",
+    "撬棍"
+   ],
+   "story_action": "PUSH_OPEN_GATE",
+   "story_action_requires_success": true,
+   "dm_notes": "本機模擬規劃器（關鍵字規則）"
+  },
+  "plan": {
+   "intent_summary": "我把撬棍卡進門縫，用力把木柵門撬開",
+   "intent_type": "story_choice",
+   "checks": [
+    {
+     "label": "使勁推動沉重的障礙",
+     "ability": "STR",
+     "skill": "運動",
+     "dc": 12,
+     "items": [
+      "撬棍"
+     ],
+     "advantage": "none",
+     "advantage_reason": "",
+     "on_fail_damage": ""
+    }
+   ],
+   "use_items": [],
+   "attack_target_id": "",
+   "rule_queries": [
+    "運動 檢定",
+    "撬棍"
+   ],
+   "story_action": "PUSH_OPEN_GATE",
+   "story_action_requires_success": true,
+   "dm_notes": "本機模擬規劃器（關鍵字規則）",
+   "corrections": []
+  },
+  "checks": [
+   {
+    "label": "使勁推動沉重的障礙",
+    "ability": "STR",
+    "ability_name": "力量",
+    "skill": "運動",
+    "dc": 12,
+    "dc_label": "",
+    "mode": "advantage",
+    "advantage_sources": [
+     "撬棍槓桿"
+    ],
+    "disadvantage_sources": [],
+    "rolls": [
+     15,
+     18
+    ],
+    "kept": 18,
+    "ability_mod": 3,
+    "proficiency": 2,
+    "modifier": 5,
+    "total": 23,
+    "success": true,
+    "natural": null,
+    "formula": "優勢 1d20(15,18→18) + 力量 +3 + 熟練 +2 = 23 vs DC 12",
+    "notes": [],
+    "on_fail_damage": ""
+   }
+  ],
+  "attack": null,
+  "state_events": [],
+  "rules": [
+   {
+    "query": "撬棍",
+    "source": "規則摘要｜撬棍",
+    "text": "撬棍：在能利用槓桿施力的情況下（例如撬開卡死的門、箱蓋或石板），力量檢定具有優勢。",
+    "score": 6.6,
+    "engine": "keyword-fallback"
+   },
+   {
+    "query": "運動 檢定",
+    "source": "規則摘要｜攀爬與運動",
+    "text": "力量（運動）：涵蓋攀爬、跳躍與游泳等困難情境。使用繩索等輔助器材可讓 DM 給予優勢或降低難度。",
+    "score": 6.6,
+    "engine": "keyword-fallback"
+   },
+   {
+    "query": "運動 檢定",
+    "source": "規則摘要｜被動感知",
+    "text": "被動檢定：代表不擲骰時的平均表現，數值為 10 + 該檢定的所有調整值。具有優勢時 +5，劣勢時 −5。DM 常用被動感知判斷角色是否注意到埋伏或隱藏的機關。",
+    "score": 1.0,
+    "engine": "keyword-fallback"
+   }
+  ],
+  "story": {
+   "code": "PUSH_OPEN_GATE",
+   "label": "推開木柵門",
+   "execute": true,
+   "preroll": null
+  },
+  "narrative": "你沉著地使勁推動沉重的障礙，撬棍槓桿讓你更有把握，23 對 DC 12，一切比預想中順利。（劇情推進：推開木柵門）",
+  "audit": {
+   "ok": true,
+   "unknown_numbers": []
+  },
+  "timings_ms": {
+   "planner": 0,
+   "tools": 1,
+   "narrator": 0,
+   "total": 1
+  }
+ },
+ {
+  "label": "驗證層：DC 25 → 11",
+  "declaration": "我把耳朵貼在木柵門上，仔細聽裡面的動靜",
+  "engine": {
+   "planner": "模擬 LLM 失誤",
+   "narrator": "template",
+   "rag": "fallback",
+   "model": null
+  },
+  "raw_plan": {
+   "intent_summary": "貼著門聽",
+   "checks": [
+    {
+     "label": "聆聽",
+     "ability": "WIS",
+     "skill": "察覺",
+     "dc": 25
+    }
+   ],
+   "story_action": "LISTEN_AT_GATE",
+   "use_items": [
+    "火球"
+   ]
+  },
+  "plan": {
+   "intent_summary": "貼著門聽",
+   "intent_type": "roleplay",
+   "checks": [
+    {
+     "label": "聆聽",
+     "ability": "WIS",
+     "skill": "察覺",
+     "dc": 11,
+     "items": []
+    }
+   ],
+   "use_items": [],
+   "attack_target_id": "",
+   "rule_queries": [],
+   "story_action": "LISTEN_AT_GATE",
+   "story_action_requires_success": true,
+   "dm_notes": "",
+   "corrections": [
+    "移除不能使用的道具：火球",
+    "DC 依劇本修正為 11"
+   ]
+  },
+  "checks": [
+   {
+    "label": "聆聽",
+    "ability": "WIS",
+    "ability_name": "感知",
+    "skill": "察覺",
+    "dc": 11,
+    "dc_label": "",
+    "mode": "none",
+    "advantage_sources": [],
+    "disadvantage_sources": [],
+    "rolls": [
+     20
+    ],
+    "kept": 20,
+    "ability_mod": 1,
+    "proficiency": 2,
+    "modifier": 3,
+    "total": 23,
+    "success": true,
+    "natural": 20,
+    "formula": "1d20(20) + 感知 +1 + 熟練 +2 = 23 vs DC 11",
+    "notes": [],
+    "on_fail_damage": ""
+   }
+  ],
+  "attack": null,
+  "state_events": [],
+  "rules": [
+   {
+    "query": "察覺 檢定",
+    "source": "規則摘要｜隱匿與躲藏",
+    "text": "躲藏：想要躲起來時進行敏捷（隱匿）檢定，結果與可能發現你的生物的被動感知（10 + 感知（察覺）調整值）或其主動察覺檢定比較。被清楚看見時無法躲藏；發出聲響或現身攻擊後就會暴露位置。",
+    "score": 7.4,
+    "engine": "keyword-fallback"
+   },
+   {
+    "query": "察覺 檢定",
+    "source": "規則摘要｜被動感知",
+    "text": "被動檢定：代表不擲骰時的平均表現，數值為 10 + 該檢定的所有調整值。具有優勢時 +5，劣勢時 −5。DM 常用被動感知判斷角色是否注意到埋伏或隱藏的機關。",
+    "score": 7.2,
+    "engine": "keyword-fallback"
+   },
+   {
+    "query": "察覺 檢定",
+    "source": "規則摘要｜陷阱",
+    "text": "陷阱：可用感知（察覺）或智力（調查）發現隱藏的壓力板或暗孔，DC 依陷阱精巧程度而定。發現後可繞過，或以盜賊工具進行敏捷檢定拆除。觸發飛箭類陷阱時，通常進行攻擊檢定或要求敏捷豁免。",
+    "score": 7.2,
+    "engine": "keyword-fallback"
+   }
+  ],
+  "story": {
+   "code": "LISTEN_AT_GATE",
+   "label": "[感知・察覺] 聆聽 (DC 11)",
+   "execute": true,
+   "preroll": {
+    "label": "聆聽",
+    "ability": "WIS",
+    "ability_name": "感知",
+    "skill": "察覺",
+    "dc": 11,
+    "dc_label": "",
+    "mode": "none",
+    "advantage_sources": [],
+    "disadvantage_sources": [],
+    "rolls": [
+     20
+    ],
+    "kept": 20,
+    "ability_mod": 1,
+    "proficiency": 2,
+    "modifier": 3,
+    "total": 23,
+    "success": true,
+    "natural": 20,
+    "formula": "1d20(20) + 感知 +1 + 熟練 +2 = 23 vs DC 11",
+    "notes": [],
+    "on_fail_damage": ""
+   }
+  },
+  "narrative": "你沉著地聆聽，23 對 DC 11，一切比預想中順利。（劇情推進：聆聽）",
+  "audit": {
+   "ok": true,
+   "unknown_numbers": []
+  },
+  "timings_ms": {
+   "planner": 0,
+   "tools": 0,
+   "narrator": 0,
+   "total": 0
+  }
+ },
+ {
+  "label": "戰鬥：近戰攻擊",
+  "declaration": "我舉起長劍砍向身旁的克拉格莫伏兵 A",
+  "engine": {
+   "planner": "mock",
+   "narrator": "template",
+   "rag": "fallback",
+   "model": null
+  },
+  "raw_plan": {
+   "intent_summary": "我舉起長劍砍向身旁的克拉格莫伏兵 A",
+   "intent_type": "attack",
+   "checks": [],
+   "use_items": [],
+   "attack_target_id": "gob_a",
+   "rule_queries": [
+    "攻擊檢定 命中"
+   ],
+   "story_action": "",
+   "story_action_requires_success": true,
+   "dm_notes": "本機模擬規劃器（關鍵字規則）"
+  },
+  "plan": {
+   "intent_summary": "我舉起長劍砍向身旁的克拉格莫伏兵 A",
+   "intent_type": "attack",
+   "checks": [],
+   "use_items": [],
+   "attack_target_id": "gob_a",
+   "rule_queries": [
+    "攻擊檢定 命中"
+   ],
+   "story_action": "",
+   "story_action_requires_success": true,
+   "dm_notes": "本機模擬規劃器（關鍵字規則）",
+   "corrections": []
+  },
+  "checks": [],
+  "attack": {
+   "status": "resolved",
+   "target_id": "gob_a",
+   "target": "克拉格莫伏兵 A",
+   "target_ac": 13,
+   "d20": 8,
+   "attack_bonus": 5,
+   "attack_total": 13,
+   "hit": true,
+   "crit": false,
+   "formula": "1d20(8) + 攻擊加值 +5 = 13 vs AC 13",
+   "damage_rolls": [
+    6
+   ],
+   "damage_mod": 3,
+   "damage": 9,
+   "target_hp_after": 0,
+   "target_defeated": true,
+   "damage_formula": "1d8(6) +3 = 9 點揮砍傷害"
+  },
+  "state_events": [],
+  "rules": [
+   {
+    "query": "攻擊檢定 命中",
+    "source": "規則摘要｜攻擊檢定",
+    "text": "攻擊檢定：擲 1d20 + 屬性調整值 + 熟練加值（熟練該武器時）。總和大於或等於目標的護甲等級（AC）即命中。擲出天然 20 必定命中並造成重擊；擲出天然 1 必定失手。",
+    "score": 20.2,
+    "engine": "keyword-fallback"
+   },
+   {
+    "query": "攻擊檢定 命中",
+    "source": "規則摘要｜陷阱",
+    "text": "陷阱：可用感知（察覺）或智力（調查）發現隱藏的壓力板或暗孔，DC 依陷阱精巧程度而定。發現後可繞過，或以盜賊工具進行敏捷檢定拆除。觸發飛箭類陷阱時，通常進行攻擊檢定或要求敏捷豁免。",
+    "score": 1.4,
+    "engine": "keyword-fallback"
+   },
+   {
+    "query": "攻擊檢定 命中",
+    "source": "規則摘要｜隱匿與躲藏",
+    "text": "躲藏：想要躲起來時進行敏捷（隱匿）檢定，結果與可能發現你的生物的被動感知（10 + 感知（察覺）調整值）或其主動察覺檢定比較。被清楚看見時無法躲藏；發出聲響或現身攻擊後就會暴露位置。",
+    "score": 1.2,
+    "engine": "keyword-fallback"
+   }
+  ],
+  "story": null,
+  "narrative": "你的長劍劃出一道寒光，命中了克拉格莫伏兵 A！造成 9 點傷害。牠應聲倒地。",
+  "audit": {
+   "ok": true,
+   "unknown_numbers": []
+  },
+  "timings_ms": {
+   "planner": 0,
+   "tools": 1,
+   "narrator": 0,
+   "total": 1
+  }
+ }
+]

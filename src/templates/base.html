@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ page.title }}｜{{ site.name }}</title>
+<meta name="description" content="{{ page.desc }}">
+<meta property="og:title" content="{{ page.title }}｜{{ site.name }}">
+<meta property="og:description" content="{{ page.desc }}">
+<meta name="theme-color" content="#0F1424">
+<link rel="icon" href="{{ root }}assets/d20.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ root }}assets/site.css">
+{% block head %}{% endblock %}
+</head>
+<body style="--c:var({{ page.color or '--gold' }})">
+<nav class="bar" aria-label="主導覽列">
+  <a class="mark" href="{{ root }}index.html">{{ d20|safe }}{{ site.name }}</a>
+  <div class="links">
+    {% block navlinks %}
+    <a href="{{ root }}index.html#chapters">十一個章節</a>
+    <a href="{{ root }}index.html#path">主線</a>
+    <a href="{{ root }}final/index.html">期末 Pocket DM</a>
+    <a href="{{ root }}cast/index.html">角色設定</a>
+    <a href="{{ root }}index.html#about">關於</a>
+    {% endblock %}
+  </div>
+  <a class="gh" href="{{ site.repo }}" aria-label="GitHub 原始碼">{{ gh|safe }}GitHub</a>
+</nav>
+
+<main>
+{% block main %}{% endblock %}
+</main>
+
+{% if page.prev or page.next %}
+<section class="band" aria-label="上一章與下一章" style="border-top:1px solid var(--line)">
+  <div class="pager">
+    {% if page.prev %}<a href="{{ root }}{{ page.prev.href }}"><small>← 上一章・{{ page.prev.no }}</small><b>{{ page.prev.title }}</b></a>{% else %}<span></span>{% endif %}
+    {% if page.next %}<a class="next" href="{{ root }}{{ page.next.href }}"><small>下一章・{{ page.next.no }} →</small><b>{{ page.next.title }}</b></a>{% endif %}
+  </div>
+</section>
+{% endif %}
+
+<footer class="band foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4>{{ site.name }}</h4>
+        <p style="margin:0">{{ site.course }}・{{ site.term }}<br>一學期的作業，一條主線：做出一位 AI 地下城主。</p>
+      </div>
+      <div><h4>序章</h4><ul>{% for c in chapters[:2] %}<li><a href="{{ root }}{{ c.href }}">{{ c.no }}・{{ c.short }}</a></li>{% endfor %}</ul></div>
+      <div><h4>主線</h4><ul>{% for c in chapters[2:7] %}<li><a href="{{ root }}{{ c.href }}">{{ c.no }}・{{ c.short }}</a></li>{% endfor %}</ul></div>
+      <div><h4>完成</h4><ul>{% for c in chapters[7:] %}<li><a href="{{ root }}{{ c.href }}">{{ c.no }}・{{ c.short }}</a></li>{% endfor %}<li><a href="{{ root }}cast/index.html">角色設定・冒險人物誌</a></li></ul></div>
+    </div>
+    <div class="fine"><p>本作品為非官方同人創作，與 Wizards of the Coast 無關，亦未經其認可。Dungeons &amp; Dragons 及《失落的凡戴爾礦坑》中的角色、地名為 Wizards of the Coast 之商標與智慧財產；規則術語引用自 SRD 5.1（CC-BY-4.0）。本站僅作課堂作品集展示、不販售。自己撰寫的文字與程式碼以 MIT 授權釋出。最後更新：{{ site.updated }}</p></div>
+  </div>
+</footer>
+<script src="{{ root }}assets/site.js" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

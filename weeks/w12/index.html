@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>《d20 法典》：統一風格圖像 Agent｜Pocket DM 法典</title>
+<meta name="description" content="角色 × 規則的展覽海報系列：固定版面骨架、風格規範、迭代與修補全記錄，並延伸成 Live2D 與 3D。">
+<meta property="og:title" content="《d20 法典》：統一風格圖像 Agent｜Pocket DM 法典">
+<meta property="og:description" content="角色 × 規則的展覽海報系列：固定版面骨架、風格規範、迭代與修補全記錄，並延伸成 Live2D 與 3D。">
+<meta name="theme-color" content="#0F1424">
+<link rel="icon" href="../../assets/d20.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@900&text=Pocket%20DM%E6%A0%B8%E5%BF%83%E5%85%AC%E5%BC%8F%E5%86%92%E9%9A%AA%E4%BA%BA%E7%89%A9%E8%AA%8C&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&text=%E5%98%89%E8%95%BE%E5%85%92%E4%BF%AE%E5%A5%B3%E7%A5%9D%E7%A6%8F%E8%A1%93%E5%86%92%E9%9A%AA%E4%BA%BA%E7%89%A9%E8%AA%8C&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cactus+Classical+Serif&text=%E9%98%BF%E5%98%89%E8%8E%8E%E5%A5%B3%E5%A6%96%E7%9A%84%E5%93%80%E8%99%9F%E5%86%92%E9%9A%AA%E4%BA%BA%E7%89%A9%E8%AA%8C&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@900&text=%E5%93%88%E8%8E%89%E4%BA%9E%E3%83%BB%E6%A1%91%E9%A0%93%E5%B0%8D%E6%8A%97%E6%AA%A2%E5%AE%9A%E5%86%92%E9%9A%AA%E4%BA%BA%E7%89%A9%E8%AA%8C&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+Hei+HK:wght@800&text=%E6%AF%92%E7%89%99%E6%AF%92%E6%81%AF%E5%86%92%E9%9A%AA%E4%BA%BA%E7%89%A9%E8%AA%8C&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pirata+One&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&text=%E5%B9%B8%E9%81%8B%E5%A5%B3%E7%A5%9E%E5%A4%A7%E6%88%90%E5%8A%9F%E5%86%92%E9%9A%AA%E4%BA%BA%E7%89%A9%E8%AA%8C&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+Sung+HK:wght@700&text=%E6%B3%95%E8%A1%93%E7%86%94%E7%88%90%E9%AD%94%E6%B3%95%E6%AD%A6%E5%99%A8%E8%A1%93%E5%86%92%E9%9A%AA%E4%BA%BA%E7%89%A9%E8%AA%8C&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Uncial+Antiqua&display=swap">
+
+<style>
+/* 海報排字：所有尺寸用 cqw（海報寬度的百分比），縮放時版面不變 */
+.pst,.wall{container-type:inline-size}
+.pst{position:relative;aspect-ratio:21/9;border-radius:12px;overflow:hidden;cursor:zoom-in;background:#11152A}
+.pst>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pst-ov{position:absolute;inset:0;pointer-events:none}
+.pst-ov[hidden]{display:none}
+.pst-mark{position:absolute;left:2.7%;top:3.4%;display:flex;align-items:baseline;gap:.9cqw;color:#3a2c1c;text-shadow:0 0 .4cqw rgb(239 230 210/.9)}
+.pst-mark b{font:600 .82cqw/1 Cinzel,serif;letter-spacing:.32em}
+.pst-mark span{font:600 .74cqw/1 "Noto Serif TC",serif;letter-spacing:.3em}
+.pst-plate{position:absolute;padding:1.25cqw 1.5cqw 1.15cqw;border-radius:.55cqw;color:#EDE6D6;
+  background:linear-gradient(160deg,rgb(14 18 33/.9),rgb(8 10 20/.84));border:.07cqw solid rgb(242 181 68/.55);
+  box-shadow:inset 0 0 0 .28cqw rgb(8 10 20/.6),inset 0 0 0 .33cqw color-mix(in srgb,var(--a) 45%,transparent),0 .6cqw 2cqw rgb(0 0 0/.45);
+  -webkit-backdrop-filter:blur(.5cqw);backdrop-filter:blur(.5cqw)}
+.pst-kick{font:600 .78cqw/1 var(--sans);letter-spacing:.28em;color:rgb(237 230 214/.72);margin-bottom:.7cqw}
+.pst-name{font-family:var(--zh),"Noto Serif TC",serif;font-weight:var(--zw);font-size:3.15cqw;line-height:1.08;color:var(--a);text-shadow:0 0 1.2cqw color-mix(in srgb,var(--a) 35%,transparent)}
+.pst-en{font-family:var(--en),Cinzel,serif;font-weight:var(--ew);font-style:var(--es);font-size:1.32cqw;line-height:1.2;letter-spacing:.06em;color:#EDE6D6;margin-top:.35cqw}
+.pst-rule{display:flex;align-items:baseline;flex-wrap:wrap;gap:.2cqw .8cqw;margin-top:.95cqw;padding-top:.85cqw;border-top:.06cqw solid rgb(242 181 68/.45)}
+.pst-rt{font-family:var(--zh),"Noto Serif TC",serif;font-weight:var(--zw);font-size:1.42cqw;line-height:1.2;color:#F2D58A}
+.pst-re{font-family:var(--en),Cinzel,serif;font-weight:var(--ew);font-style:var(--es);font-size:.98cqw;letter-spacing:.06em;color:rgb(242 213 138/.8)}
+.pst-text{margin:.45cqw 0 0;font:400 .9cqw/1.6 var(--sans);color:rgb(237 230 214/.88);max-width:none}
+/* 放大檢視 */
+dialog.pst-lb{padding:0;border:0;background:transparent;max-width:none;max-height:none;width:min(96vw,calc(92vh*21/9))}
+dialog.pst-lb::backdrop{background:rgb(6 8 16/.9)}
+dialog.pst-lb .pst{cursor:zoom-out;border-radius:6px}
+</style>
+<style>
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:22px}
+.row2b{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,.6667fr);gap:18px}
+.pl{margin:0}
+.pl figcaption{font-size:14px;line-height:1.6;color:var(--pmuted);padding-top:12px}
+.pl figcaption b{display:block;color:var(--pale);font-weight:500}
+.pl figcaption b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:.55em;background:var(--c);vertical-align:.1em}
+.pl>a.zoom-card{display:block;border-radius:12px;overflow:hidden}
+.pl>a.zoom-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 20%;transition:transform .5s}
+.pl>a.zoom-card:hover img{transform:scale(1.03)}
+.els{counter-reset:e;list-style:none;padding:0;margin:1.2em 0 2em;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:none}
+.els li{counter-increment:e;margin:0;padding:12px 14px 12px 48px;position:relative;border:1px solid var(--line);border-radius:12px;background:rgb(255 255 255/.55);font-size:14.5px;line-height:1.65}
+.els li::before{content:counter(e);position:absolute;left:12px;top:12px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--plate);color:var(--goldL);font:600 12px var(--latin)}
+.els b{display:block;font-size:15px}
+
+/* 動態海報（主視覺） */
+.wall{position:relative;aspect-ratio:21/9;border-radius:clamp(6px,.7vw,10px);overflow:hidden;background:#11152A}
+.wall>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wall-rig{position:absolute}
+.wall .pst-ov{z-index:1}
+.wall-rig iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;opacity:0;transition:opacity .6s;color-scheme:dark}
+.wall.live .wall-rig iframe{opacity:1}
+.wall-ui{z-index:2;position:absolute;left:clamp(6px,.8vw,11px);right:clamp(6px,.8vw,11px);bottom:clamp(6px,.8vw,11px);border-radius:0 0 clamp(6px,.7vw,10px) clamp(6px,.7vw,10px);display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 12px;background:linear-gradient(180deg,transparent,rgb(8 10 20/.82) 55%)}
+.wall-ui button{font:600 12.5px/1 var(--sans);padding:7px 11px;border-radius:999px;border:1px solid rgb(255 255 255/.22);background:rgb(8 10 20/.55);color:var(--pale);cursor:pointer}
+.wall-ui button[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 30%,rgb(8 10 20/.7));color:#fff}
+.wall-ui button i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;background:var(--c);vertical-align:.08em}
+.wall-ui .sp{flex:1}
+.wall-ui .st{font:500 12px/1 var(--sans);color:var(--pmuted)}
+.wall-ui .st b{color:#4ade80;font-weight:600}
+.device:fullscreen{max-width:none;margin:0;border-radius:0;border:0;padding:0;display:grid;place-items:center;background:#000}
+.device:fullscreen .wall{width:min(100vw,calc(100vh*21/9));border-radius:0}
+.device:fullscreen .wall-ui{left:0;right:0;bottom:0;border-radius:0}
+
+/* 提示詞結構 */
+.formula{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:1em 0 1.4em}
+.formula span{font-size:14px;padding:7px 12px;border-radius:9px;border:1px solid var(--line);background:rgb(255 255 255/.6)}
+.formula span.v{border-color:var(--crimson);color:var(--crimson);background:rgb(159 18 57/.06);font-weight:600}
+.formula em{font-style:normal;color:var(--muted)}
+.code-box pre{white-space:pre-wrap}
+.steps{counter-reset:st}
+.steps>h3{counter-increment:st}
+.steps>h3::before{content:"第 " counter(st) " 步・";color:var(--gold);font-family:var(--serif)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:1.2em 0 2em}
+.duo>div{padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:rgb(255 255 255/.55);font-size:14.5px;line-height:1.7}
+.duo b{display:block;font-family:var(--serif);font-size:17px;margin-bottom:4px}
+.duo ul{margin:.3em 0 0;padding-left:1.2em}
+@media(max-width:899px){.row3,.els,.duo{grid-template-columns:minmax(0,1fr)}.row2b{grid-template-columns:minmax(0,1fr)}.wall-ui .st{display:none}}
+@media(max-width:700px){.wall-ui{position:static;background:none;padding:10px 2px 4px}}
+.pal{display:grid;gap:14px;margin:1.2em 0 1.6em}
+.palrow{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:4px 18px;padding:14px 16px;border:1px solid var(--line2);border-radius:12px;background:rgb(255 255 255/.03)}
+.pal-h{grid-row:span 4;display:flex;flex-direction:column;gap:4px}.pal-h small{opacity:.7;font-size:13px}
+.palbar{display:flex;height:38px;border-radius:8px;overflow:hidden;border:1px solid var(--line2)}
+.palbar i{display:flex;align-items:flex-end;min-width:0;padding:0 6px 4px}
+.palbar span{font:600 11px/1 var(--sans);font-style:normal;color:#fff;text-shadow:0 0 3px rgb(0 0 0/.85),0 0 1px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pal-hex{font-size:12px;opacity:.65;margin:2px 0 0}.pal-hex code{font-size:11px}
+.palrow p{margin:2px 0 0;font-size:14.5px;line-height:1.7}.palrow p b{display:inline-block;margin-right:.6em;font-size:12.5px;color:var(--gold)}
+@media(max-width:700px){.palrow{grid-template-columns:minmax(0,1fr)}.pal-h{grid-row:auto;flex-direction:row;align-items:baseline;gap:10px}}
+.fontrows{display:grid;gap:14px;margin:1.2em 0 1.6em}
+.fontrow{display:grid;grid-template-columns:minmax(0,22em) minmax(0,1fr);gap:18px;align-items:center;padding:12px;border:1px solid var(--line2);border-radius:12px}
+.fontrow .pst{border-radius:6px}
+.fontrow p{margin:0}.fr-zh{font-size:26px;line-height:1.3}.fr-en{font-size:20px;line-height:1.3;margin-top:2px!important}
+.fr-meta{font:12.5px/1.6 var(--sans);color:var(--muted);margin:6px 0 4px!important}.fr-why{font-size:14.5px;line-height:1.7}
+@media(max-width:700px){.fontrow{grid-template-columns:minmax(0,1fr)}}
+.b2grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:1.2em 0}
+.b2grid.beast{grid-template-columns:repeat(4,minmax(0,1fr))}
+.b2grid figure{margin:0}.b2grid img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;display:block;box-shadow:0 6px 18px rgb(0 0 0/.18)}
+.b2grid.beast img{aspect-ratio:4/5}
+.b2grid figcaption{font-size:13px;line-height:1.5;margin-top:6px;color:var(--muted)}.b2grid figcaption b{display:block;color:var(--ink);font-weight:600}
+@media(max-width:900px){.b2grid{grid-template-columns:repeat(3,minmax(0,1fr))}.b2grid.beast{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body style="--c:var(--crimson)">
+<nav class="bar" aria-label="主導覽列">
+  <a class="mark" href="../../index.html"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#A8761C" stroke-width="2.6" stroke-linejoin="round"><path d="M32 3 57 17.5v29L32 61 7 46.5v-29Z" fill="#0F1424"/><path d="M32 3 19.5 24h25ZM19.5 24 7 17.5M44.5 24 57 17.5M19.5 24 32 45l12.5-21M32 45 7 46.5M32 45l25 1.5M32 45v16M19.5 24 7 46.5M44.5 24 57 46.5" stroke="#F2B544"/></svg>
+Pocket DM 法典</a>
+  <div class="links">
+    <a href="../../index.html#chapters">十一個章節</a>
+    <a href="../../index.html#path">主線</a>
+    <a href="../../final/index.html">期末 Pocket DM</a>
+    <a href="../../cast/index.html">角色設定</a>
+    <a href="../../index.html#about">關於</a>
+  </div>
+  <a class="gh" href="https://github.com/facser/genai-portfolio" aria-label="GitHub 原始碼"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>GitHub</a>
+</nav>
+
+<main>
+<section class="stage" id="top">
+  <span class="kicker"><i></i>第 12 週・統一風格圖像產生的 Agent</span>
+  <span class="eyebrow">Chapter XII・Codex of the d20</span>
+  <h1>《d20 法典》</h1>
+  <p class="lede">一套風格、七張人物誌海報：<strong>每張都是《失落的凡戴爾礦坑》的一位角色，親手展示一條和她故事有關的規則</strong>。海報再拆成圖層，做成會眨眼、頭髮隨風擺動的 Live2D 風格動態立繪；第二批再用另外兩種畫風補上騎士、矮人、道具和八隻怪物；主角艾登和哥布林最後再做成 3D 模型，放進期末遊戲。這一頁把整個生成過程攤開：版面怎麼定、提示詞怎麼寫、哪裡翻車、怎麼修。角色設定見<a href="../../cast/index.html">冒險人物誌</a>。</p>
+  <div class="cta">
+    <a class="btn pri" href="#works">瀏覽作品</a>
+    <a class="btn" href="#rules">風格怎麼定</a>
+    <a class="btn" href="#process">製作過程</a>
+    <a class="btn" href="#live2d">拆層做動態</a>
+    <a class="btn" href="#batch2">第二批角色</a>
+    <a class="btn" href="#model3d">圖生 3D</a>
+  </div>
+  <div class="device" id="wall-device">
+    <div class="wall" id="wall" style="--c:#7DB3E0">
+      <img src="img/work-c01-garaele.webp" alt="c01 嘉蕾兒修女 的海報" id="wall-img">
+      <div class="wall-rig" id="wall-rig"></div>
+<div class="pst-ov" data-k="garaele" style="--a:#9CCBF0;--zh:'LXGW WenKai TC';--zw:700;--en:'Cormorant Garamond';--ew:600;--es:italic">
+  <div class="pst-mark"><b>CODEX OF THE D20</b><span>冒險人物誌　02 / 07</span></div>
+  <div class="pst-plate" style="left:5.5%;bottom:7%;width:30.5%">
+    <div class="pst-kick">c01・第二章・凡達林</div>
+    <div class="pst-name">嘉蕾兒修女</div>
+    <div class="pst-en">Sister Garaele</div>
+    <div class="pst-rule"><span class="pst-rt">祝福術</span><span class="pst-re">Bless</span></div>
+    <p class="pst-text">最多三名夥伴，攻擊與豁免各加 1d4，需要專注維持。</p>
+  </div>
+</div><div class="pst-ov" data-k="agatha" style="--a:#CFE3F2;--zh:'Cactus Classical Serif';--zw:400;--en:'Italiana';--ew:400;--es:normal" hidden>
+  <div class="pst-mark"><b>CODEX OF THE D20</b><span>冒險人物誌　03 / 07</span></div>
+  <div class="pst-plate" style="left:4%;bottom:7%;width:27%">
+    <div class="pst-kick">c02・第三章・康尼貝里</div>
+    <div class="pst-name">阿嘉莎</div>
+    <div class="pst-en">AGATHA</div>
+    <div class="pst-rule"><span class="pst-rt">女妖的哀號</span><span class="pst-re">Wail · CON Save</span></div>
+    <p class="pst-text">聽見的生物要過體質豁免，失敗直接倒下。</p>
+  </div>
+</div><div class="pst-ov" data-k="halia" style="--a:#F0B4C0;--zh:'Noto Serif TC';--zw:900;--en:'Bodoni Moda';--ew:600;--es:normal" hidden>
+  <div class="pst-mark"><b>CODEX OF THE D20</b><span>冒險人物誌　04 / 07</span></div>
+  <div class="pst-plate" style="left:3.5%;top:5%;width:26%">
+    <div class="pst-kick">c03・第二章・凡達林</div>
+    <div class="pst-name">哈莉亞・桑頓</div>
+    <div class="pst-en">HALIA THORNTON</div>
+    <div class="pst-rule"><span class="pst-rt">對抗檢定</span><span class="pst-re">Deception vs Insight</span></div>
+    <p class="pst-text">欺瞞對上洞察，雙方各擲 d20，大者勝。</p>
+  </div>
+</div><div class="pst-ov" data-k="venomfang" style="--a:#7FE8C2;--zh:'Chiron Hei HK';--zw:800;--en:'Pirata One';--ew:400;--es:normal" hidden>
+  <div class="pst-mark"><b>CODEX OF THE D20</b><span>冒險人物誌　05 / 07</span></div>
+  <div class="pst-plate" style="left:2.5%;bottom:5%;width:24%">
+    <div class="pst-kick">c04・第三章・桑德樹</div>
+    <div class="pst-name">毒牙</div>
+    <div class="pst-en">Venomfang</div>
+    <div class="pst-rule"><span class="pst-rt">毒息</span><span class="pst-re">Poison Breath</span></div>
+    <p class="pst-text">30 呎錐形毒霧，體質豁免成功只受一半傷害。</p>
+  </div>
+</div><div class="pst-ov" data-k="tymora" style="--a:#B9D3FF;--zh:'Huninn';--zw:400;--en:'Cinzel Decorative';--ew:700;--es:normal" hidden>
+  <div class="pst-mark"><b>CODEX OF THE D20</b><span>冒險人物誌　06 / 07</span></div>
+  <div class="pst-plate" style="left:5%;bottom:6.5%;width:30%">
+    <div class="pst-kick">c05・貫穿全篇</div>
+    <div class="pst-name">幸運女神</div>
+    <div class="pst-en">Lady Luck</div>
+    <div class="pst-rule"><span class="pst-rt">大成功</span><span class="pst-re">Critical Hit</span></div>
+    <p class="pst-text">擲出 20 一定命中，而且傷害骰擲兩次。</p>
+  </div>
+</div><div class="pst-ov" data-k="forge" style="--a:#8FF0D8;--zh:'Chiron Sung HK';--zw:700;--en:'Uncial Antiqua';--ew:400;--es:normal" hidden>
+  <div class="pst-mark"><b>CODEX OF THE D20</b><span>冒險人物誌　07 / 07</span></div>
+  <div class="pst-plate" style="left:3%;top:8%;width:23%">
+    <div class="pst-kick">c06・第四章・迴音洞窟</div>
+    <div class="pst-name">法術熔爐</div>
+    <div class="pst-en">Forge of Spells</div>
+    <div class="pst-rule"><span class="pst-rt">魔法武器術</span><span class="pst-re">Magic Weapon</span></div>
+    <p class="pst-text">碰觸一把普通武器，讓它暫時變成 +1 魔法武器。</p>
+  </div>
+</div>    </div>
+      <div class="wall-ui" role="group" aria-label="切換角色">
+<button type="button" data-i="0" style="--c:#7DB3E0" aria-pressed="true"><i></i>c01 嘉蕾兒修女</button><button type="button" data-i="1" style="--c:#9FC3DE" aria-pressed="false"><i></i>c02 阿嘉莎</button><button type="button" data-i="2" style="--c:#E0607A" aria-pressed="false"><i></i>c03 哈莉亞</button><button type="button" data-i="3" style="--c:#4FD1A5" aria-pressed="false"><i></i>c04 毒牙</button><button type="button" data-i="4" style="--c:#8FB4E8" aria-pressed="false"><i></i>c05 幸運女神</button><button type="button" data-i="5" style="--c:#6FE3C8" aria-pressed="false"><i></i>c06 法術熔爐</button>        <span class="sp"></span>
+        <span class="st" id="wall-st">靜態海報</span>
+        <button type="button" id="wall-auto" aria-pressed="true">自動輪播</button>
+        <button type="button" id="wall-fs">全螢幕</button>
+      </div>
+  </div>
+  <div class="summary-cards">
+    <div class="scard rv"><b>角色 × 規則</b><p>不是「角色站在場景裡」，而是角色伸手展示一條 SRD 規則：祝福術、對抗檢定、毒息、大成功……</p></div>
+    <div class="scard rv"><b>程式畫版面，AI 畫人物</b><p>外框、傾斜戰棋地圖、二十面骰光環由 Python 精準畫好，Krea 2 用圖生圖把角色畫上去。</p></div>
+    <div class="scard rv"><b>AI 畫圖，程式排字</b><p>圖中的字全部由 HTML 排版，每位角色一套字體；角色再拆層做成動態，疊在補好的背景上。</p></div>
+  </div>
+</section>
+
+<section class="band plates" id="works" aria-labelledby="works-h">
+  <div class="wrap">
+    <div class="split">
+      <h2 id="works-h">七張人物誌，<br>依章節排列</h2>
+      <p>7 張 21:9 寬銀幕海報（說書人＋六位角色）。AI 只畫圖，標題、角色名和規則說明都是 HTML 排版，每位角色一套字體，排字框也順便蓋掉 AI 寫的假字。點圖可以放大。</p>
+    </div>
+    <div class="row3">
+<figure class="pl" style="--c:#F2B544"><div class="pst" role="img" aria-label="00 Pocket DM：核心公式。擲一顆 d20，加上調整值，大於等於難度就成功。" tabindex="0">
+  <img src="img/work-00-pocket-dm.webp" alt="" loading="lazy">
+  <div class="pst-ov" data-k="pocket-dm" style="--a:#F2B544;--zh:'Noto Serif TC';--zw:900;--en:'Cinzel';--ew:600;--es:normal">
+  <div class="pst-mark"><b>CODEX OF THE D20</b><span>冒險人物誌　01 / 07</span></div>
+  <div class="pst-plate" style="left:4%;bottom:7%;width:27%">
+    <div class="pst-kick">00・說書人</div>
+    <div class="pst-name">Pocket DM</div>
+    <div class="pst-en">THE STORYTELLER</div>
+    <div class="pst-rule"><span class="pst-rt">核心公式</span><span class="pst-re">d20 + MOD ≥ DC</span></div>
+    <p class="pst-text">擲一顆 d20，加上調整值，大於等於難度就成功。</p>
+  </div>
+</div>
+</div><figcaption><b>00・說書人</b>Pocket DM × 核心公式</figcaption></figure><figure class="pl" style="--c:#9CCBF0"><div class="pst" role="img" aria-label="c01 嘉蕾兒修女：祝福術。最多三名夥伴，攻擊與豁免各加 1d4，需要專注維持。" tabindex="0">
+  <img src="img/work-c01-garaele.webp" alt="" loading="lazy">
+  <div class="pst-ov" data-k="garaele" style="--a:#9CCBF0;--zh:'LXGW WenKai TC';--zw:700;--en:'Cormorant Garamond';--ew:600;--es:italic">
+  <div class="pst-mark"><b>CODEX OF THE D20</b><span>冒險人物誌　02 / 07</span></div>
+  <div class="pst-plate" style="left:5.5%;bottom:7%;width:30.5%">
+    <div class="pst-kick">c01・第二章・凡達林</div>
+    <div class="pst-name">嘉蕾兒修女</div>
+    <div class="pst-en">Sister Garaele</div>
+    <div class="pst-rule"><span class="pst-rt">祝福術</span><span class="pst-re">Bless</span></div>
+    <p class="pst-text">最多三名夥伴，攻擊與豁免各加 1d4，需要專注維持。</p>
+  </div>
+</div>
+</div><figcaption><b>c01・第二章・凡達林</b>嘉蕾兒修女 × 祝福術</figcaption></figure><figure class="pl" style="--c:#CFE3F2"><div class="pst" role="img" aria-label="c02 阿嘉莎：女妖的哀號。聽見的生物要過體質豁免，失敗直接倒下。" tabindex="0">
+  <img src="img/work-c02-agatha.webp" alt="" loading="lazy">
+  <div class="pst-ov" data-k="agatha" style="--a:#CFE3F2;--zh:'Cactus Classical Serif';--zw:400;--en:'Italiana';--ew:400;--es:normal">
+  <div class="pst-mark"><b>CODEX OF THE D20</b><span>冒險人物誌　03 / 07</span></div>
+  <div class="pst-plate" style="left:4%;bottom:7%;width:27%">
+    <div class="pst-kick">c02・第三章・康尼貝里</div>
+    <div class="pst-name">阿嘉莎</div>
+    <div class="pst-en">AGATHA</div>
+    <div class="pst-rule"><span class="pst-rt">女妖的哀號</span><span class="pst-re">Wail · CON Save</span></div>
+    <p class="pst-text">聽見的生物要過體質豁免，失敗直接倒下。</p>
+  </div>
+</div>
+</div><figcaption><b>c02・第三章・康尼貝里</b>阿嘉莎 × 女妖的哀號</figcaption></figure>    </div>
+    <div class="row3">
+<figure class="pl" style="--c:#F0B4C0"><div class="pst" role="img" aria-label="c03 哈莉亞・桑頓：對抗檢定。欺瞞對上洞察，雙方各擲 d20，大者勝。" tabindex="0">
+  <img src="img/work-c03-halia.webp" alt="" loading="lazy">
+  <div class="pst-ov" data-k="halia" style="--a:#F0B4C0;--zh:'Noto Serif TC';--zw:900;--en:'Bodoni Moda';--ew:600;--es:normal">
+  <div class="pst-mark"><b>CODEX OF THE D20</b><span>冒險人物誌　04 / 07</span></div>
+  <div class="pst-plate" style="left:3.5%;top:5%;width:26%">
+    <div class="pst-kick">c03・第二章・凡達林</div>
+    <div class="pst-name">哈莉亞・桑頓</div>
+    <div class="pst-en">HALIA THORNTON</div>
+    <div class="pst-rule"><span class="pst-rt">對抗檢定</span><span class="pst-re">Deception vs Insight</span></div>
+    <p class="pst-text">欺瞞對上洞察，雙方各擲 d20，大者勝。</p>
+  </div>
+</div>
+</div><figcaption><b>c03・第二章・凡達林</b>哈莉亞・桑頓 × 對抗檢定</figcaption></figure><figure class="pl" style="--c:#7FE8C2"><div class="pst" role="img" aria-label="c04 毒牙：毒息。30 呎錐形毒霧，體質豁免成功只受一半傷害。" tabindex="0">
+  <img src="img/work-c04-venomfang.webp" alt="" loading="lazy">
+  <div class="pst-ov" data-k="venomfang" style="--a:#7FE8C2;--zh:'Chiron Hei HK';--zw:800;--en:'Pirata One';--ew:400;--es:normal">
+  <div class="pst-mark"><b>CODEX OF THE D20</b><span>冒險人物誌　05 / 07</span></div>
+  <div class="pst-plate" style="left:2.5%;bottom:5%;width:24%">
+    <div class="pst-kick">c04・第三章・桑德樹</div>
+    <div class="pst-name">毒牙</div>
+    <div class="pst-en">Venomfang</div>
+    <div class="pst-rule"><span class="pst-rt">毒息</span><span class="pst-re">Poison Breath</span></div>
+    <p class="pst-text">30 呎錐形毒霧，體質豁免成功只受一半傷害。</p>
+  </div>
+</div>
+</div><figcaption><b>c04・第三章・桑德樹</b>毒牙 × 毒息</figcaption></figure><figure class="pl" style="--c:#B9D3FF"><div class="pst" role="img" aria-label="c05 幸運女神：大成功。擲出 20 一定命中，而且傷害骰擲兩次。" tabindex="0">
+  <img src="img/work-c05-tymora.webp" alt="" loading="lazy">
+  <div class="pst-ov" data-k="tymora" style="--a:#B9D3FF;--zh:'Huninn';--zw:400;--en:'Cinzel Decorative';--ew:700;--es:normal">
+  <div class="pst-mark"><b>CODEX OF THE D20</b><span>冒險人物誌　06 / 07</span></div>
+  <div class="pst-plate" style="left:5%;bottom:6.5%;width:30%">
+    <div class="pst-kick">c05・貫穿全篇</div>
+    <div class="pst-name">幸運女神</div>
+    <div class="pst-en">Lady Luck</div>
+    <div class="pst-rule"><span class="pst-rt">大成功</span><span class="pst-re">Critical Hit</span></div>
+    <p class="pst-text">擲出 20 一定命中，而且傷害骰擲兩次。</p>
+  </div>
+</div>
+</div><figcaption><b>c05・貫穿全篇</b>幸運女神 × 大成功</figcaption></figure>    </div>
+    <div class="row2b">
+<figure class="pl" style="--c:#8FF0D8"><div class="pst" role="img" aria-label="c06 法術熔爐：魔法武器術。碰觸一把普通武器，讓它暫時變成 +1 魔法武器。" tabindex="0">
+  <img src="img/work-c06-forge.webp" alt="" loading="lazy">
+  <div class="pst-ov" data-k="forge" style="--a:#8FF0D8;--zh:'Chiron Sung HK';--zw:700;--en:'Uncial Antiqua';--ew:400;--es:normal">
+  <div class="pst-mark"><b>CODEX OF THE D20</b><span>冒險人物誌　07 / 07</span></div>
+  <div class="pst-plate" style="left:3%;top:8%;width:23%">
+    <div class="pst-kick">c06・第四章・迴音洞窟</div>
+    <div class="pst-name">法術熔爐</div>
+    <div class="pst-en">Forge of Spells</div>
+    <div class="pst-rule"><span class="pst-rt">魔法武器術</span><span class="pst-re">Magic Weapon</span></div>
+    <p class="pst-text">碰觸一把普通武器，讓它暫時變成 +1 魔法武器。</p>
+  </div>
+</div>
+</div><figcaption><b>c06・第四章・迴音洞窟</b>法術熔爐 × 魔法武器術</figcaption></figure>
+      <figure class="pl" style="--c:var(--azureL)"><a class="zoom slot-img " href="../../weeks/w12/img/char-pocket-dm.webp" data-cap="系列封面：冒險人物誌"><img src="../../weeks/w12/img/char-pocket-dm.webp" alt="系列封面：冒險人物誌" loading="lazy" style="aspect-ratio:2/3;object-position:50% 20%;width:100%;object-fit:cover"></a><figcaption><b>系列封面・2:3</b>Pocket DM</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="rules" aria-labelledby="rules-h">
+  <div class="sec">
+    <header><h2 id="rules-h"><span class="num">STYLE GUIDE</span>一、風格怎麼定<span class="sub">固定的版面骨架＋每人一組變數，換角色也還是同一個系列。</span></h2></header>
+    <div>
+      <h3 style="margin-top:0">固定的 7 個版面元素</h3>
+      <p>任何角色都要出現，只能移動位置。這就是讓七張圖「一看就是同一個系列」的骨架。前 3 項由程式畫成底圖，AI 不必猜。</p>
+      <ol class="els">
+        <li><b>舊羊皮紙外框</b>紙纖維、燙金壓痕，右下角一枚無字暗紅封蠟。</li>
+        <li><b>傾斜墨線戰棋地圖底板</b>微傾約 5 度、乾筆撕邊、極細方格網——就是 Pocket DM 的 3D 網格桌面。</li>
+        <li><b>二十面骰光環</b>角色頭後的巨大二十面體線框，外圈 20 道刻度、不寫數字。</li>
+        <li><b>破框角色</b>畫面唯一人物，中間偏右；頭髮或衣襬超出底板，做出前後層次。</li>
+        <li><b>左側規則圖解</b>從手掌、武器或嘴裡放射出的規則：發光的骰子、錐形範圍、音波、天秤線。</li>
+        <li><b>右側浮卡</b>深色同心圓卡、空白羊皮紙卡、角色線稿卡，卡上不可有字。</li>
+        <li><b>主光來自規則</b>主光從左邊的規則圖解打過來，輪廓光來自身後的光環。</li>
+      </ol>
+      <h3>每人一組變數：主色、辨識點、性格溫度</h3>
+      <p>七人並排時主色不能撞，每人也要有一個縮到拇指大小還認得出來的特徵。性格分成明亮、危險、冷寂三種溫度，避免七張都是同一種微笑。色條的寬度是該顏色在畫面上大約的比例，顏色名稱對應提示詞裡「Palette」那一行的色票。</p>
+      <div class="swatches">
+        <div class="sw"><span><b>全系列固定</b> 羊皮紙／墨線底板／光環金</span><span class="chips"><i style="background:#EFE6D2"></i><i style="background:#141B2D"></i><i style="background:#F3E3B5"></i></span></div>
+      </div>
+      <div class="pal">
+        <div class="palrow">
+          <div class="pal-h"><b>Pocket DM</b><small>自信、得意</small></div>
+          <div class="palbar" role="img" aria-label="Pocket DM 的配色：午夜藍、星辰金、琥珀、銀白"><i style="background:#1B2A4A;flex:40" title="午夜藍 #1B2A4A"><span>午夜藍</span></i><i style="background:#D9B36A;flex:25" title="星辰金 #D9B36A"><span>星辰金</span></i><i style="background:#C98A3D;flex:15" title="琥珀 #C98A3D"><span>琥珀</span></i><i style="background:#E8E4DA;flex:20" title="銀白 #E8E4DA"><span>銀白</span></i></div>
+          <p class="pal-hex">午夜藍 <code>#1B2A4A</code>、星辰金 <code>#D9B36A</code>、琥珀 <code>#C98A3D</code>、銀白 <code>#E8E4DA</code></p>
+          <p><b>辨識點</b>銀髮漸層琥珀、右眼 d20 瞳紋</p>
+          <p><b>為什麼這樣配</b>他是說書人，也是整個系列的招牌，所以主色直接用系列的固定色：午夜藍是「桌邊開講」的夜晚，星辰金呼應每張海報的 d20 光環線條。銀髮尾端漸層成琥珀，像蠟燭照在故事書上。</p>
+        </div>
+        <div class="palrow">
+          <div class="pal-h"><b>c01 嘉蕾兒修女</b><small>明亮・熱血的傳教者</small></div>
+          <div class="palbar" role="img" aria-label="c01 嘉蕾兒修女 的配色：月光銀、天藍、淡金、藥水紅"><i style="background:#D8DDE2;flex:35" title="月光銀 #D8DDE2"><span>月光銀</span></i><i style="background:#72A8CF;flex:30" title="天藍 #72A8CF"><span>天藍</span></i><i style="background:#D7BC94;flex:25" title="淡金 #D7BC94"><span>淡金</span></i><i style="background:#B5302E;flex:10" title="藥水紅 #B5302E"><span>藥水紅</span></i></div>
+          <p class="pal-hex">月光銀 <code>#D8DDE2</code>、天藍 <code>#72A8CF</code>、淡金 <code>#D7BC94</code>、藥水紅 <code>#B5302E</code></p>
+          <p><b>辨識點</b>硬幣聖徽、前臂的繃帶、腰間一排治療藥水</p>
+          <p><b>為什麼這樣配</b>她是幸運女神泰摩拉的牧師，銀和天藍刻意沿用女神的聖色，讓 c01 和 c05 一看就是同一個信仰。但她更樸素、更暖：淡金壓掉冷感，腰間藥水的一點紅是全張唯一的暖點，帶出「熱血、會替人療傷」的個性。</p>
+        </div>
+        <div class="palrow">
+          <div class="pal-h"><b>c02 阿嘉莎</b><small>冷寂・高傲、虛榮</small></div>
+          <div class="palbar" role="img" aria-label="c02 阿嘉莎 的配色：幽魂白、霜藍、淡青、紫灰"><i style="background:#E9EEF2;flex:35" title="幽魂白 #E9EEF2"><span>幽魂白</span></i><i style="background:#89B0C0;flex:30" title="霜藍 #89B0C0"><span>霜藍</span></i><i style="background:#8FC9C4;flex:15" title="淡青 #8FC9C4"><span>淡青</span></i><i style="background:#8A8399;flex:20" title="紫灰 #8A8399"><span>紫灰</span></i></div>
+          <p class="pal-hex">幽魂白 <code>#E9EEF2</code>、霜藍 <code>#89B0C0</code>、淡青 <code>#8FC9C4</code>、紫灰 <code>#8A8399</code></p>
+          <p><b>辨識點</b>下半身化為霧氣、沒有瞳孔的白眼、漂浮的法術書</p>
+          <p><b>為什麼這樣配</b>女妖是死去的精靈，所以整張去飽和、全部冷色，金色只留在二十面體的線條上。她是七張裡最「沒有體溫」的一張，正好和熱血的嘉蕾兒形成對比；紫灰讓白色不會變成單純的「白衣女鬼」。</p>
+        </div>
+        <div class="palrow">
+          <div class="pal-h"><b>c03 哈莉亞</b><small>危險・耐心的危險</small></div>
+          <div class="palbar" role="img" aria-label="c03 哈莉亞 的配色：酒紅、金、燭光琥珀、墨黑"><i style="background:#6E1F2A;flex:40" title="酒紅 #6E1F2A"><span>酒紅</span></i><i style="background:#C9A24A;flex:20" title="金 #C9A24A"><span>金</span></i><i style="background:#D98C3A;flex:15" title="燭光琥珀 #D98C3A"><span>燭光琥珀</span></i><i style="background:#1A1416;flex:25" title="墨黑 #1A1416"><span>墨黑</span></i></div>
+          <p class="pal-hex">酒紅 <code>#6E1F2A</code>、金 <code>#C9A24A</code>、燭光琥珀 <code>#D98C3A</code>、墨黑 <code>#1A1416</code></p>
+          <p><b>辨識點</b>單片眼鏡、帳本、蓋紅蠟的懸賞令</p>
+          <p><b>為什麼這樣配</b>她是交易所主人，暗地裡替黑色網絡做事。酒紅代表財富與野心，也暗示危險；燭光琥珀讓她像在帳房裡談條件。她是系列裡唯一以暖色為主的角色，七張並排時一眼就看得出「這個人不能全信」。</p>
+        </div>
+        <div class="palrow">
+          <div class="pal-h"><b>c04 毒牙</b><small>危險・狡猾的掠食者</small></div>
+          <div class="palbar" role="img" aria-label="c04 毒牙 的配色：翡翠綠、玉綠、墨黑、暗金"><i style="background:#1F8A6B;flex:35" title="翡翠綠 #1F8A6B"><span>翡翠綠</span></i><i style="background:#7FC8BD;flex:20" title="玉綠 #7FC8BD"><span>玉綠</span></i><i style="background:#142320;flex:30" title="墨黑 #142320"><span>墨黑</span></i><i style="background:#BFA37D;flex:15" title="暗金 #BFA37D"><span>暗金</span></i></div>
+          <p class="pal-hex">翡翠綠 <code>#1F8A6B</code>、玉綠 <code>#7FC8BD</code>、墨黑 <code>#142320</code>、暗金 <code>#BFA37D</code></p>
+          <p><b>辨識點</b>從額頭延伸到背脊的鰭冠、分岔舌、尾巴纏著塔樓殘磚</p>
+          <p><b>為什麼這樣配</b>綠龍本身的顏色，但選偏藍的翡翠而不是黃綠，避免變成廉價的「毒液螢光綠」。大面積的墨黑壓住整張，讓她和其他人比起來最暗、最有壓迫感；暗金是龍囤積的財寶。</p>
+        </div>
+        <div class="palrow">
+          <div class="pal-h"><b>c05 幸運女神</b><small>明亮・俏皮、愛冒險</small></div>
+          <div class="palbar" role="img" aria-label="c05 幸運女神 的配色：銀、天藍、深藍、白、金"><i style="background:#C9D2DA;flex:30" title="銀 #C9D2DA"><span>銀</span></i><i style="background:#7AAACE;flex:25" title="天藍 #7AAACE"><span>天藍</span></i><i style="background:#2C4C78;flex:20" title="深藍 #2C4C78"><span>深藍</span></i><i style="background:#F4F6F8;flex:15" title="白 #F4F6F8"><span>白</span></i><i style="background:#D7B26A;flex:10" title="金 #D7B26A"><span>金</span></i></div>
+          <p class="pal-hex">銀 <code>#C9D2DA</code>、天藍 <code>#7AAACE</code>、深藍 <code>#2C4C78</code>、白 <code>#F4F6F8</code>、金 <code>#D7B26A</code></p>
+          <p><b>辨識點</b>背後的硬幣光環、額前翹起的一撮髮、銀色小鳥</p>
+          <p><b>為什麼這樣配</b>硬幣的銀加上晴空的藍，是「好運」最直覺的聯想。她和嘉蕾兒同色系，差別在對比：女神用更亮的白和更深的藍撐出神性，嘉蕾兒則是柔和的中間調。</p>
+        </div>
+        <div class="palrow">
+          <div class="pal-h"><b>c06 法術熔爐</b><small>冷寂・沉靜、寂寞</small></div>
+          <div class="palbar" role="img" aria-label="c06 法術熔爐 的配色：幽綠火焰、青銅、墨黑、餘燼橘"><i style="background:#6FE3C8;flex:30" title="幽綠火焰 #6FE3C8"><span>幽綠火焰</span></i><i style="background:#92795C;flex:30" title="青銅 #92795C"><span>青銅</span></i><i style="background:#1C1A17;flex:30" title="墨黑 #1C1A17"><span>墨黑</span></i><i style="background:#AE441D;flex:10" title="餘燼橘 #AE441D"><span>餘燼橘</span></i></div>
+          <p class="pal-hex">幽綠火焰 <code>#6FE3C8</code>、青銅 <code>#92795C</code>、墨黑 <code>#1C1A17</code>、餘燼橘 <code>#AE441D</code></p>
+          <p><b>辨識點</b>將熄的綠焰長髮、綠焰火盆、燒焦的護甲</p>
+          <p><b>為什麼這樣配</b>綠焰代表「魔法之火」而不是一般的火。它和毒牙同屬綠色，所以刻意偏青、會發光，讓兩人不撞色。青銅與燒焦的護甲表現九百年的磨損，橘色餘燼只留一點，表示火快熄了。</p>
+        </div>
+      </div>
+
+      <h3>每人一套字體</h3>
+      <p>AI 畫的圖裡不放任何字，海報上的字全部由 HTML 排版。這些字體用在<strong>每張海報左下（或左上）的排字框</strong>：角色名、英文名、規則名與一句規則說明。頁首的動態海報和上方「作品」區的七張海報都是同一套排字框。排字框的版型全系列相同，字體則跟著角色的性格換；中文字體只下載標題用到的那幾個字，整頁不會變重。下面左邊的縮圖就是實際用到的地方，點一下可以放大。</p>
+      <div class="fontrows">
+<div class="fontrow">
+          <div class="pst" role="img" aria-label="00 Pocket DM：核心公式。擲一顆 d20，加上調整值，大於等於難度就成功。" tabindex="0">
+  <img src="img/work-00-pocket-dm.webp" alt="" loading="lazy">
+  <div class="pst-ov" data-k="pocket-dm" style="--a:#F2B544;--zh:'Noto Serif TC';--zw:900;--en:'Cinzel';--ew:600;--es:normal">
+  <div class="pst-mark"><b>CODEX OF THE D20</b><span>冒險人物誌　01 / 07</span></div>
+  <div class="pst-plate" style="left:4%;bottom:7%;width:27%">
+    <div class="pst-kick">00・說書人</div>
+    <div class="pst-name">Pocket DM</div>
+    <div class="pst-en">THE STORYTELLER</div>
+    <div class="pst-rule"><span class="pst-rt">核心公式</span><span class="pst-re">d20 + MOD ≥ DC</span></div>
+    <p class="pst-text">擲一顆 d20，加上調整值，大於等於難度就成功。</p>
+  </div>
+</div>
+</div>
+          <div>
+            <p class="fr-zh" style="font-family:'Noto Serif TC',serif;font-weight:900">Pocket DM</p>
+            <p class="fr-en" style="font-family:'Cinzel',serif;font-weight:600;font-style:normal">THE STORYTELLER</p>
+            <p class="fr-meta">中文：Noto Serif TC　英文：Cinzel</p>
+            <p class="fr-why">說書人用全站共用的 Cinzel 與思源宋體：她是系列的封面，代表整套規則本身。</p>
+          </div>
+        </div>
+<div class="fontrow">
+          <div class="pst" role="img" aria-label="c01 嘉蕾兒修女：祝福術。最多三名夥伴，攻擊與豁免各加 1d4，需要專注維持。" tabindex="0">
+  <img src="img/work-c01-garaele.webp" alt="" loading="lazy">
+  <div class="pst-ov" data-k="garaele" style="--a:#9CCBF0;--zh:'LXGW WenKai TC';--zw:700;--en:'Cormorant Garamond';--ew:600;--es:italic">
+  <div class="pst-mark"><b>CODEX OF THE D20</b><span>冒險人物誌　02 / 07</span></div>
+  <div class="pst-plate" style="left:5.5%;bottom:7%;width:30.5%">
+    <div class="pst-kick">c01・第二章・凡達林</div>
+    <div class="pst-name">嘉蕾兒修女</div>
+    <div class="pst-en">Sister Garaele</div>
+    <div class="pst-rule"><span class="pst-rt">祝福術</span><span class="pst-re">Bless</span></div>
+    <p class="pst-text">最多三名夥伴，攻擊與豁免各加 1d4，需要專注維持。</p>
+  </div>
+</div>
+</div>
+          <div>
+            <p class="fr-zh" style="font-family:'LXGW WenKai TC',serif;font-weight:700">嘉蕾兒修女</p>
+            <p class="fr-en" style="font-family:'Cormorant Garamond',serif;font-weight:600;font-style:italic">Sister Garaele</p>
+            <p class="fr-meta">中文：LXGW WenKai TC　英文：Cormorant Garamond</p>
+            <p class="fr-why">霞鶩文楷像手抄經書的楷體，配上傳教士的義大利斜體：熱情、話多、隨時在寫講稿。</p>
+          </div>
+        </div>
+<div class="fontrow">
+          <div class="pst" role="img" aria-label="c02 阿嘉莎：女妖的哀號。聽見的生物要過體質豁免，失敗直接倒下。" tabindex="0">
+  <img src="img/work-c02-agatha.webp" alt="" loading="lazy">
+  <div class="pst-ov" data-k="agatha" style="--a:#CFE3F2;--zh:'Cactus Classical Serif';--zw:400;--en:'Italiana';--ew:400;--es:normal">
+  <div class="pst-mark"><b>CODEX OF THE D20</b><span>冒險人物誌　03 / 07</span></div>
+  <div class="pst-plate" style="left:4%;bottom:7%;width:27%">
+    <div class="pst-kick">c02・第三章・康尼貝里</div>
+    <div class="pst-name">阿嘉莎</div>
+    <div class="pst-en">AGATHA</div>
+    <div class="pst-rule"><span class="pst-rt">女妖的哀號</span><span class="pst-re">Wail · CON Save</span></div>
+    <p class="pst-text">聽見的生物要過體質豁免，失敗直接倒下。</p>
+  </div>
+</div>
+</div>
+          <div>
+            <p class="fr-zh" style="font-family:'Cactus Classical Serif',serif;font-weight:400">阿嘉莎</p>
+            <p class="fr-en" style="font-family:'Italiana',serif;font-weight:400;font-style:normal">AGATHA</p>
+            <p class="fr-meta">中文：Cactus Classical Serif　英文：Italiana</p>
+            <p class="fr-why">仙人掌明體與 Italiana 都是極細的高反差字：冷、薄、像結霜，配她高傲又已經死去的氣質。</p>
+          </div>
+        </div>
+<div class="fontrow">
+          <div class="pst" role="img" aria-label="c03 哈莉亞・桑頓：對抗檢定。欺瞞對上洞察，雙方各擲 d20，大者勝。" tabindex="0">
+  <img src="img/work-c03-halia.webp" alt="" loading="lazy">
+  <div class="pst-ov" data-k="halia" style="--a:#F0B4C0;--zh:'Noto Serif TC';--zw:900;--en:'Bodoni Moda';--ew:600;--es:normal">
+  <div class="pst-mark"><b>CODEX OF THE D20</b><span>冒險人物誌　04 / 07</span></div>
+  <div class="pst-plate" style="left:3.5%;top:5%;width:26%">
+    <div class="pst-kick">c03・第二章・凡達林</div>
+    <div class="pst-name">哈莉亞・桑頓</div>
+    <div class="pst-en">HALIA THORNTON</div>
+    <div class="pst-rule"><span class="pst-rt">對抗檢定</span><span class="pst-re">Deception vs Insight</span></div>
+    <p class="pst-text">欺瞞對上洞察，雙方各擲 d20，大者勝。</p>
+  </div>
+</div>
+</div>
+          <div>
+            <p class="fr-zh" style="font-family:'Noto Serif TC',serif;font-weight:900">哈莉亞・桑頓</p>
+            <p class="fr-en" style="font-family:'Bodoni Moda',serif;font-weight:600;font-style:normal">HALIA THORNTON</p>
+            <p class="fr-meta">中文：Noto Serif TC　英文：Bodoni Moda</p>
+            <p class="fr-why">最粗的思源宋體加 Bodoni：帳本、契約、銀行招牌的字，冷靜又昂貴。</p>
+          </div>
+        </div>
+<div class="fontrow">
+          <div class="pst" role="img" aria-label="c04 毒牙：毒息。30 呎錐形毒霧，體質豁免成功只受一半傷害。" tabindex="0">
+  <img src="img/work-c04-venomfang.webp" alt="" loading="lazy">
+  <div class="pst-ov" data-k="venomfang" style="--a:#7FE8C2;--zh:'Chiron Hei HK';--zw:800;--en:'Pirata One';--ew:400;--es:normal">
+  <div class="pst-mark"><b>CODEX OF THE D20</b><span>冒險人物誌　05 / 07</span></div>
+  <div class="pst-plate" style="left:2.5%;bottom:5%;width:24%">
+    <div class="pst-kick">c04・第三章・桑德樹</div>
+    <div class="pst-name">毒牙</div>
+    <div class="pst-en">Venomfang</div>
+    <div class="pst-rule"><span class="pst-rt">毒息</span><span class="pst-re">Poison Breath</span></div>
+    <p class="pst-text">30 呎錐形毒霧，體質豁免成功只受一半傷害。</p>
+  </div>
+</div>
+</div>
+          <div>
+            <p class="fr-zh" style="font-family:'Chiron Hei HK',serif;font-weight:800">毒牙</p>
+            <p class="fr-en" style="font-family:'Pirata One',serif;font-weight:400;font-style:normal">Venomfang</p>
+            <p class="fr-meta">中文：Chiron Hei HK　英文：Pirata One</p>
+            <p class="fr-why">銳利的粗黑體配哥德體：像龍爪刻出來的字，一看就不好惹。</p>
+          </div>
+        </div>
+<div class="fontrow">
+          <div class="pst" role="img" aria-label="c05 幸運女神：大成功。擲出 20 一定命中，而且傷害骰擲兩次。" tabindex="0">
+  <img src="img/work-c05-tymora.webp" alt="" loading="lazy">
+  <div class="pst-ov" data-k="tymora" style="--a:#B9D3FF;--zh:'Huninn';--zw:400;--en:'Cinzel Decorative';--ew:700;--es:normal">
+  <div class="pst-mark"><b>CODEX OF THE D20</b><span>冒險人物誌　06 / 07</span></div>
+  <div class="pst-plate" style="left:5%;bottom:6.5%;width:30%">
+    <div class="pst-kick">c05・貫穿全篇</div>
+    <div class="pst-name">幸運女神</div>
+    <div class="pst-en">Lady Luck</div>
+    <div class="pst-rule"><span class="pst-rt">大成功</span><span class="pst-re">Critical Hit</span></div>
+    <p class="pst-text">擲出 20 一定命中，而且傷害骰擲兩次。</p>
+  </div>
+</div>
+</div>
+          <div>
+            <p class="fr-zh" style="font-family:'Huninn',serif;font-weight:400">幸運女神</p>
+            <p class="fr-en" style="font-family:'Cinzel Decorative',serif;font-weight:700;font-style:normal">Lady Luck</p>
+            <p class="fr-meta">中文：Huninn　英文：Cinzel Decorative</p>
+            <p class="fr-why">圓滾滾的粉圓體配華麗的 Cinzel Decorative：神祇的排場，但個性是愛惡作劇的少女。</p>
+          </div>
+        </div>
+<div class="fontrow">
+          <div class="pst" role="img" aria-label="c06 法術熔爐：魔法武器術。碰觸一把普通武器，讓它暫時變成 +1 魔法武器。" tabindex="0">
+  <img src="img/work-c06-forge.webp" alt="" loading="lazy">
+  <div class="pst-ov" data-k="forge" style="--a:#8FF0D8;--zh:'Chiron Sung HK';--zw:700;--en:'Uncial Antiqua';--ew:400;--es:normal">
+  <div class="pst-mark"><b>CODEX OF THE D20</b><span>冒險人物誌　07 / 07</span></div>
+  <div class="pst-plate" style="left:3%;top:8%;width:23%">
+    <div class="pst-kick">c06・第四章・迴音洞窟</div>
+    <div class="pst-name">法術熔爐</div>
+    <div class="pst-en">Forge of Spells</div>
+    <div class="pst-rule"><span class="pst-rt">魔法武器術</span><span class="pst-re">Magic Weapon</span></div>
+    <p class="pst-text">碰觸一把普通武器，讓它暫時變成 +1 魔法武器。</p>
+  </div>
+</div>
+</div>
+          <div>
+            <p class="fr-zh" style="font-family:'Chiron Sung HK',serif;font-weight:700">法術熔爐</p>
+            <p class="fr-en" style="font-family:'Uncial Antiqua',serif;font-weight:400;font-style:normal">Forge of Spells</p>
+            <p class="fr-meta">中文：Chiron Sung HK　英文：Uncial Antiqua</p>
+            <p class="fr-why">昭源宋體的刻印感配愛爾蘭安色爾體：九百年前矮人、地侏和法師一起刻下的古字。</p>
+          </div>
+        </div>
+      </div>
+
+      <h3>提示詞的結構</h3>
+      <p>每張海報的英文提示詞都由 7 段組成。4 段共通區塊整個系列一字不改，每位角色只換 3 段（紅框）。完整拼好、可以直接貼進 ComfyUI 的版本在 <a href="https://github.com/facser/genai-portfolio/blob/main/weeks/w12/prompts/prompts_cast.md">prompts/prompts_cast.md</a>，由 <code>prompts_cast.py</code> 產生。</p>
+      <div class="formula" aria-label="提示詞公式">
+        <span>A 風格</span><em>＋</em><span>B 版面</span><em>＋</em><span class="v">角色描述</span><em>＋</em><span class="v">規則圖解</span><em>＋</em><span>C 渲染</span><em>＋</em><span class="v">色票</span><em>＋</em><span>D 禁止事項</span>
+      </div>
+      <details class="tech"><summary>共通區塊 A～D（整個系列共用）</summary><div class="inner">
+        <p><b>A 風格</b>：展覽級編輯海報、細線動漫插畫、水彩＋乾筆墨＋金箔的混合媒材。</p>
+        <div class="code-box"><pre>Exhibition-grade fantasy editorial poster, a limited-edition art print from a museum show. Refined anime-style illustration with delicate fine line art, combined with an ink-drawn tabletop battle map and glowing d20 sacred geometry. Mixed media: soft watercolor washes, dry-brush ink, touches of gold leaf, visible cotton paper grain.</pre></div>
+        <p><b>B 版面</b>：把 7 個版面元素逐項寫成畫面描述。</p>
+        <div class="code-box"><pre>Layout: an aged warm-ivory parchment border frames the whole image, with visible fibers and faint gold-foil embossing, and a small dark red wax seal without lettering in the lower right corner. Across the middle lies a large deep ink-navy battle-map panel, tilted about five degrees, with torn dry-brush edges and an ultra-fine faint square grid. Behind the character's head floats a huge wireframe icosahedron, the shape of a twenty-sided die, drawn in ultra-thin ivory-gold lines inside a thin circle with twenty tiny tick marks, glowing softly. The character stands center-right, facing the viewer, large in the frame; her hair and clothing break out of the dark panel and overlap the parchment border, creating depth. The left half of the panel holds the rule diagram described below, glowing, with empty dark space around it. On the right, small floating cards: a dark circular card with fine concentric rings in the upper right, and a blank parchment card with a smaller line-art sketch card overlapping it in the lower right.</pre></div>
+        <p><b>C 渲染</b>：寶石般的眼睛、逆光髮絲、主光來自規則圖解。</p>
+        <div class="code-box"><pre>Rendering: luminous gem-like eyes with layered highlights, backlit hair strands with soft rim light, translucent glowing fabric, intricate gold embroidery, clean line-art armor and ornaments with minimal highlights. Key light comes from the glowing rule diagram on the left, rim light from the icosahedron behind. High contrast between the bright parchment, the dark navy panel and the glowing gold lines.</pre></div>
+        <p><b>D 禁止事項</b>：不要字、不要數字、不要光環戒指、不要塑膠感。（結果模型還是會寫字，見<a href="#defects">瑕疵對照</a>。）</p>
+        <div class="code-box"><pre>The image contains no text, no letters, no numbers (every die face is blank), no formulas, no signature, no watermark and no logo. No angel halo ring above the head. No 3D plastic render, no muddy grey-green tones, no orange or peach color cast, no neon colors, no extra fingers.</pre></div>
+      </div></details>
+      <details class="tech"><summary>c01 嘉蕾兒修女：角色描述＋規則圖解＋色票（底圖 k2_plate_01）</summary><div class="inner"><div class="code-box"><pre>Character: Sister Garaele, a young elf priestess of the goddess of luck, a passionate and talkative preacher: long pale-gold hair in a neat thick braid over one shoulder, pointed elf ears, bright silver-green eyes, an eager, earnest expression with lips parted as if in the middle of persuading the viewer. Layered white and silver priestess vestments with sky-blue lining, embroidered with tiny silver coin motifs; a large plain silver coin holy symbol on a chain at her chest; a tiny silver harp-and-crescent-moon pin on her collar like an ordinary brooch. Her left forearm is wrapped in fresh white bandages from a recent wound. A row of small glass healing-potion vials with glowing red liquid hangs from her belt. She holds a short silver staff topped with a coin, and a small closed prayer book is tucked under her arm.
+
+Rule diagram, the Bless spell: she raises her open right hand toward the left, and three small glowing four-sided dice rise from her palm and orbit a large golden twenty-sided die, linked to it by thin threads of light.
+
+Palette: moonlit silver, pale gold, sky blue, ivory white, ink black, small accents of potion red.</pre></div></div></details>
+      <details class="tech"><summary>c02 阿嘉莎：角色描述＋規則圖解＋色票（底圖 k2_plate_01）</summary><div class="inner"><div class="code-box"><pre>Character: Agatha, the ghost of a beautiful elf maiden who was a powerful wizard in life and is now a banshee: a translucent pale body that fades into swirling mist below the waist, with no legs and no feet; very long white hair floating as if underwater; pointed ears; milky-white eyes with no pupils, blind yet all-seeing, glowing faintly; a proud, vain, aloof expression. An elegant flowing gown of grey silk and frost-blue lace that dissolves into wisps of fog. Her fingertips are withered and cracked like dry winter branches, the only sign that she is long dead. A jeweled silver comb is set in her hair. Three ancient closed spellbooks float around her, bound in old leather with blank covers. Tiny ice crystals and snowflakes drift around her like a cold winter wind.
+
+Rule diagram, the Wail and the Constitution saving throw: she reaches toward the left, and concentric rings of pale frost-blue spectral sound ripple across the battle map, cracking a dim twenty-sided die at their center.
+
+Palette: ghost white, frost blue, pale teal, violet grey, ink black, tarnished silver. Cold tones; gold only in the icosahedron lines.</pre></div></div></details>
+      <details class="tech"><summary>c03 哈莉亞・桑頓：角色描述＋規則圖解＋色票（底圖 k2_plate_02）</summary><div class="inner"><div class="code-box"><pre>Character: Halia Thornton, an ambitious, fierce and patient human woman in her late twenties who runs the miners' exchange and secretly serves a shadowy merchant network: glossy black hair in a neat low bun with a few loose strands, sharp amber eyes behind a gold-rimmed monocle on her right eye, a calm, unhurried smile of someone who has already calculated everything. A high-collared burgundy and black long coat with gold buttons and fine gold piping, black leather gloves, a small black winged-serpent brooch at her throat. She holds an open leather ledger; a folded bounty notice sealed with red wax sticks out of its pages. A crimson hooded cloak of a street gang is draped over her other arm, as if she has already claimed it. A few gold coins glint around her.
+
+Rule diagram, a contested check, Deception against Insight: she gestures toward the left, where two twenty-sided dice face each other across a glowing balance line, one burgundy and one gold, their light trails mirrored. No magical sparkles: the light is warm candlelight and the glint of gold coins.
+
+Palette: burgundy, ink black, gold, ivory, candlelight amber, a touch of crimson.</pre></div></div></details>
+      <details class="tech"><summary>c04 毒牙（擬人）：角色描述＋規則圖解＋色票（底圖 k2_plate_01）</summary><div class="inner"><div class="code-box"><pre>Character: Venomfang, a young green dragon in the form of a dragon girl, cunning, deceitful and predatory: emerald-green hair with jade highlights; instead of horns, a tall wavy emerald fin-like crest rises from her forehead and runs back through her hair and down her spine; fin-like frills in place of human ears; narrow slit golden pupils; a sly smile showing small fangs and the tip of a thin forked tongue. Dappled emerald scales on her cheekbones and forearms that grow paler toward her claws. Small translucent green membrane wings folded behind her like a cape, a long scaled tail coiled around a broken block of stone masonry from a ruined tower. She wears an ornate dark green and black outfit with gold trim and a high collar, and clawed gold gauntlets. She leans forward toward the viewer as if about to strike. Behind her rises the dark silhouette of a ruined wizard's tower with its roof torn open, and at her feet lies a small hoard of coins with the handle of an axe sticking out.
+
+Rule diagram, Poison Breath: from her open mouth and outstretched hand a cone of glowing green poison gas spreads toward the left over the battle-map grid, filling a clear triangular area of grid squares, with a small twenty-sided die at its tip. Faint green fog drifts low across the panel.
+
+Palette: emerald, jade, ink black, gold, pale mint.</pre></div></div></details>
+      <details class="tech"><summary>c05 幸運女神（擬人）：角色描述＋規則圖解＋色票（底圖 k2_plate_01）</summary><div class="inner"><div class="code-box"><pre>Character: The goddess of good fortune personified as a young woman, cheerful, curious and mischievous: long flowing white-silver hair loose in the wind, with one playful stray lock bouncing on her forehead; a small impish nose; bright sky-blue eyes; winking with only her left eye closed and a confident grin. A thin, modest gold circlet. A flowing blue robe with silver trim and sheer sleeves; she is barefoot. Behind her shoulders, a ring of floating plain silver coins that she is flicking outward like throwing stars. A small silver songbird perches on her raised hand.
+
+Rule diagram, Inspiration and the critical success: she flicks a glowing silver coin with her thumb, and its streak of silver light strikes a golden twenty-sided die on the left, which shines with a radiant star-shaped flare.
+
+Palette: silver, sky blue, deep blue, white, a little gold, ink black.</pre></div></div></details>
+      <details class="tech"><summary>c06 法術熔爐（擬人）：角色描述＋規則圖解＋色票（底圖 k2_plate_01）</summary><div class="inner"><div class="code-box"><pre>Character: The ancient magical forge deep in a lost mine, personified as a young woman, calm, lonely and fading: long hair made of flickering spectral green-white flame that thins out and dims toward the tips; glowing pale-green eyes; a smudge of soot on her cheek; a quiet, wistful expression. Bronze and dark-iron runic armor pieces, scorched black and cracked, over a charcoal work dress with an ember-orange leather apron; faintly glowing dwarven and gnomish runes on her bracers. She holds a bronze brazier filled with green magical fire in both hands; a small runed smithing hammer hangs at her hip. Peeking shyly over her shoulder floats a small round one-eyed guardian creature, cute rather than scary. In this image the dark panel looks like scorched black mine rock with faint mineral veins, still with the ultra-fine grid.
+
+Rule diagram, Magic Weapon: from her brazier a stream of green fire flows toward the left into a plain floating longsword, and a ring of glowing runes forms around the blade as it becomes enchanted.
+
+Palette: spectral green, bronze, ink black, ember orange, white.</pre></div></div></details>
+
+      <h3>鎖定的生圖配方</h3>
+      <p>畫風照參考作品公開的做法鎖定（Krea 2 ＋ 5 個 LoRA ＋ 三段採樣），再加上我們自己的版面底圖做圖生圖。工作流與產生腳本在 <a href="https://github.com/facser/genai-portfolio/tree/main/weeks/w12/workflow">workflow/</a>。</p>
+      <div class="tbl"><table>
+        <thead><tr><th>項目</th><th>設定</th></tr></thead>
+        <tbody>
+          <tr><td>主機</td><td>實驗室 Linux 主機，RTX 4090 24 GB，ComfyUI</td></tr>
+          <tr><td>底模／文字編碼器／VAE</td><td><code>krea2_turbo_fp8_scaled</code>／<code>qwen3vl_4b_fp8_scaled</code>／<code>qwen_image_vae</code></td></tr>
+          <tr><td>LoRA（依序串接）</td><td>krea2-masterpieces-v51 <b>1.0</b>、si_(wooupp) <b>0.60</b>、z3zz4-k2-5 <b>0.35</b>、houtei9_style <b>0.25</b>、Detailer-KREA2 <b>0.50</b></td></tr>
+          <tr><td>CFG</td><td>1.0，反向條件歸零（只用正向提示詞）</td></tr>
+          <tr><td>起點</td><td>版面底圖 2560×1072（21:9）經 VAE 編碼後做圖生圖</td></tr>
+          <tr><td>① 一採</td><td>ER-SDE，12 步，denoise <b>0.88</b>，seed 隨機（抽卡挑構圖）</td></tr>
+          <tr><td>② 二採</td><td>放大 1.25 倍 → Euler，8 步，denoise <b>0.35</b></td></tr>
+          <tr><td>③ 三採</td><td>Euler，6 步，denoise <b>0.15</b></td></tr>
+          <tr><td>輸出</td><td>長邊放大到 3840 → 3840×1603</td></tr>
+        </tbody>
+      </table></div>
+      <h3>生成後的檢查清單</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>#</th><th>檢查項目</th><th>不合格時</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>7 個版面元素都在</td><td>換 seed 重抽，提示詞中加重缺少的元素</td></tr>
+          <tr><td>2</td><td>角色偏右且破框</td><td>重抽</td></tr>
+          <tr><td>3</td><td>招牌特徵正確：單片眼鏡不是一般眼鏡、阿嘉莎沒有腳、毒牙的鰭冠不是龍角、藥水瓶不是酒瓶</td><td>重抽或局部重繪</td></tr>
+          <tr><td>4</td><td>只用自己的主色，不跟其他角色撞色</td><td>重抽</td></tr>
+          <tr><td>5</td><td>沒有任何文字或假字</td><td>之後排字時蓋掉</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="process" aria-labelledby="process-h">
+  <div class="sec">
+    <header><h2 id="process-h"><span class="num">PROCESS</span>二、製作過程<span class="sub">從「風格一致但很普通」到展覽海報，再到會動的立繪。</span></h2></header>
+    <div>
+      <ol class="iter">
+        <li data-v="v1" class="fail"><b>木刻風 Q 版：一致但平淡</b><p>Gemini 技能「迪利安墨金畫師」，限定 5 色、黑色墨線、羊皮紙底，5 次改版修正尖耳、髮色、服裝。風格確實一致，但每張都只是「Q 版角色站在場景裡」。</p></li>
+        <li data-v="v2" class="fail"><b>暗黑奇幻卡牌插畫：太普通</b><p>換成半寫實卡牌風、角色和期末遊戲一致。結果是一張通用手遊角色圖：正中央對稱站姿、整張灰綠中間調、主體沒有跳出來，也沒有想說的事。</p></li>
+        <li data-v="v3"><b>找出差距在「版面」不在「畫風」</b><p>拆解參考作品後發現，驚豔的是經過設計的版面：角色只是其中一個元素、角色 × 一個抽象概念、三層明度對比、固定的版面骨架。改寫成《d20 法典》規格，每個母題換成 D&amp;D 自己的東西。</p></li>
+        <li data-v="v4" class="fail"><b>換工具：Gemini 與 SDXL 都還不夠</b><p>Gemini 很難穩定照 7 個元素排版；本機 SDXL（NoobAI）畫風太平。</p></li>
+        <li data-v="v5" class="ok"><b>Krea 2 ＋ 程式畫版面底圖</b><p>在實驗室 RTX 4090 上用 ComfyUI：<strong>程式畫精準幾何</strong>（外框、傾斜地圖、光環、浮卡），<strong>AI 畫人物</strong>，用圖生圖接在底圖上。第一張就達到展覽海報的等級。</p></li>
+        <li data-v="v6"><b>角色陣容：《失落的凡戴爾礦坑》</b><p>系列改編《失落的凡戴爾礦坑》：先查官方設定（種族、性格、關鍵道具），再決定每人的主色、辨識點和要展示的規則。Krea 2 擅長動漫少女、不擅長穿盔甲的男性，所以先做 A 組六位女性與擬人角色，騎士、矮人、怪物的 B 組之後換風格做。</p></li>
+        <li data-v="v7" class="ok"><b>六人量產＋HTML 排字</b><p>配方完全不動，只換角色描述、規則圖解、色票三段。每人先隨機 seed 抽卡挑構圖，再固定 seed 細修。六張都過了檢查清單的前四項；第五項（假字）由排字框蓋掉。</p></li>
+        <li data-v="v8" class="ok"><b>拆層做成動態立繪</b><p>參考作品用的是「拆層＋網頁 WebGL 綁定」的路線，不是 Live2D Cubism 的 .moc3。我們照這條路線，自己寫合併與修正腳本、改引擎。試過轉頭和跟隨游標後覺得太吵，定案成「安靜模式」：只眨眼，頭髮偶爾被微風吹動。</p></li>
+        <li data-v="v9" class="ok"><b>第二批：三條美術線</b><p>男性 NPC、道具和怪物不適合少女海報畫風，拆成角色卡、厚塗人物誌、木刻怪物圖鑑三條線，同一套模型只換 LoRA 開關與底圖，14 張一次出圖（見<a href="#batch2">第四節</a>）。</p></li>
+      </ol>
+      <div class="pair">
+        <figure class="fig"><a class="zoom" href="img/iter/2026-11-v5-woodcut-overview.jpg" data-cap="v1：木刻風六張作品總覽"><img src="img/iter/2026-11-v5-woodcut-overview.jpg" alt="木刻風 Q 版六張作品總覽" loading="lazy"></a><figcaption><b>v1・木刻風 Q 版</b>一致，但每張都差不多。</figcaption></figure>
+        <figure class="fig"><a class="zoom" href="img/iter/redo-v1-aiden-too-plain.webp" data-cap="v2：太普通"><img src="img/iter/redo-v1-aiden-too-plain.webp" alt="v2 艾登主視覺" loading="lazy" style="max-height:420px;width:auto;margin-inline:auto"></a><figcaption><b>v2・卡牌插畫</b>畫得不差，但沒有任何記憶點。</figcaption></figure>
+      </div>
+
+      <div class="steps">
+        <h3>程式畫底圖，AI 只畫人物</h3>
+        <p>文字生圖模型很難精準畫出「傾斜 5 度的方格」或「20 道刻度的圓」。所以版面骨架交給程式：<code>make_plates.py</code> 用 Pillow 畫出外框、傾斜地圖、光環和浮卡的位置，Krea 2 從這張底圖開始做圖生圖（denoise 0.88，保留構圖、重畫質感）。哈莉亞用光線較暖的第二張底圖，因為她是系列裡唯一不施法、只靠燭光和金幣反光的角色。</p>
+        <div class="pair">
+          <figure class="fig"><a class="zoom" href="img/process/k2_plate_02.webp" data-cap="版面底圖 k2_plate_02（程式畫）"><img src="img/process/k2_plate_02.webp" alt="程式畫的版面底圖：羊皮紙外框、傾斜方格地圖、二十面體光環與浮卡" loading="lazy"></a><figcaption><b>對照圖 1a・程式畫的底圖</b>外框、傾斜地圖、光環、浮卡的位置都是算出來的。</figcaption></figure>
+          <figure class="fig"><a class="zoom" href="img/work-c03-halia.webp" data-cap="c03 哈莉亞：Krea 2 圖生圖的結果"><img src="img/work-c03-halia.webp" alt="哈莉亞的海報：AI 依底圖畫出的結果" loading="lazy"></a><figcaption><b>對照圖 1b・Krea 2 的結果</b>版面骨架原封不動，人物、質感、光線由 AI 補上。</figcaption></figure>
+        </div>
+
+        <h3 id="defects">誠實面對瑕疵</h3>
+        <p>提示詞明明寫了「不要任何文字、骰面空白」，模型還是會寫字。最有趣的是第 ② 格：它把提示詞裡的「Inspiration and the critical success」直接寫進了畫面，可見模型把規則名稱當成了要排版的標題。①② 由排字框蓋掉（標題、規則說明本來就該由程式排，避免 AI 的亂碼字）；③ 剛好是符文光環，保留；3840 版的色塊下次改用 lanczos 放大再驗證。</p>
+        <figure class="fig"><a class="zoom" href="img/process/defects.webp" data-cap="AI 原始輸出的四種瑕疵"><img src="img/process/defects.webp" alt="四格放大：骰面數字、提示詞被寫進畫面、像字的假符文、3840 版的色塊" loading="lazy"></a><figcaption><b>對照圖 2・AI 原始輸出的四種瑕疵</b>②已由排字框蓋掉；①的骰面數字保留成「這一擲」的結果；④ 要回到工作流修。</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="live2d" aria-labelledby="live2d-h">
+  <div class="sec">
+    <header><h2 id="live2d-h"><span class="num">LIVE2D</span>三、拆層做成會動的立繪<span class="sub">一張平面海報 → 20 多個圖層 → 瀏覽器裡的 2.5D 動態。</span></h2></header>
+    <div class="steps">
+      <p style="margin-top:0">路線：<strong>See-Through</strong>（SIGGRAPH 2026，把單張動漫圖拆成語意圖層的 PSD）→ <strong>自寫合併腳本</strong>修正拆層的問題 → <strong>Anime2.5DRig</strong>（開源的 PSD 自動綁定，WebGL 播放）。成品可以在最上面的動態海報和<a href="../../cast/index.html#cards">角色卡</a>看到。</p>
+
+      <h3>先裁切，再拆層</h3>
+      <p>See-Through 會把輸入補成正方形再縮到固定解析度。整張 21:9 海報直接丟，臉只剩約 78 px、眼睛 13 px，根本無法綁定。所以在 ComfyUI 裡加了一個裁切節點、解析度從 1024 提高到 1280，而且每位角色跑兩次：<b>近景</b>臉夠大，但會切到伸出去的手；<b>寬景</b>手和衣襬完整，但臉太小。</p>
+      <figure class="fig"><a class="zoom" href="img/process/crops-agatha.webp" data-cap="阿嘉莎：近景與寬景的裁切範圍"><img src="img/process/crops-agatha.webp" alt="阿嘉莎的海報上標出兩個裁切框：金色近景框住臉與上身，青色寬景包含伸出去的手" loading="lazy"></a><figcaption><b>對照圖 3・兩次裁切</b>金框是近景、青框是寬景。實際用的裁切值都拿原圖比對過：把拆出的合成圖照假設的裁切放回原圖算平均誤差，對的約 10～25，錯的在 55 以上。</figcaption></figure>
+      <figure class="fig"><a class="zoom" href="img/process/layers-agatha.webp" data-cap="阿嘉莎的綁定 PSD：20 個圖層"><img src="img/process/layers-agatha.webp" alt="阿嘉莎綁定 PSD 的 20 個圖層：手部、法術書、後髮、上衣、脖子、臉、眉毛、鼻子、眼白、虹膜、睫毛、閉眼、嘴、耳朵、前髮" loading="lazy"></a><figcaption><b>對照圖 4・拆出來的圖層</b>手、法術書、後髮、上衣、臉、五官、前髮各自一層；第 17 層 eye_close 是我們用程式補畫的。</figcaption></figure>
+
+      <h3>合併與修正</h3>
+      <p><code>build_rig_psd.py</code> 先把兩次拆層的圖層換算回原圖座標，臉部圖層用近景、身體用寬景，合併成一個 PSD；再修掉 See-Through 和引擎之間對不上的地方：</p>
+      <div class="tbl"><table>
+        <thead><tr><th>問題</th><th>看起來會怎樣</th><th>修正</th></tr></thead>
+        <tbody>
+          <tr><td>憑空補畫的圖層（阿嘉莎的右耳，其實是一隻蓋在眼角的假尖耳）</td><td>臉上一塊白色色塊</td><td>指定隱藏</td></tr>
+          <tr><td>眼白排在虹膜上面（法術熔爐）</td><td>右眼一片白</td><td>自動移到虹膜下面</td></tr>
+          <tr><td>圖層名帶左右後綴（eyewhite-l）</td><td>引擎不認得，眼睛不會眨</td><td>拿掉後綴，引擎自己依臉的中線分左右</td></tr>
+          <tr><td>引擎把「嘴」當成張開的嘴</td><td>靜止時換成通用閉嘴，畫好的笑容不見</td><td>改名成閉嘴圖層，照原圖顯示</td></tr>
+          <tr><td>RGB 模式的 PSD 把透明度存成遮罩</td><td>引擎讀不到透明度</td><td>一律輸出 RGBA</td></tr>
+          <tr><td>沒有閉眼圖層</td><td>不能眨眼</td><td>程式補畫（下一步）</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>補畫閉眼，眨眼跟著頭的角度</h3>
+      <p>See-Through 只拆出張開的眼睛。腳本先用兩眼虹膜的連線算出頭部傾斜角（阿嘉莎 −26°、幸運女神 13.6°），用周圍膚色把眼睛補平，再沿著傾斜方向畫一條外眼角較粗的閉眼線。引擎原本一律把眼皮往正下方壓，斜著頭的角色眨眼會變形，所以也改成沿傾斜方向閉合；原版閉眼停留 0.34 秒，看起來像打瞌睡，改成 0.06 秒。</p>
+      <figure class="fig"><a class="zoom" href="img/process/eyes-agatha.webp" data-cap="阿嘉莎：張眼與程式畫的閉眼"><img src="img/process/eyes-agatha.webp" alt="阿嘉莎眼睛的特寫：左邊張眼，右邊是沿頭部傾斜畫出的閉眼線" loading="lazy"></a><figcaption><b>對照圖 5・張眼 vs 閉眼</b>閉眼線沿著 −26° 的頭部傾斜。近看比手繪簡單，之後可以改成 AI 生成的閉眼圖。</figcaption></figure>
+      <div class="tbl"><table>
+        <thead><tr><th>引擎檔案</th><th>修改</th><th>原因</th></tr></thead>
+        <tbody>
+          <tr><td><code>rigger.js</code></td><td>新增頭部傾斜角的錨點</td><td>閉眼方向要跟著頭部傾斜</td></tr>
+          <tr><td><code>app.js</code></td><td>眼皮壓縮方向改成垂直於傾斜線</td><td>原版一律往正下方壓，斜臉會變形</td></tr>
+          <tr><td><code>app.js</code></td><td>眨眼間隔 2.8–6.2 秒、閉合 0.07 秒、停留 0.06 秒、張開 0.14 秒</td><td>原版閉眼停太久</td></tr>
+          <tr><td><code>app.js</code></td><td>隨機開合嘴巴預設關閉</td><td>沒有張嘴圖層，開合只會拉扯下巴</td></tr>
+          <tr><td><code>app.js</code></td><td>安靜模式（預設）：只眨眼，約每 10～20 秒一陣微風吹動頭髮；不轉頭、不跟隨游標、不呼吸</td><td>作品集裡的角色要安靜地「活著」，轉頭看起來很怪</td></tr>
+          <tr><td><code>app.js</code></td><td>嵌入參數：指定顯示區域、暫停</td><td>讓角色卡和動態海報能把引擎當 iframe 嵌入</td></tr>
+        </tbody>
+      </table></div>
+      <p>修改過的引擎在 <a href="https://github.com/facser/genai-portfolio/tree/main/live2d/engine">live2d/engine/</a>（保留原作者的 MIT 授權，改動都標了 <code>[d20]</code>）；也可以直接打開<a href="../../live2d/engine/index.html">編輯器</a>，把 <code>live2d/engine/models/</code> 裡的 PSD 拖進去調整。</p>
+
+      <h3>補好角色後面的背景</h3>
+      <p>動態角色疊在原海報上時，頭髮一飄，原本畫在背景上的角色就會從邊緣露出來。做法是用綁定 PSD 所有圖層的聯集當遮罩（換回原圖座標、外擴幾個像素），把角色從海報上挖掉，再用影像金字塔把周圍的顏色平滑地擴散進去，補一點紙紋顆粒。補出來的區域幾乎都被動態角色蓋住，只有頭髮和衣襬飄開時露出的邊緣需要看起來合理，所以不需要 AI 重繪。動態載入完成後，網頁會把底圖換成這張「去掉角色的背景」。</p>
+      <div class="pair">
+        <figure class="fig"><a class="zoom" href="img/work-c02-agatha.webp" data-cap="阿嘉莎：原海報"><img src="img/work-c02-agatha.webp" alt="阿嘉莎的原海報" loading="lazy"></a><figcaption><b>對照圖 6a・原海報</b></figcaption></figure>
+        <figure class="fig"><a class="zoom" href="img/bg-agatha.webp" data-cap="阿嘉莎：去掉角色的背景"><img src="img/bg-agatha.webp" alt="去掉阿嘉莎之後的海報背景，角色位置被周圍顏色補平" loading="lazy"></a><figcaption><b>對照圖 6b・去掉角色的背景</b>中間糊掉的地方會被動態角色蓋住。</figcaption></figure>
+      </div>
+
+      <h3>我和 AI 代理人怎麼分工</h3>
+      <div class="duo">
+        <div><b>我負責</b><ul><li>查官方設定，決定每位角色的詮釋、主色和辨識點</li><li>在實驗室主機上跑 ComfyUI，抽卡、挑圖</li><li>跑 See-Through 拆層</li><li>判斷海報和動態「好不好看」，決定要不要重來</li></ul></div>
+        <div><b>AI 代理人（Claude Code）負責</b><ul><li>把設定寫成提示詞產生器、工作流和版面底圖的腳本</li><li>比對原圖找出實際的裁切值，寫合併與修正腳本</li><li>修改 Anime2.5DRig 的眨眼與嵌入功能</li><li>做這個網頁與角色卡，並在瀏覽器裡實測</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="batch2" aria-labelledby="batch2-h">
+  <div class="sec">
+    <header><h2 id="batch2-h"><span class="num">BATCH 2</span>四、第二批：同一個世界，三條美術線<span class="sub">騎士、矮人、道具和怪物，各用最適合的畫風，共 14 張。</span></h2></header>
+    <div>
+      <p style="margin-top:0">第一批的「少女編輯海報」只適合法師少女和擬人角色；把男性 NPC 和怪物硬套進去，會變成同一張臉的動漫少年。所以第二批把同一個世界拆成三條美術線，各自一個 ComfyUI 工作流，模型與取樣配方和第一批完全相同，只換 LoRA 開關、底圖和提示詞。這批不做 Live2D，只做靜態圖，已經放進<a href="../../cast/index.html">冒險人物誌</a>的角色卡與怪物圖鑑。</p>
+      <div class="b2grid">
+        <figure><a class="zoom" href="img/char-pocket-dm.webp" data-cap="Pocket DM"><img src="img/char-pocket-dm.webp" alt="Pocket DM" loading="lazy"></a><figcaption><b>Pocket DM</b>說書人・角色卡線</figcaption></figure>
+        <figure><a class="zoom" href="img/char-aiden.webp" data-cap="艾登・瓦倫"><img src="img/char-aiden.webp" alt="艾登・瓦倫" loading="lazy"></a><figcaption><b>艾登・瓦倫</b>主角騎士</figcaption></figure>
+        <figure><a class="zoom" href="../../cast/img/toblen.webp" data-cap="托布倫・石丘"><img src="../../cast/img/toblen.webp" alt="托布倫・石丘" loading="lazy"></a><figcaption><b>托布倫・石丘</b>旅店老闆</figcaption></figure>
+        <figure><a class="zoom" href="../../cast/img/sildar.webp" data-cap="席達・霍溫特"><img src="../../cast/img/sildar.webp" alt="席達・霍溫特" loading="lazy"></a><figcaption><b>席達・霍溫特</b>護衛騎士</figcaption></figure>
+        <figure><a class="zoom" href="../../cast/img/gundren.webp" data-cap="剛德倫・岩尋"><img src="../../cast/img/gundren.webp" alt="剛德倫・岩尋" loading="lazy"></a><figcaption><b>剛德倫・岩尋</b>矮人委託人</figcaption></figure>
+        <figure><a class="zoom" href="../../cast/img/rune-sword.webp" data-cap="凡戴爾符文長劍"><img src="../../cast/img/rune-sword.webp" alt="凡戴爾符文長劍" loading="lazy"></a><figcaption><b>凡戴爾符文長劍</b>道具</figcaption></figure>
+      </div>
+      <div class="b2grid beast">
+        <figure><a class="zoom" href="../../cast/img/goblin.webp" data-cap="克拉格莫哥布林"><img src="../../cast/img/goblin.webp" alt="克拉格莫哥布林" loading="lazy"></a><figcaption><b>克拉格莫哥布林</b>強調色：硫磺黃</figcaption></figure>
+        <figure><a class="zoom" href="../../cast/img/klarg.webp" data-cap="熊地精首領・克拉格"><img src="../../cast/img/klarg.webp" alt="熊地精首領・克拉格" loading="lazy"></a><figcaption><b>熊地精首領・克拉格</b>強調色：鏽橙</figcaption></figure>
+        <figure><a class="zoom" href="../../cast/img/ripper.webp" data-cap="狼・撕裂者"><img src="../../cast/img/ripper.webp" alt="狼・撕裂者" loading="lazy"></a><figcaption><b>狼・撕裂者</b>強調色：淡琥珀</figcaption></figure>
+        <figure><a class="zoom" href="../../cast/img/glasstaff.webp" data-cap="玻璃杖（伊爾諾）"><img src="../../cast/img/glasstaff.webp" alt="玻璃杖（伊爾諾）" loading="lazy"></a><figcaption><b>玻璃杖（伊爾諾）</b>強調色：玻璃青</figcaption></figure>
+        <figure><a class="zoom" href="../../cast/img/king-grol.webp" data-cap="葛洛王"><img src="../../cast/img/king-grol.webp" alt="葛洛王" loading="lazy"></a><figcaption><b>葛洛王</b>強調色：舊青銅</figcaption></figure>
+        <figure><a class="zoom" href="../../cast/img/hamun.webp" data-cap="哈曼・寇斯特"><img src="../../cast/img/hamun.webp" alt="哈曼・寇斯特" loading="lazy"></a><figcaption><b>哈曼・寇斯特</b>強調色：血紅</figcaption></figure>
+        <figure><a class="zoom" href="../../cast/img/venomfang-true.webp" data-cap="毒牙（綠龍真身）"><img src="../../cast/img/venomfang-true.webp" alt="毒牙（綠龍真身）" loading="lazy"></a><figcaption><b>毒牙（綠龍真身）</b>強調色：翡翠綠</figcaption></figure>
+        <figure><a class="zoom" href="../../cast/img/black-spider.webp" data-cap="黑蜘蛛（納茲納）"><img src="../../cast/img/black-spider.webp" alt="黑蜘蛛（納茲納）" loading="lazy"></a><figcaption><b>黑蜘蛛（納茲納）</b>強調色：紫</figcaption></figure>
+      </div>
+
+      <h3>三條線怎麼分</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>線</th><th>角色</th><th>畫風</th><th>比例</th></tr></thead>
+        <tbody>
+          <tr><td>角色卡</td><td>Pocket DM</td><td>沿用第一批畫風與 LoRA，改成直式全身卡、不放規則圖形</td><td>3:4</td></tr>
+          <tr><td>人物誌</td><td>艾登、托布倫、席達、剛德倫；符文長劍</td><td>厚塗半寫實，像桌遊規則書角色選單的手繪立繪；低彩度土色＋一個飽和強調色，暖主光＋冷輪廓光</td><td>3:4</td></tr>
+          <tr><td>怪物圖鑑</td><td>哥布林、克拉格、撕裂者、玻璃杖、葛洛王、哈曼、毒牙真身、黑蜘蛛</td><td>木刻、麻膠版畫：黑墨加上<b>一個</b>強調色，像第二色版一樣略微套色偏移，印在舊紙上</td><td>4:5</td></tr>
+        </tbody>
+      </table></div>
+      <p>也評估過現成素材庫（Battle for Wesnoth 肖像、OpenGameArt、game-icons.net、公有領域木刻），主圖都不採用：沒有這本冒險專屬的角色，混用他人畫風也無法統一。</p>
+
+      <h3>共通原則</h3>
+      <ul>
+        <li><b>角色卡一律全身</b>：頭頂離上緣約 5%、腳離下緣約 6%，手、武器、腳都不裁切。遊戲左上角的頭像另外從全身圖裁出頭肩。</li>
+        <li><b>提示詞裡不寫「d20」</b>：試作時寫了 d20，紋章和盾上就被畫上「20」「22」；改寫成「二十面骰形狀、面是空白的金色紋章」後就沒有數字了。</li>
+        <li><b>人形反派要像人</b>：玻璃杖、哈曼、黑蜘蛛在木刻提示詞裡多加一句「這是人，不是怪物：寫實人體比例、表情清楚」，避免被刻成怪物。</li>
+        <li><b>只依官方文字設定重新設計</b>：外觀、配色與細節是我們的設計，不臨摹官方插圖。</li>
+      </ul>
+
+      <h3>三個工作流的差別</h3>
+      <div class="tbl"><table>
+        <thead><tr><th></th><th>角色卡</th><th>人物誌</th><th>怪物圖鑑</th></tr></thead>
+        <tbody>
+          <tr><td>底圖</td><td>暗色肖像底圖 1440×1920</td><td>暗色肖像底圖 1440×1920</td><td>舊紙底圖 1600×2000</td></tr>
+          <tr><td>一採 denoise</td><td>1.0（底圖只決定尺寸）</td><td>0.92</td><td>0.86（讓紙色留下來）</td></tr>
+          <tr><td>masterpieces-v51</td><td>1.0</td><td>0.8</td><td>0.6</td></tr>
+          <tr><td>si_(wooupp)／z3zz4／houtei9</td><td>0.60／0.35／0.25</td><td>略過</td><td>略過</td></tr>
+          <tr><td>Detailer</td><td>0.50</td><td>0.50</td><td>0.30</td></tr>
+        </tbody>
+      </table></div>
+      <p>si_(wooupp)、z3zz4、houtei9 是少女畫風的來源，拿掉之後男性角色和盔甲才會是寫實比例。關掉的 LoRA 以「略過」狀態留在工作流裡，選取後按 Ctrl+B 就能打開比較。工作流與產生器在 <a href="https://github.com/facser/genai-portfolio/tree/main/weeks/w12/workflow">workflow/</a>（<code>build_workflow_b.py</code>、<code>b_*_workflow.json</code>）和 <a href="https://github.com/facser/genai-portfolio/blob/main/weeks/w12/prompts/prompts_cast_b.md">prompts/prompts_cast_b.md</a>。</p>
+      <p>底圖一樣交給程式畫（<code>make_plates_b.py</code>，只用 NumPy 與 Pillow），但這次不畫版面，只決定明暗和紙色：肖像底圖在人形的位置稍微亮一點，引導模型畫全身站姿；舊紙底圖有纖維、斑駁和泛黃斑點，木刻的紙色和質感才會一致。</p>
+      <div class="pair">
+        <figure class="fig"><a class="zoom" href="img/process/b_plate_portrait.webp" data-cap="人物誌底圖（程式畫）"><img src="img/process/b_plate_portrait.webp" alt="暗暖色底圖，中央人形位置略亮" loading="lazy" style="max-height:420px;width:auto;margin-inline:auto"></a><figcaption><b>對照圖 7a・人物誌底圖</b>頭部和身體的位置稍亮，引導全身站姿。</figcaption></figure>
+        <figure class="fig"><a class="zoom" href="img/char-aiden.webp" data-cap="艾登・瓦倫：人物誌線的結果"><img src="img/char-aiden.webp" alt="艾登・瓦倫的全身立繪" loading="lazy" style="max-height:420px;width:auto;margin-inline:auto"></a><figcaption><b>對照圖 7b・人物誌的結果</b>艾登站在亮區，壁爐是畫面的暖光來源。</figcaption></figure>
+      </div>
+      <div class="pair">
+        <figure class="fig"><a class="zoom" href="img/process/b_plate_paper.webp" data-cap="圖鑑底圖（程式畫的舊紙）"><img src="img/process/b_plate_paper.webp" alt="米白舊紙底圖，有纖維與斑點" loading="lazy" style="max-height:420px;width:auto;margin-inline:auto"></a><figcaption><b>對照圖 8a・圖鑑底圖</b>舊紙的纖維與斑點。</figcaption></figure>
+        <figure class="fig"><a class="zoom" href="../../cast/img/goblin.webp" data-cap="克拉格莫哥布林：圖鑑線的結果"><img src="../../cast/img/goblin.webp" alt="木刻風的哥布林圖鑑" loading="lazy" style="max-height:420px;width:auto;margin-inline:auto"></a><figcaption><b>對照圖 8b・圖鑑的結果</b>紙色留了下來，只有眼睛和火光用硫磺黃。</figcaption></figure>
+      </div>
+
+      <h3>提示詞的結構</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>線</th><th>段落順序</th></tr></thead>
+        <tbody>
+          <tr><td>角色卡</td><td>畫風 → 全身版面 → 角色 → 渲染 → 色票 → 禁止事項</td></tr>
+          <tr><td>人物誌</td><td>畫風 → 全身版面 → 角色 → 場景 → 色票 → 禁止事項</td></tr>
+          <tr><td>道具</td><td>道具插畫畫風 → 藏品版面 → 物件 → 色票 → 禁止事項</td></tr>
+          <tr><td>怪物圖鑑</td><td>木刻畫風 → 標本版面 → 對象 →（人形反派加一句寫實人體）→ 強調色與用法 → 禁止事項</td></tr>
+        </tbody>
+      </table></div>
+      <details class="tech"><summary>pocket-dm　Pocket DM</summary><div class="inner"><div class="code-box"><pre>Exhibition-grade fantasy character card illustration, a limited-edition art print. Refined anime-style illustration with delicate fine line art, soft watercolor washes, dry-brush ink, touches of gold leaf, visible cotton paper grain.
+
+Layout: vertical 3:4 full-body character standing illustration, the whole figure visible from the top of the head to the feet, facing the viewer, centered; the top of the head about 5 percent below the top edge, the feet about 6 percent above the bottom edge, nothing cropped. Behind her a deep midnight-blue night sky with faint constellations and a huge, very thin ivory-gold wireframe icosahedron, the shape of a twenty-sided die, glowing softly behind her upper body. Plain dark space around her, no parchment border, no cards, no frame.
+
+Character: Pocket DM, the personified AI dungeon master: a young woman with a proud, slightly smug confident smile. Waist-length straight hair that fades from silver-white at the roots to amber-gold at the tips, blunt bangs, one thin braid on her left side. Heterochromia: her right eye is gold with a tiny glowing twenty-sided-die pattern in the pupil, her left eye is deep blue. She wears a high-collared midnight-blue short capelet lined with a starry night-sky pattern, over a layered ivory-white robe with intricate gold embroidery and lace trim; a small gold pendant shaped like a folding game-master screen hangs at her waist. She holds an open campaign journal with glowing pages in her left arm. The ivory robe falls to a long layered skirt with gold-embroidered hem, and she wears soft midnight-blue ankle boots.
+
+Rendering: luminous gem-like eyes with layered highlights, backlit hair strands with soft rim light, translucent glowing fabric, intricate gold embroidery. Key light from the glowing journal in her arm, rim light from the icosahedron behind.
+
+Palette: midnight blue, star gold, parchment white, ink black, faint cyan accents.
+
+The image contains no text, no letters, no numbers (every die face is blank), no signature, no watermark and no logo. No angel halo ring above the head. No 3D plastic render, no extra fingers.</pre></div></div></details>
+      <details class="tech"><summary>aiden　艾登・瓦倫</summary><div class="inner"><div class="code-box"><pre>Painterly semi-realistic fantasy character portrait, like a hand-painted character-select illustration in a premium tabletop role-playing book. Oil-paint and gouache texture with controlled brushwork: loose strokes in the background, smooth, clean rendering on faces and polished metal, believable anatomy and adult proportions, weathered materials, warm low-key lighting with a single strong key light and a cool rim light. Muted, earthy palette with one saturated accent.
+
+Layout: vertical 3:4 full-body character standing illustration, the whole figure visible from the top of the head to the boots, in a natural, slightly dynamic standing pose, three-quarter view, looking toward the viewer. The top of the head is about 5 percent below the top edge and the feet stand about 6 percent above the bottom edge on a simple floor with a soft contact shadow; nothing is cropped, including hands, weapon and feet. The face is clearly lit and readable. The background is a softly blurred, darker painted hint of the setting described below, kept simple so the silhouette reads clearly. No border, no frame.
+
+Character: Aiden Varen, a young human fighter in his mid twenties, lean and youthful: short dark brown hair with shaved sides, light stubble, amber eyes, a clearly visible thin pale scar cutting vertically through his left eyebrow, a determined, straightforward look of someone who would rather kick the door open than haggle. Slate-steel plate armor with dark brown leather joints; in the center of the breastplate a raised gold emblem shaped like a twenty-sided die, its faces blank and smooth. A short crimson half-cape covers ONLY his left shoulder, which is on the right side of the image; his right shoulder, on the left side of the image, shows bare steel with no cape. A longsword in his right hand, a round crimson shield with gold trim and the same blank gold twenty-sided-die emblem on his left arm. Articulated steel greaves and worn brown leather boots.
+
+Setting: the warm common room of a frontier inn at dusk, a hearth fire glowing behind him out of focus.
+
+Palette: steel grey, arcane crimson, legendary gold, dark leather brown, hearth amber.
+
+The image contains no text, no letters, no numbers (emblems and dice have blank faces), no signature, no watermark and no logo. Not anime, not chibi, no big glossy anime eyes, no plastic 3D render, no oversaturated neon colors, no extra fingers, no cropped head.</pre></div></div></details>
+      <details class="tech"><summary>toblen　托布倫・石丘</summary><div class="inner"><div class="code-box"><pre>Painterly semi-realistic fantasy character portrait, like a hand-painted character-select illustration in a premium tabletop role-playing book. Oil-paint and gouache texture with controlled brushwork: loose strokes in the background, smooth, clean rendering on faces and polished metal, believable anatomy and adult proportions, weathered materials, warm low-key lighting with a single strong key light and a cool rim light. Muted, earthy palette with one saturated accent.
+
+Layout: vertical 3:4 full-body character standing illustration, the whole figure visible from the top of the head to the boots, in a natural, slightly dynamic standing pose, three-quarter view, looking toward the viewer. The top of the head is about 5 percent below the top edge and the feet stand about 6 percent above the bottom edge on a simple floor with a soft contact shadow; nothing is cropped, including hands, weapon and feet. The face is clearly lit and readable. The background is a softly blurred, darker painted hint of the setting described below, kept simple so the silhouette reads clearly. No border, no frame.
+
+Character: Toblen Stonehill, a friendly human innkeeper in his late thirties, short and stocky: short brown hair, a short neat brown beard, kind tired eyes and an easy welcoming smile, the face of the best-informed man in town. A rough linen shirt with sleeves rolled up to the elbows, a brown wool vest, a clean white apron with a drying cloth tucked in its string, dark brown trousers and scuffed leather shoes. He stands beside the wooden bar, polishing a pewter tankard.
+
+Setting: behind the bar of the Stonehill Inn, shelves of bottles and hanging tankards, candlelight.
+
+Palette: warm oak brown, apron white, pewter grey, candle amber, a small touch of moss green.
+
+The image contains no text, no letters, no numbers (emblems and dice have blank faces), no signature, no watermark and no logo. Not anime, not chibi, no big glossy anime eyes, no plastic 3D render, no oversaturated neon colors, no extra fingers, no cropped head.</pre></div></div></details>
+      <details class="tech"><summary>sildar　席達・霍溫特</summary><div class="inner"><div class="code-box"><pre>Painterly semi-realistic fantasy character portrait, like a hand-painted character-select illustration in a premium tabletop role-playing book. Oil-paint and gouache texture with controlled brushwork: loose strokes in the background, smooth, clean rendering on faces and polished metal, believable anatomy and adult proportions, weathered materials, warm low-key lighting with a single strong key light and a cool rim light. Muted, earthy palette with one saturated accent.
+
+Layout: vertical 3:4 full-body character standing illustration, the whole figure visible from the top of the head to the boots, in a natural, slightly dynamic standing pose, three-quarter view, looking toward the viewer. The top of the head is about 5 percent below the top edge and the feet stand about 6 percent above the bottom edge on a simple floor with a soft contact shadow; nothing is cropped, including hands, weapon and feet. The face is clearly lit and readable. The background is a softly blurred, darker painted hint of the setting described below, kept simple so the silhouette reads clearly. No border, no frame.
+
+Character: Sildar Hallwinter, a veteran human warrior in his fifties, upright and honorable even when beaten: short grey-white hair, a short grey beard, a weathered face with a fresh bruise on the cheekbone and a cut lip, steady grey eyes. A faded, torn crimson tabard over dented chain mail, rope burns on his wrists, a bandage around one forearm, mud-stained trousers and worn leather boots. He stands straight, rubbing a sore wrist, recently freed from captivity.
+
+Setting: the mouth of a dark goblin cave, cold daylight behind him and smoke in the air.
+
+Palette: faded crimson, chain-mail steel, ash grey, cold daylight blue, dried-blood brown.
+
+The image contains no text, no letters, no numbers (emblems and dice have blank faces), no signature, no watermark and no logo. Not anime, not chibi, no big glossy anime eyes, no plastic 3D render, no oversaturated neon colors, no extra fingers, no cropped head.</pre></div></div></details>
+      <details class="tech"><summary>gundren　剛德倫・岩尋</summary><div class="inner"><div class="code-box"><pre>Painterly semi-realistic fantasy character portrait, like a hand-painted character-select illustration in a premium tabletop role-playing book. Oil-paint and gouache texture with controlled brushwork: loose strokes in the background, smooth, clean rendering on faces and polished metal, believable anatomy and adult proportions, weathered materials, warm low-key lighting with a single strong key light and a cool rim light. Muted, earthy palette with one saturated accent.
+
+Layout: vertical 3:4 full-body character standing illustration, the whole figure visible from the top of the head to the boots, in a natural, slightly dynamic standing pose, three-quarter view, looking toward the viewer. The top of the head is about 5 percent below the top edge and the feet stand about 6 percent above the bottom edge on a simple floor with a soft contact shadow; nothing is cropped, including hands, weapon and feet. The face is clearly lit and readable. The background is a softly blurred, darker painted hint of the setting described below, kept simple so the silhouette reads clearly. No border, no frame.
+
+Character: Gundren Rockseeker, an excitable, ambitious dwarf merchant and prospector: broad and short, a long red-brown beard in two thick braids bound with iron rings, bushy eyebrows, a ruddy nose, bright eager eyes and a grin as if he knows a secret worth a fortune. A battered leather miner&#x27;s cap, a sturdy brown leather coat over a quilted vest, a rolled map tube on his belt, heavy iron-capped boots; short, broad dwarf proportions. He holds a folded map close to his chest with one thick hand.
+
+Setting: lantern light in a rough stone mine tunnel with glints of ore in the rock.
+
+Palette: rust red-brown, worn leather, lantern gold, stone grey, a little copper green.
+
+The image contains no text, no letters, no numbers (emblems and dice have blank faces), no signature, no watermark and no logo. Not anime, not chibi, no big glossy anime eyes, no plastic 3D render, no oversaturated neon colors, no extra fingers, no cropped head.</pre></div></div></details>
+      <details class="tech"><summary>rune-sword　凡戴爾符文長劍</summary><div class="inner"><div class="code-box"><pre>Painterly semi-realistic fantasy prop illustration, like a hand-painted item plate in a premium tabletop role-playing book. Oil-paint and gouache texture with controlled brushwork: loose strokes in the background, smooth, clean rendering on faces and polished metal, believable anatomy and adult proportions, weathered materials, warm low-key lighting with a single strong key light and a cool rim light. Muted, earthy palette with one saturated accent.
+
+Layout: vertical 3:4 museum catalog plate of a single object. The sword is shown whole from pommel to tip, laid diagonally from the upper left to the lower right on dark charcoal velvet, with generous empty space around it. Raking side light from the upper left, soft shadow on the velvet, a faint warm glow from the runes.
+
+Object: The Phandelver rune longsword, an original prop: an elegant straight longsword of pale steel with a dark-iron cross guard shaped like a stylized mountain, a grip wrapped in dark red leather and a pommel set with a small polished garnet. Along the fuller three small engraved emblems glow faintly gold, spaced apart: a hammer over an anvil (dwarven craft), a tiny interlocking gear (gnomish ingenuity) and an eight-pointed star (human spellcraft). They are simple emblems, not letters. Fine forging marks along the edge.
+
+Palette: pale steel, dark iron, rune gold, garnet red, charcoal velvet.
+
+The image contains no text, no letters, no numbers (emblems and dice have blank faces), no signature, no watermark and no logo. Not anime, not chibi, no big glossy anime eyes, no plastic 3D render, no oversaturated neon colors, no extra fingers.</pre></div></div></details>
+      <details class="tech"><summary>goblin　克拉格莫哥布林</summary><div class="inner"><div class="code-box"><pre>Hand-carved woodcut and linocut relief print from an old naturalist&#x27;s bestiary. Bold black ink, carved gouge lines that follow the forms, dense cross-hatching, large flat areas of solid black, crisp white cut-away highlights. Printed in black ink plus exactly ONE accent color, given below, used sparingly as a second printed color block that is slightly misregistered. Uneven ink density, visible wood grain in the black areas, aged off-white rag paper with fibers and faint foxing.
+
+Layout: vertical 4:5 specimen plate. One subject, full body, centered, filling about 70 percent of the height, with wide empty paper margins on all sides. A small ground patch or prop under it, carved in the same style; no full background scene. No border, no frame, no caption box (the web page adds them).
+
+Subject: A Cragmaw goblin ambusher, small and wiry, crouching low and ready to spring: long pointed ears, a flat nose, a wide mouth of small sharp teeth, glowing eyes. Ragged hide armor, a curved scimitar in one hand, a short bow and a quiver of black-feathered arrows on its back. A tripwire stretched across a stone at its feet.
+
+Accent color: sulfur yellow. The accent color is used only for the glowing eyes and a few sparks of firelight. Everything else is black ink on the paper.
+
+The image contains no text, no letters, no numbers, no runes that look like writing, no signature, no watermark and no logo. Not a painting, no photographic shading, no gradients, no full-color image, no second accent color, no anime style, no extra limbs.</pre></div></div></details>
+      <details class="tech"><summary>klarg　熊地精首領・克拉格</summary><div class="inner"><div class="code-box"><pre>Hand-carved woodcut and linocut relief print from an old naturalist&#x27;s bestiary. Bold black ink, carved gouge lines that follow the forms, dense cross-hatching, large flat areas of solid black, crisp white cut-away highlights. Printed in black ink plus exactly ONE accent color, given below, used sparingly as a second printed color block that is slightly misregistered. Uneven ink density, visible wood grain in the black areas, aged off-white rag paper with fibers and faint foxing.
+
+Layout: vertical 4:5 specimen plate. One subject, full body, centered, filling about 70 percent of the height, with wide empty paper margins on all sides. A small ground patch or prop under it, carved in the same style; no full background scene. No border, no frame, no caption box (the web page adds them).
+
+Subject: Klarg, a bugbear chieftain: a huge, hairy, hunched humanoid with a short bear-like snout, small cruel eyes, long arms hanging down to his knees, a rusty spiked morningstar resting on his shoulder. He sits sprawled on a throne of stolen supply crates with a bearskin over the back, smug and boastful, plunder piled at his feet.
+
+Accent color: rust orange. The accent color is used only for the rust on the morningstar and the stolen goods. Everything else is black ink on the paper.
+
+The image contains no text, no letters, no numbers, no runes that look like writing, no signature, no watermark and no logo. Not a painting, no photographic shading, no gradients, no full-color image, no second accent color, no anime style, no extra limbs.</pre></div></div></details>
+      <details class="tech"><summary>ripper　狼・撕裂者</summary><div class="inner"><div class="code-box"><pre>Hand-carved woodcut and linocut relief print from an old naturalist&#x27;s bestiary. Bold black ink, carved gouge lines that follow the forms, dense cross-hatching, large flat areas of solid black, crisp white cut-away highlights. Printed in black ink plus exactly ONE accent color, given below, used sparingly as a second printed color block that is slightly misregistered. Uneven ink density, visible wood grain in the black areas, aged off-white rag paper with fibers and faint foxing.
+
+Layout: vertical 4:5 specimen plate. One subject, full body, centered, filling about 70 percent of the height, with wide empty paper margins on all sides. A small ground patch or prop under it, carved in the same style; no full background scene. No border, no frame, no caption box (the web page adds them).
+
+Subject: Ripper, a lean grey wolf with long shaggy fur, lunging forward out of shadow, ears back and teeth bared, on a nest of straw littered with gnawed bones.
+
+Accent color: pale amber. The accent color is used only for the eyes and a few bones. Everything else is black ink on the paper.
+
+The image contains no text, no letters, no numbers, no runes that look like writing, no signature, no watermark and no logo. Not a painting, no photographic shading, no gradients, no full-color image, no second accent color, no anime style, no extra limbs.</pre></div></div></details>
+      <details class="tech"><summary>glasstaff　玻璃杖（伊爾諾）</summary><div class="inner"><div class="code-box"><pre>Hand-carved woodcut and linocut relief print from an old naturalist&#x27;s bestiary. Bold black ink, carved gouge lines that follow the forms, dense cross-hatching, large flat areas of solid black, crisp white cut-away highlights. Printed in black ink plus exactly ONE accent color, given below, used sparingly as a second printed color block that is slightly misregistered. Uneven ink density, visible wood grain in the black areas, aged off-white rag paper with fibers and faint foxing.
+
+Layout: vertical 4:5 specimen plate. One subject, full body, centered, filling about 70 percent of the height, with wide empty paper margins on all sides. A small ground patch or prop under it, carved in the same style; no full background scene. No border, no frame, no caption box (the web page adds them).
+
+Subject: Glasstaff, a traitorous human wizard in his forties: a neatly trimmed dark beard, a high forehead, a nervous, arrogant sneer, darting eyes. A long wizard&#x27;s robe with a high collar, a crimson-hooded cloak of his street gang thrown over one shoulder, and a tall staff made of clear glass that he grips with both hands. A small rat scurries at his feet.
+
+Although carved as a woodcut, this is a person, not a monster: realistic adult proportions, an expressive, readable face with a clear expression, carefully carved hands.
+
+Accent color: glass cyan. The accent color is used only for the glass staff and its faint glow. Everything else is black ink on the paper.
+
+The image contains no text, no letters, no numbers, no runes that look like writing, no signature, no watermark and no logo. Not a painting, no photographic shading, no gradients, no full-color image, no second accent color, no anime style, no extra limbs.</pre></div></div></details>
+      <details class="tech"><summary>king-grol　葛洛王</summary><div class="inner"><div class="code-box"><pre>Hand-carved woodcut and linocut relief print from an old naturalist&#x27;s bestiary. Bold black ink, carved gouge lines that follow the forms, dense cross-hatching, large flat areas of solid black, crisp white cut-away highlights. Printed in black ink plus exactly ONE accent color, given below, used sparingly as a second printed color block that is slightly misregistered. Uneven ink density, visible wood grain in the black areas, aged off-white rag paper with fibers and faint foxing.
+
+Layout: vertical 4:5 specimen plate. One subject, full body, centered, filling about 70 percent of the height, with wide empty paper margins on all sides. A small ground patch or prop under it, carved in the same style; no full background scene. No border, no frame, no caption box (the web page adds them).
+
+Subject: King Grol, an old bugbear king: massive and grizzled, his fur greying, one torn ear, heavy scars across his snout, a crude crown of hammered metal. He leans on a huge spiked morningstar, a wolf crouched beside him, a ruined castle stair under his feet.
+
+Accent color: tarnished bronze. The accent color is used only for the crude crown and the morningstar head. Everything else is black ink on the paper.
+
+The image contains no text, no letters, no numbers, no runes that look like writing, no signature, no watermark and no logo. Not a painting, no photographic shading, no gradients, no full-color image, no second accent color, no anime style, no extra limbs.</pre></div></div></details>
+      <details class="tech"><summary>hamun　哈曼・寇斯特</summary><div class="inner"><div class="code-box"><pre>Hand-carved woodcut and linocut relief print from an old naturalist&#x27;s bestiary. Bold black ink, carved gouge lines that follow the forms, dense cross-hatching, large flat areas of solid black, crisp white cut-away highlights. Printed in black ink plus exactly ONE accent color, given below, used sparingly as a second printed color block that is slightly misregistered. Uneven ink density, visible wood grain in the black areas, aged off-white rag paper with fibers and faint foxing.
+
+Layout: vertical 4:5 specimen plate. One subject, full body, centered, filling about 70 percent of the height, with wide empty paper margins on all sides. A small ground patch or prop under it, carved in the same style; no full background scene. No border, no frame, no caption box (the web page adds them).
+
+Subject: Hamun Kost, a human necromancer from a distant land of red-robed wizards: shaved head covered in intricate tattoos, a cold calculating stare, thin lips. Flowing red robes with layered sleeves, one hand raised and trailing faint wisps of necromantic smoke, an old tomb stone and a rising skeletal hand beside him.
+
+Although carved as a woodcut, this is a person, not a monster: realistic adult proportions, an expressive, readable face with a clear expression, carefully carved hands.
+
+Accent color: blood red. The accent color is used only for the robes. Everything else is black ink on the paper.
+
+The image contains no text, no letters, no numbers, no runes that look like writing, no signature, no watermark and no logo. Not a painting, no photographic shading, no gradients, no full-color image, no second accent color, no anime style, no extra limbs.</pre></div></div></details>
+      <details class="tech"><summary>venomfang-true　毒牙（綠龍真身）</summary><div class="inner"><div class="code-box"><pre>Hand-carved woodcut and linocut relief print from an old naturalist&#x27;s bestiary. Bold black ink, carved gouge lines that follow the forms, dense cross-hatching, large flat areas of solid black, crisp white cut-away highlights. Printed in black ink plus exactly ONE accent color, given below, used sparingly as a second printed color block that is slightly misregistered. Uneven ink density, visible wood grain in the black areas, aged off-white rag paper with fibers and faint foxing.
+
+Layout: vertical 4:5 specimen plate. One subject, full body, centered, filling about 70 percent of the height, with wide empty paper margins on all sides. A small ground patch or prop under it, carved in the same style; no full background scene. No border, no frame, no caption box (the web page adds them).
+
+Subject: Venomfang, a young green dragon in its true form, coiled on the broken top of a ruined wizard&#x27;s tower: a long serpentine neck, a tall wavy crest running from its brow down its spine, leathery wings half spread, a whip-like tail, cunning narrow eyes, poison mist drifting from its jaws. A small hoard of coins and an axe handle among the rubble.
+
+Accent color: emerald green. The accent color is used only for the poison mist and the dragon&#x27;s eyes and crest. Everything else is black ink on the paper.
+
+The image contains no text, no letters, no numbers, no runes that look like writing, no signature, no watermark and no logo. Not a painting, no photographic shading, no gradients, no full-color image, no second accent color, no anime style, no extra limbs.</pre></div></div></details>
+      <details class="tech"><summary>black-spider　黑蜘蛛（納茲納）</summary><div class="inner"><div class="code-box"><pre>Hand-carved woodcut and linocut relief print from an old naturalist&#x27;s bestiary. Bold black ink, carved gouge lines that follow the forms, dense cross-hatching, large flat areas of solid black, crisp white cut-away highlights. Printed in black ink plus exactly ONE accent color, given below, used sparingly as a second printed color block that is slightly misregistered. Uneven ink density, visible wood grain in the black areas, aged off-white rag paper with fibers and faint foxing.
+
+Layout: vertical 4:5 specimen plate. One subject, full body, centered, filling about 70 percent of the height, with wide empty paper margins on all sides. A small ground patch or prop under it, carved in the same style; no full background scene. No border, no frame, no caption box (the web page adds them).
+
+Subject: Nezznar the Black Spider, a drow wizard: an elf with dark grey skin and long white hair, sharp pointed ears, narrow calculating eyes and a thin smile. An elegant dark robe embroidered with web patterns, a staff topped with a carved spider, a giant spider crouched on the cave wall behind him.
+
+Although carved as a woodcut, this is a person, not a monster: realistic adult proportions, an expressive, readable face with a clear expression, carefully carved hands.
+
+Accent color: violet. The accent color is used only for faint magical light on the staff and the spider&#x27;s eyes. Everything else is black ink on the paper.
+
+The image contains no text, no letters, no numbers, no runes that look like writing, no signature, no watermark and no logo. Not a painting, no photographic shading, no gradients, no full-color image, no second accent color, no anime style, no extra limbs.</pre></div></div></details>
+
+      <h3>迭代紀錄</h3>
+      <ol class="iter">
+        <li data-v="試作" class="fail"><b>艾登半身 ×3</b><p>畫風成立，但紋章被寫上「20」「22」、一張披風跑到右肩、左眉的疤不明顯、看起來三十多歲，金屬的筆觸像迷彩。</p></li>
+        <li data-v="修正 1"><b>改寫提示詞</b><p>去掉「d20」改成空白面的二十面骰紋章；寫明「他的左肩＝畫面右邊」；疤寫成「明顯、淡色、縱向」；寫明二十多歲；筆觸改成「背景奔放、臉與金屬平滑」。</p></li>
+        <li data-v="修正 2"><b>半身改全身</b><p>角色卡應該是全身立繪，所以人物誌與 Pocket DM 全部改成全身、補上下半身服裝，底圖的亮區也改成全身人形。托布倫原本「靠在吧台」，全身構圖會被吧台擋住，改成站在吧台旁擦錫杯。</p></li>
+        <li data-v="正式" class="ok"><b>14 張一次出圖</b><p>配方固定，每人一採抽卡後挑一張。</p></li>
+      </ol>
+
+      <h3>檢查結果</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>角色</th><th>和提示詞不符的地方</th><th>處理</th></tr></thead>
+        <tbody>
+          <tr><td>艾登、Pocket DM、托布倫、席達、剛德倫、哥布林、撕裂者、葛洛王</td><td>符合設定；艾登的披風在對的肩膀，紋章與盾都沒有數字</td><td>✅</td></tr>
+          <tr><td>毒牙真身</td><td>綠色用得比「少量」多，整隻龍都上了色</td><td>效果好，保留</td></tr>
+          <tr><td>符文長劍</td><td>劍身多刻了一個像「9」的符號，紋章也沒有發金光</td><td>小問題，保留</td></tr>
+          <tr><td>克拉格</td><td>拿長柄斧不是釘頭錘、沒有熊皮、熊頭像猿，鏽橙幾乎沒印出來</td><td>值得重跑</td></tr>
+          <tr><td>玻璃杖</td><td>法杖是木頭不是玻璃、沒有紅兜帽，看起來像修士</td><td>值得重跑</td></tr>
+          <tr><td>哈曼、黑蜘蛛</td><td>強調色（血紅、紫）沒有印出來</td><td>小問題，保留</td></tr>
+        </tbody>
+      </table></div>
+      <p>強調色沒出來的四張，推測是強調色那段放在提示詞最後、權重太弱。重跑時打算把那段移到「對象」之前，或把 denoise 拉到 0.9，還沒驗證。</p>
+      <p>第二批不需要另外補背景：第一批要「去掉角色的背景」，是因為 Live2D 角色會在前景動；第二批是靜態圖，人物誌本來就畫了場景，圖鑑本來就是紙。</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="model3d" aria-labelledby="model3d-h">
+  <div class="sec">
+    <header><h2 id="model3d-h"><span class="num">IMAGE → 3D</span>五、圖生 3D：讓艾登和哥布林走進遊戲<span class="sub">一張 A 字站姿圖 → 有貼圖的 3D 模型 → 綁骨與動作 → Pocket DM 的戰棋桌面。</span></h2></header>
+    <div class="steps">
+      <p style="margin-top:0">期末遊戲原本用程式拼出來的騎士和哥布林。這一節把同一套角色設定做成真正的 3D 角色：<strong>Hunyuan3D-2.1</strong>（實驗室 4090）把圖變成模型，<strong>Mixamo</strong> 自動綁骨並套動作，再用<strong>自寫的轉檔腳本</strong>把模型和動作合成一個 <code>.glb</code>，最後由 Three.js 在遊戲裡播放。可以直接<a href="../../final/play/index.html">打開 Pocket DM</a>，主角和森林裡的伏兵就是這兩個模型。</p>
+
+      <h3>輸入：A 字站姿圖與三件武器</h3>
+      <p>圖生 3D 看不到的地方只能用猜的，所以輸入圖刻意畫成「方便建模」的樣子：正面、全身、雙手張開成 A 字、灰色背景、沒有透視。武器分開生成，之後再掛到手上，這樣角色的手不會和劍黏成一塊，換武器也不用重做角色。五張圖沿用第四節第二批人物用的 Krea 2 工作流，只把 denoise 調到 1.0 改成純文字生圖；提示詞在 <a href="https://github.com/facser/genai-portfolio/blob/main/final/3d/prompts_3d.md">final/3d/prompts_3d.md</a>。</p>
+      <figure class="fig"><a class="zoom" href="img/3d-inputs.webp" data-cap="圖生 3D 的五張輸入圖"><img src="img/3d-inputs.webp" alt="五張輸入圖：艾登與哥布林的 A 字站姿全身圖，以及長劍、圓盾、彎刀" loading="lazy"></a><figcaption><b>對照圖 7・輸入圖</b>艾登、哥布林、長劍、圓盾、哥布林彎刀。</figcaption></figure>
+
+      <h3>Hunyuan3D-2.1：先長形狀，再上貼圖</h3>
+      <p>Hunyuan3D-2.1 分兩個階段：形狀階段從圖生出白模（約 7.7 GB 顯存），貼圖階段再從多個角度畫出貼圖與金屬度、粗糙度（約 13.8 GB）。整套環境做成一個腳本 <code>run_3d.sh</code>，在實驗室主機上一次跑完五個物件。正面幾乎和原圖一樣；背面是模型自己想像的，艾登的披風、哥布林的箭筒都補得很合理。</p>
+      <figure class="fig"><a class="zoom" href="img/3d-models.webp" data-cap="白模、正面與背面"><img src="img/3d-models.webp" alt="艾登與哥布林各三格：白模、上貼圖後的正面、背面" loading="lazy"></a><figcaption><b>對照圖 8・白模 → 貼圖</b>右下的哥布林頭頂是灰藍色：原圖看不到頭頂，貼圖階段補錯了。進遊戲前用程式改回綠色皮膚（見下方問題表）。</figcaption></figure>
+      <figure class="fig"><a class="zoom" href="img/3d-props.webp" data-cap="三件武器"><img src="img/3d-props.webp" alt="長劍、紅底金邊的二十面骰紋章圓盾、布滿缺口的哥布林彎刀" loading="lazy"></a><figcaption><b>對照圖 9・武器</b>圓盾的二十面骰紋章是浮雕，不是貼圖。</figcaption></figure>
+
+      <h3>Mixamo 綁骨，轉成一個 glb</h3>
+      <p>Mixamo 會自動放骨架、算權重，再套用它的動作庫。艾登選「劍盾」系列的 idle、run、attack、hit、death、block 六個動作，哥布林選 idle、run、attack、hit、death 五個。Mixamo 每個動作各下載一個 FBX，所以寫了 <code>fbx2glb.mjs</code>：在 Node 裡用 Three.js 的 FBXLoader 讀進來，把所有動作合到同一副骨架上，輸出一個 <code>.glb</code>；貼圖再由 <code>glbtex.py</code> 塞回去。</p>
+      <div class="tbl"><table>
+        <thead><tr><th>卡住的地方</th><th>看起來會怎樣</th><th>修正</th></tr></thead>
+        <tbody>
+          <tr><td>Hunyuan 的模型在貼圖接縫處把頂點拆開（艾登 30637 個頂點，焊接後 19894 個）</td><td>Mixamo 綁骨失敗，或衣服沿接縫裂開</td><td>上傳前焊接頂點，並把單位換成公分、腳底對齊原點</td></tr>
+          <tr><td>主機的 setuptools 太新，少了 <code>pkg_resources</code></td><td>貼圖階段一開始就當掉</td><td>安裝腳本固定 <code>setuptools&lt;81</code></td></tr>
+          <tr><td>Mixamo 在某些瀏覽器一直回「Unknown error」</td><td>無法產生動作</td><td>換一個瀏覽器就成功；骨架選 No Fingers（25 根骨頭）</td></tr>
+          <tr><td>FBX 和 glTF 的貼圖座標上下相反</td><td>貼圖整個錯位</td><td>轉檔時翻轉 UV 的 V 軸</td></tr>
+          <tr><td>艾登的攻擊動作會往前衝 2.3 公尺</td><td>每砍一次就離開自己的格子</td><td>攻擊改成「原地」版本：只去掉臀部的水平位移，身體的扭轉保留</td></tr>
+          <tr><td>貼圖階段把整套盔甲判成全金屬</td><td>在昏暗的旅店裡變成一團黑</td><td>載入時把金屬度降到 0.45、環境反射加強</td></tr>
+          <tr><td>哥布林頭頂被補成灰藍色</td><td>從背後看像戴了一頂泳帽</td><td><code>headfix.py</code>：只在頭部範圍內，把偏藍、偏灰的像素換成臉上取樣的綠色皮膚</td></tr>
+        </tbody>
+      </table></div>
+      <figure class="fig"><a class="zoom" href="img/3d-aiden-anim.webp" data-cap="艾登的六個動作"><img src="img/3d-aiden-anim.webp" alt="艾登的八格動作：待機、奔跑、攻擊兩格、舉盾格擋、受擊、背面待機、倒地" loading="lazy"></a><figcaption><b>對照圖 10・艾登</b>待機、奔跑、攻擊、格擋、受擊、倒地。劍和盾是執行時才掛到右手與左前臂的骨頭上。</figcaption></figure>
+      <figure class="fig"><a class="zoom" href="img/3d-goblin-anim.webp" data-cap="哥布林的五個動作"><img src="img/3d-goblin-anim.webp" alt="哥布林的八格動作：待機、奔跑、舉刀攻擊兩格、受擊、背面、倒地兩格" loading="lazy"></a><figcaption><b>對照圖 11・哥布林</b>同一把彎刀，在艾登身上用的掛點參數會讓刀插進身體：兩次綁骨的手腕軸向不同，所以掛點依角色分開設定。</figcaption></figure>
+
+      <h3>在遊戲裡播放</h3>
+      <p>遊戲本來就有一套「程式動畫」（擺手、點頭、往後倒），所以加了一層判斷：模型有骨架動畫就交給 Three.js 的 AnimationMixer，沒有就照舊。遊戲事件對到動作的方式如下：</p>
+      <div class="tbl"><table>
+        <thead><tr><th>遊戲事件</th><th>播放的動作</th><th>補充</th></tr></thead>
+        <tbody>
+          <tr><td>站著／走到新的格子</td><td>idle ↔ run</td><td>0.22 秒交叉淡入淡出</td></tr>
+          <tr><td>攻擊</td><td>attack</td><td>播一次、加速 1.5 倍，配合擲骰動畫的節奏</td></tr>
+          <tr><td>被打中</td><td>hit</td><td>播完回到 idle</td></tr>
+          <tr><td>原本的「施法」姿勢（艾登）</td><td>block</td><td>改成舉盾</td></tr>
+          <tr><td>HP 歸零／敵人被擊倒</td><td>death</td><td>停在最後一格；敵人倒完才沉進地面</td></tr>
+        </tbody>
+      </table></div>
+      <p>作品集要能直接從資料夾打開（file://），瀏覽器不准用 fetch 讀本機檔案，所以建置腳本會把每個 <code>.glb</code> 另存成 base64 的 <code>.glb.js</code>，用 <code>&lt;script&gt;</code> 載入。任何一個模型載入失敗，都會退回原本的內建模型，遊戲照樣能玩。</p>
+      <figure class="fig"><a class="zoom" href="img/3d-ingame.webp" data-cap="三豬小徑：艾登對上兩名克拉格莫伏兵"><img src="img/3d-ingame.webp" alt="遊戲畫面：夜晚的三豬小徑戰鬥中，艾登站在藍色圈內，兩名拿彎刀的哥布林伏兵在死馬旁，下方是戰鬥面板與先攻順序" loading="lazy"></a><figcaption><b>對照圖 12・遊戲內</b>第二幕三豬小徑：艾登（藍圈）對上兩名克拉格莫伏兵（紅圈）。</figcaption></figure>
+
+      <h3>我和 AI 代理人怎麼分工</h3>
+      <div class="duo">
+        <div><b>我負責</b><ul><li>生成 A 字站姿圖與武器圖</li><li>在實驗室主機上跑 Hunyuan3D-2.1</li><li>在 Mixamo 上傳模型、放關節標記、挑動作並下載</li><li>判斷動作和外觀能不能用</li></ul></div>
+        <div><b>AI 代理人（Claude Code）負責</b><ul><li>寫主機的安裝與執行腳本，排除環境錯誤</li><li>焊接頂點、換算單位，準備 Mixamo 要的檔案</li><li>寫 <code>fbx2glb.mjs</code>、<code>glbtex.py</code>、<code>headfix.py</code>，調武器掛點</li><li>把骨架動畫接進遊戲，並在 http 與 file:// 實測</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band plates" id="beyond" aria-labelledby="beyond-h">
+  <div class="wrap">
+    <div class="split">
+      <h2 id="beyond-h">從海報到遊戲</h2>
+      <p>同一套角色設定，已經做成會動的角色卡，也做成了期末遊戲裡的 3D 角色；下一步是把 Live2D 立繪放進 Pocket DM 的敘事框。</p>
+    </div>
+    <div class="row3">
+      <figure class="pl" style="--c:var(--goldL)"><a class="zoom-card" href="../../cast/index.html#cards"><img src="../../cast/img/garaele.webp" alt="嘉蕾兒修女的角色卡立繪" loading="lazy"></a><figcaption><b>完成・角色卡</b>六張角色卡都已換成 Live2D，<a href="../../cast/index.html#cards">到冒險人物誌看</a></figcaption></figure>
+      <figure class="pl" style="--c:var(--goldL)"><a class="zoom slot-img " href="../../cast/img/agatha.webp" data-cap="Live2D 在遊戲敘事框"><img src="../../cast/img/agatha.webp" alt="Live2D 在遊戲敘事框" loading="lazy" style="aspect-ratio:4/3;object-position:50% 25%;width:100%;object-fit:cover"></a><figcaption><b>下一步・遊戲裡的立繪</b>NPC 說話時立繪跟著動</figcaption></figure>
+      <figure class="pl" style="--c:var(--goldL)"><a class="zoom-card" href="#model3d"><img src="img/3d-ingame.webp" alt="遊戲裡的 3D 艾登與哥布林伏兵" loading="lazy" style="aspect-ratio:4/3;object-fit:cover;width:100%"></a><figcaption><b>完成・3D 角色</b>艾登與哥布林已在遊戲裡，<a href="#model3d">做法見第五節</a></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="honest" aria-labelledby="honest-h">
+  <div class="sec">
+    <header><h2 id="honest-h"><span class="num">KNOWN ISSUES</span>六、還沒完美的地方</h2></header>
+    <div>
+      <ul>
+        <li><b>補出來的背景是平滑色塊</b>：角色飄得比較開時，露出的邊緣是模糊的顏色，而不是原本的方格與光環線。要更好可以在實驗室主機上用 Krea 2 局部重繪。</li>
+        <li><b>哈莉亞的骰面數字</b>：AI 在兩顆骰子上畫了 11 和 2。排字框蓋不住又不影響閱讀，暫時當成「這一擲」的結果保留。</li>
+        <li><b>不會說話</b>：沒有張嘴的圖層，所以不做嘴型；要做說話動畫得另外生成。</li>
+        <li><b>毒牙和嘉蕾兒只有寬景</b>：臉約 155～190 px，眼睛細節比其他人少；要更好得補跑近景。</li>
+        <li><b>閉眼是程式畫的</b>：通用的閉眼線，近看比手繪簡單。</li>
+        <li><b>3D 盾牌的背面</b>：Hunyuan 把正面的紋章「透」到背面，盾背也有一顆二十面骰；遊戲裡盾背朝向身體，不太看得到。</li>
+        <li><b>伏兵長得一樣</b>：內建哥布林會依 <code>enemy.color</code> 換顏色來區分個體，換成貼圖模型後兩隻伏兵一模一樣，只能靠頭上的名牌分辨。</li>
+        <li><b>只做了兩個 3D 角色</b>：熊地精首領克拉格、狼、亡骸騎士還是程式拼的內建模型。</li>
+        <li><b>第二批有兩張值得重跑</b>：克拉格拿錯武器、玻璃杖的法杖不是玻璃，另有幾張強調色沒印出來（見<a href="#batch2">第四節的檢查結果</a>）。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="sources" aria-labelledby="sources-h">
+  <div class="sec">
+    <header><h2 id="sources-h"><span class="num">CREDITS</span>七、工具、模型與授權</h2></header>
+    <div>
+      <div class="tbl"><table>
+        <thead><tr><th>用途</th><th>工具／模型</th><th>授權</th></tr></thead>
+        <tbody>
+          <tr><td>v1～v4 試作</td><td>Google Gemini（技能＋筆記本）、SDXL（NoobAI）</td><td>依 Google 服務條款</td></tr>
+          <tr><td>定案生圖</td><td>ComfyUI ＋ Krea 2 Turbo FP8（Comfy-Org 重新封裝）、qwen3vl 文字編碼器、Qwen Image VAE</td><td>依各模型頁面的條款</td></tr>
+          <tr><td>LoRA（Civitai）</td><td><a href="https://civitai.com/models/929497">krea2-masterpieces-v51</a>（motimalu）、<a href="https://civitai.com/models/2767709">si_(wooupp)</a>（DOngPotato）、<a href="https://civitai.com/models/2771337">z3zz4-k2-5</a>（storyAura）、<a href="https://civitai.com/models/2762845">houtei9_style</a>（zsl2636880746945）、<a href="https://civitai.com/models/2729908">Detailer-KREA2</a>（alcaitiff）</td><td>各模型頁的設定：都不要求署名；si_(wooupp) 不可商用（含生成圖），其餘可商用。本作品集為非商業用途</td></tr>
+          <tr><td>版面底圖、提示詞產生器</td><td>自寫 Python（<code>make_plates.py</code>、<code>prompts_cast.py</code>；第二批 <code>make_plates_b.py</code>、<code>prompts_cast_b.py</code>、<code>build_workflow_b.py</code>）</td><td>本作品集</td></tr>
+          <tr><td>海報排字</td><td>霞鶩文楷 TC、仙人掌明體、思源宋體、昭源黑體／宋體 HK、粉圓體、Cormorant Garamond、Italiana、Bodoni Moda、Pirata One、Cinzel Decorative、Uncial Antiqua（Google Fonts）</td><td>SIL Open Font License</td></tr>
+          <tr><td>拆層</td><td><a href="https://github.com/shitagaki-lab/see-through">See-Through</a>（shitagaki-lab）＋ <a href="https://github.com/jtydhr88/ComfyUI-See-through">ComfyUI-See-through</a> 節點</td><td>Apache-2.0；節點未標授權，只在實驗室主機使用、不重新散布</td></tr>
+          <tr><td>合併與閉眼</td><td>自寫 <code>build_rig_psd.py</code>（psd-tools、NumPy、SciPy、Pillow）</td><td>本作品集；套件為 MIT／BSD</td></tr>
+          <tr><td>動態播放</td><td><a href="https://github.com/852wa/Anime2.5DRig">Anime2.5DRig</a>（852wa，修改版）、ag-psd</td><td>MIT</td></tr>
+          <tr><td>流程參考</td><td><a href="https://otis222.github.io/millennium-style-series/">otis222 千禧年系列</a></td><td>只參考公開的流程，沒有複製程式或圖</td></tr>
+          <tr><td>圖生 3D</td><td><a href="https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1">Hunyuan3D-2.1</a>（騰訊），在實驗室主機上執行</td><td>Tencent Hunyuan 3D 2.1 Community License（授權地區不含歐盟、英國、南韓）</td></tr>
+          <tr><td>綁骨與動作</td><td><a href="https://www.mixamo.com/">Mixamo</a>（Adobe）自動綁骨與動作庫</td><td>Adobe 帳號免費使用，角色與動作可用在個人與商業專案，但不能單獨轉散布原始動作檔</td></tr>
+          <tr><td>轉檔與播放</td><td><a href="https://threejs.org/">Three.js</a> r128（FBXLoader、GLTFExporter、GLTFLoader）；自寫 <code>fbx2glb.mjs</code>、<code>glbtex.py</code>、<code>glbshrink.py</code>、<code>headfix.py</code>（<a href="https://github.com/facser/genai-portfolio/tree/main/final/3d">final/3d/</a>）</td><td>Three.js 為 MIT；腳本為本作品集</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout warn"><p><b>注意：</b>si_(wooupp) 與 houtei9 是模仿特定畫師畫風的社群 LoRA。上表的授權是 2026-12-13 從 Civitai 讀到的模型設定，只代表 LoRA 作者的條件；作品集僅作非商業的課程展示。</p></div>
+      <p>每張圖用哪一段提示詞、哪個工作流與底圖，以及模型、LoRA 權重、採樣參數和重現步驟，整理在 <a href="https://github.com/facser/genai-portfolio/blob/main/weeks/w12/README.md">weeks/w12/README.md</a>；角色設計規劃與交付時的技術說明在 <a href="https://github.com/facser/genai-portfolio/tree/main/weeks/w12/design">design/</a>，早期三輪的提示詞在 <a href="https://github.com/facser/genai-portfolio/tree/main/weeks/w12/prompts/archive">prompts/archive/</a>。</p>
+      <p class="muted" style="font-size:14px">角色出自 D&amp;D 5e《失落的凡戴爾礦坑》，為非官方同人作品，依 Wizards of the Coast 的 Fan Content Policy 非商業使用；外觀與服裝是我們的設計，沒有使用官方美術。規則名詞取自 SRD 5.1（CC-BY-4.0）。</p>
+      <a class="zoom slot-img " href="../../weeks/w12/img/work-c04-venomfang.webp" data-cap="章節插畫：d20 法典"><img src="../../weeks/w12/img/work-c04-venomfang.webp" alt="章節插畫：d20 法典" loading="lazy" style="aspect-ratio:16/9;object-position:50% 35%;width:100%;object-fit:cover"></a>
+    </div>
+  </div>
+</section>
+
+<script>
+// 動態海報：原海報當背景，Live2D 的 iframe 疊在角色原本的位置；一次只載入一位角色。
+(() => {
+  const W = [{"box": "15,0,67.5,100", "c": "#7DB3E0", "img": "work-c01-garaele.webp", "key": "garaele", "name": "\u5609\u857e\u5152\u4fee\u5973", "no": "c01"}, {"box": "15.625,0,70.833,100", "c": "#9FC3DE", "img": "work-c02-agatha.webp", "key": "agatha", "name": "\u963f\u5609\u838e", "no": "c02"}, {"box": "17.5,0,70.417,100", "c": "#E0607A", "img": "work-c03-halia.webp", "key": "halia", "name": "\u54c8\u8389\u4e9e", "no": "c03"}, {"box": "23.333,0,68.75,100", "c": "#4FD1A5", "img": "work-c04-venomfang.webp", "key": "venomfang", "name": "\u6bd2\u7259", "no": "c04"}, {"box": "21.667,0,68.75,100", "c": "#8FB4E8", "img": "work-c05-tymora.webp", "key": "tymora", "name": "\u5e78\u904b\u5973\u795e", "no": "c05"}, {"box": "23.75,0,62.5,100", "c": "#6FE3C8", "img": "work-c06-forge.webp", "key": "forge", "name": "\u6cd5\u8853\u7194\u7210", "no": "c06"}];
+  const wall = document.getElementById('wall'), img = document.getElementById('wall-img'), rig = document.getElementById('wall-rig');
+  const st = document.getElementById('wall-st'), autoBtn = document.getElementById('wall-auto');
+  const device = document.getElementById('wall-device'), tabs = [...device.querySelectorAll('[data-i]')];
+  const FILE = location.protocol === 'file:', TARGET = FILE ? '*' : location.origin;   // 直接開檔時每個檔案是不透明來源
+  let cur = 0, started = false, timer = 0, frame = null, visible = true;
+  const ENGINE = '../../live2d/engine/index.html';
+  function place(w) { const [l, t, ww, h] = w.box.split(',').map(Number); Object.assign(rig.style, { left: l + '%', top: t + '%', width: ww + '%', height: h + '%' }); }
+  function show(i) {
+    cur = (i + W.length) % W.length; const w = W[cur];
+    tabs.forEach((b, k) => b.setAttribute('aria-pressed', String(k === cur)));
+    wall.style.setProperty('--c', w.c); wall.classList.remove('live');
+    img.src = 'img/' + w.img; img.alt = `${w.no} ${w.name} 的海報`; place(w);
+    wall.querySelectorAll('.pst-ov').forEach(o => (o.hidden = o.dataset.k !== w.key));
+    rig.replaceChildren(); frame = null;
+    if (!started) { st.textContent = '靜態海報'; return; }
+    st.textContent = 'Live2D 載入中…';
+    frame = document.createElement('iframe');
+    frame.title = w.name + ' 的 Live2D 動態立繪'; frame.tabIndex = -1; frame.setAttribute('aria-hidden', 'true');
+    frame.src = `${ENGINE}?obs=1&model=models/${w.key}.psd`;
+    rig.appendChild(frame);
+  }
+  addEventListener('message', e => {
+    if ((!FILE && e.origin !== location.origin) || e.data?.type !== 'd20-rig' || !frame || e.source !== frame.contentWindow) return;
+    const ok = e.data.state === 'ready';
+    wall.classList.toggle('live', ok);
+    const k = W[cur].key; if (ok) setTimeout(() => { if (W[cur].key === k && wall.classList.contains('live')) img.src = 'img/bg-' + k + '.webp'; }, 700);   // 換成去掉角色的背景，頭髮飄動時不會露出原圖的角色
+    st.innerHTML = ok ? '<b>● Live2D</b>　眨眼、頭髮隨風擺動' : '載入失敗，顯示靜態海報';
+    frame.contentWindow.postMessage({ type: 'd20-pause', paused: !visible }, TARGET);
+  });
+  function start() { if (started) return; started = true; wall.classList.add('started'); show(cur); }
+  tabs.forEach(b => b.addEventListener('click', () => { show(+b.dataset.i); if (timer) restartAuto(); }));
+  function restartAuto() { clearInterval(timer); timer = setInterval(() => visible && show(cur + 1), 12000); }
+  autoBtn.addEventListener('click', () => {
+    const on = autoBtn.getAttribute('aria-pressed') !== 'true';
+    autoBtn.setAttribute('aria-pressed', String(on));
+    if (on) { start(); restartAuto(); } else { clearInterval(timer); timer = 0; }
+  });
+  document.getElementById('wall-fs').addEventListener('click', () => document.fullscreenElement ? document.exitFullscreen() : device.requestFullscreen?.());
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    frame?.contentWindow?.postMessage({ type: 'd20-pause', paused: !visible }, TARGET);
+    if (visible && window.WebGLRenderingContext) { start(); if (!timer && autoBtn.getAttribute('aria-pressed') === 'true') restartAuto(); }
+  }, { threshold: 0.3 }).observe(wall);
+  place(W[0]);
+})();
+</script>
+<script>
+// 排字海報的放大檢視：複製整個排字海報（不是只放大底圖），文字跟著一起放大
+(() => {
+  const dlg = document.createElement('dialog'); dlg.className = 'pst-lb'; document.body.appendChild(dlg);
+  const open = el => { const c = el.cloneNode(true); c.querySelector('img').loading = 'eager'; dlg.replaceChildren(c); dlg.showModal(); };
+  document.querySelectorAll('.pst').forEach(el => {
+    el.addEventListener('click', () => open(el));
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(el); } });
+  });
+  dlg.addEventListener('click', () => dlg.close());
+})();
+</script>
+</main>
+
+<section class="band" aria-label="上一章與下一章" style="border-top:1px solid var(--line)">
+  <div class="pager">
+<a href="../../weeks/w10/index.html"><small>← 上一章・第 10 週</small><b>一顆 d20 開始的冒險：LLM Wiki 與教學簡報</b></a><a class="next" href="../../final/index.html"><small>下一章・期末專案 →</small><b>Pocket DM：一位會查規則、真的擲骰、看得見戰場的 AI 地下城主</b></a>  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4>Pocket DM 法典</h4>
+        <p style="margin:0">政大「文字與圖像生成原理」・2026 秋季學期<br>一學期的作業，一條主線：做出一位 AI 地下城主。</p>
+      </div>
+      <div><h4>序章</h4><ul><li><a href="../../weeks/w01/index.html">第 01 週・優勢值多少？</a></li><li><a href="../../weeks/w02/index.html">第 02 週・角色卡讀卡機</a></li></ul></div>
+      <div><h4>主線</h4><ul><li><a href="../../weeks/w03/index.html">第 03 週・找不到 DM 的玩家</a></li><li><a href="../../weeks/w04/index.html">第 04 週・三小時的冒險</a></li><li><a href="../../weeks/w05/index.html">第 05 週・Pocket DM v0.1</a></li><li><a href="../../weeks/w06-07/index.html">第 06–07 週・會查規則書的 DM</a></li><li><a href="../../weeks/w08/index.html">第 08 週・真的擲骰</a></li></ul></div>
+      <div><h4>完成</h4><ul><li><a href="../../weeks/w09/index.html">第 09 週・給 AI 的協作規範</a></li><li><a href="../../weeks/w10/index.html">第 10 週・一顆 d20 開始的冒險</a></li><li><a href="../../weeks/w12/index.html">第 12 週・d20 法典</a></li><li><a href="../../final/index.html">期末專案・Pocket DM</a></li><li><a href="../../cast/index.html">角色設定・冒險人物誌</a></li></ul></div>
+    </div>
+    <div class="fine"><p>本作品為非官方同人創作，與 Wizards of the Coast 無關，亦未經其認可。Dungeons &amp; Dragons 及《失落的凡戴爾礦坑》中的角色、地名為 Wizards of the Coast 之商標與智慧財產；規則術語引用自 SRD 5.1（CC-BY-4.0）。本站僅作課堂作品集展示、不販售。自己撰寫的文字與程式碼以 MIT 授權釋出。最後更新：2026-12-13</p></div>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

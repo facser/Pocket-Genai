@@ -1,0 +1,9 @@
+## check_slides：19 張投影片，ERROR 6、WARN 0
+
+- **ERROR** C3 第 6 張（HTML 第 161 行，concept） 數字 ['1112', '1314', '1516', '1718', '1920', '910'] 在引用的 wiki 頁 ['ability-scores'] 找不到
+- **ERROR** C3 第 9 張（HTML 第 204 行，concept） 數字 ['51015202530'] 在引用的 wiki 頁 ['ability-checks'] 找不到
+- **ERROR** C3 第 10 張（HTML 第 217 行，demo） 數字 ['8101214161820'] 在引用的 wiki 頁 ['ability-checks', 'ability-scores', 'proficiency', 'advantage'] 找不到
+- **ERROR** C3 第 11 張（HTML 第 246 行，concept） 數字 ['4'] 在引用的 wiki 頁 ['advantage', 'ability-checks'] 找不到
+- **ERROR** C3 第 14 張（HTML 第 289 行，concept） 數字 ['5'] 在引用的 wiki 頁 ['attacks'] 找不到
+- **ERROR** C3 第 15 張（HTML 第 301 行，concept） 數字 ['6'] 在引用的 wiki 頁 ['death-saves'] 找不到
+exit=1

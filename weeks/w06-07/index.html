@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>會查規則書的 DM：D&D 5e 規則 RAG｜Pocket DM 法典</title>
+<meta name="description" content="把 SRD 規則書切塊、嵌入、建索引，讓 DM 回答前先翻書，並用一份題庫量化檢索命中率。">
+<meta property="og:title" content="會查規則書的 DM：D&D 5e 規則 RAG｜Pocket DM 法典">
+<meta property="og:description" content="把 SRD 規則書切塊、嵌入、建索引，讓 DM 回答前先翻書，並用一份題庫量化檢索命中率。">
+<meta name="theme-color" content="#0F1424">
+<link rel="icon" href="../../assets/d20.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+.search{max-width:1000px;margin:clamp(28px,3.2vw,46px) auto 0;text-align:left;border:1px solid var(--line);border-radius:18px;background:rgb(255 255 255/.72);padding:clamp(16px,2vw,24px)}
+.search form{display:flex;gap:8px}
+.search input{flex:1;min-height:48px;padding:0 16px;border:1px solid var(--line2);border-radius:12px;font:16px var(--sans);background:#fff;color:var(--ink)}
+.chips2{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.chips2 button{padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font:13px var(--sans);color:var(--muted);cursor:pointer}
+.chips2 button:hover{color:var(--ink);border-color:var(--line2)}
+.hits{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
+.hits li{margin:0;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#FBF7EE}
+.hits .hd{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.hits b{font-family:var(--serif);color:var(--crimson)}
+.hits .sc{font:12.5px var(--mono);color:var(--muted)}
+.hits p{margin:6px 0 0;font-size:14.5px}
+.hits mark{background:rgb(242 181 68/.35);color:inherit;border-radius:3px;padding:0 1px}
+.bar100{display:flex;height:34px;border-radius:8px;overflow:hidden;border:1px solid var(--line2);margin:1em 0 .4em;max-width:46em}
+.bar100 i{display:grid;place-items:center;font:600 12.5px var(--sans);font-style:normal}
+.bar100 .in{flex:100;background:var(--gold);color:#fff}
+.bar100 .out{flex:213;background:repeating-linear-gradient(45deg,rgb(159 18 57/.08) 0 8px,rgb(159 18 57/.16) 8px 16px);color:var(--crimson)}
+</style>
+</head>
+<body style="--c:var(--azure)">
+<nav class="bar" aria-label="主導覽列">
+  <a class="mark" href="../../index.html"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#A8761C" stroke-width="2.6" stroke-linejoin="round"><path d="M32 3 57 17.5v29L32 61 7 46.5v-29Z" fill="#0F1424"/><path d="M32 3 19.5 24h25ZM19.5 24 7 17.5M44.5 24 57 17.5M19.5 24 32 45l12.5-21M32 45 7 46.5M32 45l25 1.5M32 45v16M19.5 24 7 46.5M44.5 24 57 46.5" stroke="#F2B544"/></svg>
+Pocket DM 法典</a>
+  <div class="links">
+    <a href="../../index.html#chapters">十一個章節</a>
+    <a href="../../index.html#path">主線</a>
+    <a href="../../final/index.html">期末 Pocket DM</a>
+    <a href="../../cast/index.html">角色設定</a>
+    <a href="../../index.html#about">關於</a>
+  </div>
+  <a class="gh" href="https://github.com/facser/genai-portfolio" aria-label="GitHub 原始碼"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>GitHub</a>
+</nav>
+
+<main>
+<section class="stage" id="top">
+  <span class="kicker"><i></i>第 06–07 週・向量資料庫與 RAG</span>
+  <span class="eyebrow">Chapter VI–VII・The DM Who Reads</span>
+  <h1>會查規則書的 DM</h1>
+  <p class="lede">人類 DM 不確定規則時會翻書，AI DM 也該如此。第六、七週把《D&amp;D 5E 玩家手冊》中文版切塊、向量化、存進 FAISS，讓 DM 回答前先檢索。重新體檢這份索引時，我發現了一個讓它整學期「查不到東西」的原因：<strong>313 頁的規則書，只有前 100 頁被收進索引</strong>。</p>
+
+  <div class="search" aria-label="規則檢索示範">
+    <form id="f"><input id="q" type="search" placeholder="問一條規則，例如：撬棍可以給優勢嗎？" aria-label="規則問題" value="撬棍可以給優勢嗎"><button class="btn pri" type="submit">檢索</button></form>
+    <div class="chips2" id="ex"></div>
+    <ol class="hits" id="hits" aria-live="polite"></ol>
+    <p class="note" style="margin:12px 0 0">這是瀏覽器版的<strong>關鍵字備援引擎</strong>（二字詞重疊＋標籤加權），資料是期末專案自己整理的 28 條規則摘要（玩家填了 Gemini 金鑰時，遊戲會改用 Gemini embedding 對同一份摘要做語意檢索）。完整版是 EmbeddingGemma ＋ FAISS 對規則書的語意檢索，在 notebook 與期末後端執行。</p>
+  </div>
+
+  <div class="summary-cards">
+    <div class="scard rv"><b>422 個片段、768 維向量</b><p>LangChain 讀 PDF、每塊最多 500 字，EmbeddingGemma 300M 向量化，FAISS 用 L2 距離檢索。</p></div>
+    <div class="scard rv"><b>只涵蓋 32% 的書</b><p>索引只有第 1–100 頁：導論、種族、前半職業。戰鬥、屬性檢定、施法全部不在裡面。</p></div>
+    <div class="scard rv"><b>修正：全書重建＋題庫評估</b><p>notebook 重建整本書的索引，並用 20 題 Hit@3 題庫比較新舊索引。</p></div>
+  </div>
+</section>
+
+<section class="band" id="audit" aria-labelledby="audit-h">
+  <div class="sec">
+    <header><h2 id="audit-h"><span class="num">AUDIT</span>體檢索引<span class="sub">RAG 回答不好時，先看資料有沒有進去。</span></h2></header>
+    <div>
+      <div class="bar100" aria-label="索引涵蓋範圍：第 1 到 100 頁有索引，第 101 到 313 頁沒有"><i class="in">第 1–100 頁：有索引</i><i class="out">第 101–313 頁：沒有被收進來</i></div>
+      <p class="note">玩家手冊 v1.72 共 313 頁。</p>
+      <figure class="fig"><a class="zoom" href="img/fig1-coverage.png" data-cap="索引涵蓋哪些頁"><img src="img/fig1-coverage.png" alt="每頁片段數長條圖，第 100 頁之後全部是零" loading="lazy"></a><figcaption><b>每頁切出的片段數</b>第 100 頁之後一片空白；下方是片段長度分布，大多接近 500 字的上限。</figcaption></figure>
+      <div class="tbl"><table>
+        <thead><tr><th>項目</th><th>結果</th></tr></thead>
+        <tbody>
+          <tr><td>來源</td><td>《D&amp;D 5E 玩家手冊》中文翻譯 v1.72（PDF，313 頁）</td></tr>
+          <tr><td>片段</td><td>422 個，長度 2–500 字，平均 440.5 字</td></tr>
+          <tr><td>向量</td><td>EmbeddingGemma 300M，768 維</td></tr>
+          <tr><td>距離</td><td>L2（LangChain 預設）；期末後端改成正規化後內積，也就是餘弦相似度</td></tr>
+          <tr><td>涵蓋頁數</td><td><b>第 1–100 頁</b>（32%）</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout warn"><p><b>影響：</b>第八週的 Agent 會用「優勢 劣勢」「攻擊檢定」這類關鍵字查規則，但這些章節都在第 100 頁之後，所以檢索結果常是種族介紹或職業表。期末專案另外寫了 22 條規則摘要當備援，又補了 <code>build_index.py</code> 可以整本重建——當時只知道「查不準」，這次體檢才找到真正的原因。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="pipeline" aria-labelledby="pl-h">
+  <div class="sec">
+    <header><h2 id="pl-h"><span class="num">PIPELINE</span>RAG 怎麼運作</h2></header>
+    <div>
+      <ol class="iter">
+        <li data-v="1"><b>切塊</b><p>逐頁讀出文字，每 450 字切一塊、前後重疊 80 字，保留頁碼方便回答時標註出處。</p></li>
+        <li data-v="2"><b>向量化</b><p>EmbeddingGemma 分別用「文件模式」和「查詢模式」編碼片段與問題，向量正規化後內積就是餘弦相似度。</p></li>
+        <li data-v="3"><b>檢索</b><p>FAISS 找出最接近的 3–4 段。</p></li>
+        <li data-v="4" class="ok"><b>生成</b><p>片段與問題一起交給 Gemini，要求只根據片段回答、標註頁碼、轉成台灣用語（原書是簡體翻譯）；片段裡沒有答案就說查不到。</p></li>
+      </ol>
+      <h3>評估題庫（20 題，Hit@3）</h3>
+      <p>每題附上正確段落應包含的關鍵詞，例如「優勢和劣勢怎麼擲骰？」要命中同時包含「优势」「劣势」的段落。題目刻意混合前 100 頁（種族、職業）和後面的章節（戰鬥、檢定、施法），新舊索引一比就知道缺頁的影響。</p>
+      <p style="margin-top:1.2em"><a href="https://colab.research.google.com/github/facser/genai-portfolio/blob/main/weeks/w06-07/w06-07_rules_rag.ipynb">在 Colab 開啟 notebook</a>・<a href="https://github.com/facser/genai-portfolio/blob/main/weeks/w06-07/w06-07_rules_rag.ipynb">在 GitHub 檢視</a>・<a href="https://github.com/facser/genai-portfolio/blob/main/final/source/backend/rag.py">期末後端 rag.py</a></p>
+      <div class="callout"><p><b>著作權：</b>規則書是翻譯本，PDF 與含原文片段的 <code>index.pkl</code> 不放進公開倉庫；notebook 只輸出統計數字與圖表。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="link" aria-labelledby="link-h">
+  <div class="sec">
+    <header><h2 id="link-h"><span class="num">FOR POCKET DM</span>它為主線帶來什麼</h2></header>
+    <div>
+      <a class="zoom slot-img " href="../../weeks/w06-07/img/cover.webp" data-cap="章節插畫：會查規則書的 DM"><img src="../../weeks/w06-07/img/cover.webp" alt="章節插畫：會查規則書的 DM" loading="lazy" style="aspect-ratio:16/9;width:100%;object-fit:cover"></a>
+      <p style="margin-top:1.4em">檢索層成為 Pocket DM 的 <code>search_dnd_rules</code> 工具：規劃 Agent 寫出關鍵字，檢索結果附在敘事裡當依據。期末的 <code>rag.py</code> 能自動辨識三種索引格式，任何一環載入失敗就降級成關鍵字備援，<strong>遊戲永遠不會因為查不到規則而中斷</strong>——上面那個搜尋框就是這個備援引擎。</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="band" aria-label="上一章與下一章" style="border-top:1px solid var(--line)">
+  <div class="pager">
+<a href="../../weeks/w05/index.html"><small>← 上一章・第 05 週</small><b>Pocket DM v0.1：Vibe Coding 出 3D 戰棋桌</b></a><a class="next" href="../../weeks/w08/index.html"><small>下一章・第 08 週 →</small><b>真的擲骰：規劃＋工具呼叫的跑團 Agent</b></a>  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4>Pocket DM 法典</h4>
+        <p style="margin:0">政大「文字與圖像生成原理」・2026 秋季學期<br>一學期的作業，一條主線：做出一位 AI 地下城主。</p>
+      </div>
+      <div><h4>序章</h4><ul><li><a href="../../weeks/w01/index.html">第 01 週・優勢值多少？</a></li><li><a href="../../weeks/w02/index.html">第 02 週・角色卡讀卡機</a></li></ul></div>
+      <div><h4>主線</h4><ul><li><a href="../../weeks/w03/index.html">第 03 週・找不到 DM 的玩家</a></li><li><a href="../../weeks/w04/index.html">第 04 週・三小時的冒險</a></li><li><a href="../../weeks/w05/index.html">第 05 週・Pocket DM v0.1</a></li><li><a href="../../weeks/w06-07/index.html">第 06–07 週・會查規則書的 DM</a></li><li><a href="../../weeks/w08/index.html">第 08 週・真的擲骰</a></li></ul></div>
+      <div><h4>完成</h4><ul><li><a href="../../weeks/w09/index.html">第 09 週・給 AI 的協作規範</a></li><li><a href="../../weeks/w10/index.html">第 10 週・一顆 d20 開始的冒險</a></li><li><a href="../../weeks/w12/index.html">第 12 週・d20 法典</a></li><li><a href="../../final/index.html">期末專案・Pocket DM</a></li><li><a href="../../cast/index.html">角色設定・冒險人物誌</a></li></ul></div>
+    </div>
+    <div class="fine"><p>本作品為非官方同人創作，與 Wizards of the Coast 無關，亦未經其認可。Dungeons &amp; Dragons 及《失落的凡戴爾礦坑》中的角色、地名為 Wizards of the Coast 之商標與智慧財產；規則術語引用自 SRD 5.1（CC-BY-4.0）。本站僅作課堂作品集展示、不販售。自己撰寫的文字與程式碼以 MIT 授權釋出。最後更新：2026-12-13</p></div>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/d20data.js"></script>
+<script>
+(async () => {
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  const rules = await d20Data('../../final/play/data/rules_fallback.json');
+  const grams = t => { t = [...String(t)].filter(c => !/\s/.test(c)).join(''); const s = new Set(t); for (let i = 0; i < t.length - 1; i++) s.add(t.slice(i, i + 2)); return s; };
+  function search(q, k = 3) {
+    const qb = grams(q);
+    return rules.map(r => {
+      const tags = r.tags.split(/\s+/), tagHit = tags.filter(t => q.includes(t));
+      const body = grams(r.tags + r.text), overlap = [...qb].filter(g => g.length === 2 && body.has(g));
+      return { r, tagHit, overlap, score: tagHit.length * 6 + [...qb].filter(g => body.has(g)).length * .2 };
+    }).filter(x => x.score >= 1).sort((a, b) => b.score - a.score).slice(0, k);
+  }
+  function show(q) {
+    const hits = search(q);
+    $('hits').innerHTML = hits.length ? hits.map(h => {
+      let text = esc(h.r.text);
+      for (const g of new Set([...h.tagHit, ...h.overlap])) text = text.split(esc(g)).join(`<mark>${esc(g)}</mark>`);
+      return `<li><div class="hd"><b>${esc(h.r.source.replace('規則摘要｜', ''))}</b><span class="sc">分數 ${h.score.toFixed(1)}・標籤命中 ${h.tagHit.length}・二字詞重疊 ${h.overlap.length}</span></div><p>${text}</p></li>`;
+    }).join('') : '<li>查不到相關規則。完整版的語意檢索可以處理換句話說的問題，關鍵字版不行——這也是為什麼需要向量資料庫。</li>';
+  }
+  $('f').addEventListener('submit', e => { e.preventDefault(); show($('q').value); });
+  const ex = ['撬棍可以給優勢嗎', '躲在暗處偷襲有什麼好處', 'HP 歸零會怎樣', '喝藥水要用動作嗎', '怎麼發現陷阱', '短休能恢復多少'];
+  $('ex').innerHTML = ex.map(x => `<button type="button">${x}</button>`).join('');
+  $('ex').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { $('q').value = b.textContent; show(b.textContent); } });
+  show($('q').value);
+})();
+</script>
+</body>
+</html>

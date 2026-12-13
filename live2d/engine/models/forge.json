@@ -1,0 +1,58 @@
+{
+ "source_region": [
+  912.0,
+  0.0,
+  2400.0,
+  1603.0
+ ],
+ "scale": 0.6666666666666666,
+ "canvas": [
+  1600,
+  1069
+ ],
+ "eye_close": {
+  "roll_deg": -10.8,
+  "eyes": [
+   {
+    "center": [
+     731.6,
+     304.0
+    ],
+    "length": 48.2
+   },
+   {
+    "center": [
+     829.1,
+     287.1
+    ],
+    "length": 61.6
+   }
+  ]
+ },
+ "layers": [
+  "back hair（back hair）",
+  "topwear（topwear）",
+  "bottomwear（bottomwear）",
+  "neck（neck）",
+  "earwear（earwear）",
+  "ears（ears-l）",
+  "face（face）",
+  "mouth（mouth）",
+  "ears（ears-r）",
+  "headwear（headwear）",
+  "eyebrow（eyebrow-r）",
+  "eyebrow（eyebrow-l）",
+  "eyewhite（eyewhite-r）",
+  "eyewhite（eyewhite-l）",
+  "irides（irides-l）",
+  "eyelash（eyelash-l）",
+  "irides（irides-r）",
+  "eyelash（eyelash-r）",
+  "eye_close（eye_close）",
+  "front hair（front hair）",
+  "nose（nose）",
+  "handwear（handwear-l）",
+  "objects（objects）"
+ ],
+ "note": "畫布像素 = (原圖座標 - source_region 左上) × scale"
+}

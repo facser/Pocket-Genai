@@ -1,0 +1,95 @@
+{% extends "templates/base.html" %}
+{% block main %}
+<section class="stage" id="top" aria-label="作品集首頁">
+  <span class="kicker"><i></i>{{ site.course }}・{{ site.term }}・個人作品集</span>
+  <span class="eyebrow">Codex of the d20</span>
+  <h1>從一顆 d20<br>到 AI 地下城主</h1>
+  <p class="lede">喜歡 D&amp;D 的人最常遇到的問題不是規則太難，而是<strong>找不到願意當地下城主的人</strong>。這學期的每一份作業，我都拿來解決這件事的一小塊：先算懂骰子、再讓 AI 讀規則書、真的擲骰、畫出世界，最後組成一位能陪你跑完整場冒險的 AI 地下城主——<strong>Pocket DM</strong>。</p>
+  <div class="cta">
+    <a class="btn pri" href="#chapters">瀏覽十一個章節</a>
+    <a class="btn" href="final/play/index.html">直接玩 Pocket DM</a>
+    <a class="btn" href="cast/index.html">冒險人物誌</a>
+    <a class="btn" href="{{ site.repo }}">{{ gh|safe }}GitHub 原始碼</a>
+  </div>
+
+  <div class="hero-art">
+    {{ slot("assets/img/hero-keyart.webp", "21/9", "首頁主視覺：角色設計圖", "全隊角色設計總覽，建議寬 2400px 以上", "Pocket DM 角色設計總覽") }}
+  </div>
+
+  <div class="summary-cards">
+    <div class="scard rv"><b>十一份作業，一條主線</b><p>每一週的作業都是 Pocket DM 的一個零件：機率、規則檢索、工具呼叫、知識庫、美術風格，最後在期末組裝起來。</p></div>
+    <div class="scard rv"><b>每一章都能親手玩</b><p>函數曲線可以拖、手寫數字可以辨識、骰子可以擲、3D 戰棋桌可以走，不只是截圖和說明文字。</p></div>
+    <div class="scard rv"><b>失敗也寫進去</b><p>每一章都保留迭代紀錄：哪一版失敗、為什麼失敗、怎麼修正，讓過程和成品一樣能被檢驗。</p></div>
+  </div>
+</section>
+
+<section class="band plates" id="chapters" aria-labelledby="chapters-h">
+  <div class="wrap">
+    <div class="split">
+      <h2 id="chapters-h">十一個章節，<br>一位 AI 地下城主</h2>
+      <p>依照時間排列，也依照「Pocket DM 能力長出來的順序」排列。第 11 週沒有作業；第 6、7 週是同一份 RAG 作業的上下集，合成一章。</p>
+    </div>
+    <div class="chapters">
+      {% for c in chapters %}
+      <a class="chap rv{% if c.slug == 'final' %} final{% endif %}" href="{{ c.href }}" style="--c:var({{ c.color }}L, var({{ c.color }}))">
+        <span class="cover">{{ slot(("final" if c.slug == "final" else "weeks/" ~ c.slug) ~ "/img/cover.webp", "16/9", c.no ~ " 封面", "", c.short, zoom=False) }}</span>
+        <span class="big" aria-hidden="true">{{ loop.index if c.slug != 'final' else 'XX' }}</span>
+        <span class="no">{{ c.no }}</span>
+        <h3>{{ c.short }}</h3>
+        <p>{{ c.one }}</p>
+        <span class="tags">{% for t in c.tags %}<span class="tag">{{ t }}</span>{% endfor %}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="band" id="path" aria-labelledby="path-h">
+  <div class="sec">
+    <header><h2 id="path-h"><span class="num">THE PATH</span>主線：<br>DM 需要哪些能力？<span class="sub">第三週定義了問題，之後每一章都補上一項能力。</span></h2></header>
+    <div>
+      <p>第三週的構想書把「AI 地下城主」拆成四件事：<strong>聽懂玩家想做什麼、知道規則、公平地擲骰、把結果說成故事</strong>。再加上看得見的戰場和一致的美術，就是整學期的路線圖。</p>
+      <div class="path">
+        <div style="--c:var(--teal)"><b>定義問題</b><span>W03 構想書<br>W04 團本</span></div>
+        <div style="--c:var(--gold)"><b>算懂骰子</b><span>W01 機率曲線<br>W02 讀角色卡</span></div>
+        <div style="--c:var(--moss)"><b>看得見戰場</b><span>W05 3D 戰棋桌</span></div>
+        <div style="--c:var(--azure)"><b>知道規則</b><span>W06–07 RAG<br>W09 規範 W10 Wiki</span></div>
+        <div style="--c:var(--crimson)"><b>真的擲骰</b><span>W08 工具呼叫 Agent</span></div>
+        <div style="--c:var(--crimson)"><b>畫出世界</b><span>W12 統一風格圖像</span></div>
+      </div>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>章節</th><th>做了什麼</th><th>在期末 Pocket DM 裡變成</th></tr></thead>
+          <tbody>
+            <tr><td>W01・W02</td><td>骰子機率曲線、手寫數字辨識</td><td>檢定難度設計的依據；角色卡匯入</td></tr>
+            <tr><td>W03・W04</td><td>需求定義、One-shot 團本</td><td>系統的輸入輸出規格；三幕劇本結構</td></tr>
+            <tr><td>W05</td><td>Three.js 戰棋桌、回合制狀態機</td><td>前端遊戲本體</td></tr>
+            <tr><td>W06–07</td><td>規則書 RAG</td><td><code>backend/rag.py</code>：DM 回答前先檢索規則</td></tr>
+            <tr><td>W08</td><td>規劃＋工具呼叫 Agent</td><td><code>backend/agents.py</code>、<code>tools.py</code>：兩階段 Agent 與真實擲骰</td></tr>
+            <tr><td>W09・W10</td><td>AGENTS.md、LLM Wiki</td><td>規則摘要與用語表；瀏覽器模式的備援知識</td></tr>
+            <tr><td>W12</td><td>《d20 法典》風格系列</td><td>人物誌海報與<a href="cast/index.html">角色設定</a>（《失落的凡戴爾礦坑》）</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="about" aria-labelledby="about-h">
+  <div class="sec">
+    <header><h2 id="about-h"><span class="num">ABOUT</span>關於這份作品集</h2></header>
+    <div>
+      <p>每一章都用同一個結構寫成：<strong>一句話說明 → 可以親手操作的展示 → 怎麼做 → 迭代與失敗 → 它為主線帶來什麼</strong>。原始的 notebook、程式碼與提示詞都放在同一個 GitHub 倉庫，網頁上看到的每個結果都能重跑。</p>
+      <div class="callout"><p><b>關於 AI 協作：</b>這學期的作業本身就是在學怎麼和生成式 AI 合作，所以每一章都會寫清楚哪些部分由 AI 生成、哪些由我決定與修正。提示詞全文、對話紀錄與失敗版本都保留在各章的「迭代與失敗」段落。</p></div>
+      <details class="tech"><summary>倉庫結構</summary><div class="inner">
+<div class="code-box"><pre>genai-portfolio/
+├── index.html          這一頁（由 src/build.py 產生）
+├── assets/             共用 CSS、JS、圖示
+├── weeks/w01 … w12/    每週一個資料夾：網頁、notebook、圖片
+├── final/              期末專案說明頁＋可遊玩版本（final/play/）
+└── src/                網頁原始模板與建置腳本</pre></div>
+      </div></details>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pocket DM v0.1：Vibe Coding 出 3D 戰棋桌｜Pocket DM 法典</title>
+<meta name="description" content="單一 HTML 檔、Three.js 等距視角、探索／戰鬥雙模式狀態機——第一個能玩的版本。">
+<meta property="og:title" content="Pocket DM v0.1：Vibe Coding 出 3D 戰棋桌｜Pocket DM 法典">
+<meta property="og:description" content="單一 HTML 檔、Three.js 等距視角、探索／戰鬥雙模式狀態機——第一個能玩的版本。">
+<meta name="theme-color" content="#0F1424">
+<link rel="icon" href="../../assets/d20.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body style="--c:var(--moss)">
+<nav class="bar" aria-label="主導覽列">
+  <a class="mark" href="../../index.html"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#A8761C" stroke-width="2.6" stroke-linejoin="round"><path d="M32 3 57 17.5v29L32 61 7 46.5v-29Z" fill="#0F1424"/><path d="M32 3 19.5 24h25ZM19.5 24 7 17.5M44.5 24 57 17.5M19.5 24 32 45l12.5-21M32 45 7 46.5M32 45l25 1.5M32 45v16M19.5 24 7 46.5M44.5 24 57 46.5" stroke="#F2B544"/></svg>
+Pocket DM 法典</a>
+  <div class="links">
+    <a href="../../index.html#chapters">十一個章節</a>
+    <a href="../../index.html#path">主線</a>
+    <a href="../../final/index.html">期末 Pocket DM</a>
+    <a href="../../cast/index.html">角色設定</a>
+    <a href="../../index.html#about">關於</a>
+  </div>
+  <a class="gh" href="https://github.com/facser/genai-portfolio" aria-label="GitHub 原始碼"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>GitHub</a>
+</nav>
+
+<main>
+<section class="stage" id="top">
+  <span class="kicker"><i></i>第 05 週・Vibe Coding 專案規格</span>
+  <span class="eyebrow">Chapter V・The First Playable Table</span>
+  <h1>Pocket DM v0.1</h1>
+  <p class="lede">第三週的構想書假設 AI 可以全權當 DM。實際試做後發現純對話的 DM 很快就會算錯、記錯、編造規則，所以這一章轉了一個彎：<strong>規則交給狀態機，AI 先退到幕後</strong>。用 Vibe Coding 寫出一個單一 HTML 檔的 3D 戰棋桌，這是 Pocket DM 第一個能玩的版本。</p>
+  <div class="cta">
+    <a class="btn pri" href="play/index.html">全螢幕遊玩 v0.1</a>
+    <a class="btn" href="../../final/play/index.html">對照期末版</a>
+    <a class="btn" href="#spec">看規格書</a>
+  </div>
+  <div class="device tilt">
+    <div class="screen">
+      <button class="play" type="button" data-src="play/index.html" data-title="Pocket DM v0.1">
+        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#A8761C" stroke-width="2.6" stroke-linejoin="round"><path d="M32 3 57 17.5v29L32 61 7 46.5v-29Z" fill="#0F1424"/><path d="M32 3 19.5 24h25ZM19.5 24 7 17.5M44.5 24 57 17.5M19.5 24 32 45l12.5-21M32 45 7 46.5M32 45l25 1.5M32 45v16M19.5 24 7 46.5M44.5 24 57 46.5" stroke="#F2B544"/></svg>
+
+        <span>點一下，載入第五週的 v0.1<small>點擊網格移動，遇到哥布林會進入回合制戰鬥</small></span>
+      </button>
+    </div>
+  </div>
+  <div class="summary-cards">
+    <div class="scard rv"><b>單一檔案、零建置</b><p>HTML、CSS、JavaScript 和劇本資料全部在一個 <code>index.html</code>，Three.js 與 Tailwind 走 CDN，推上 GitHub Pages 就能玩。</p></div>
+    <div class="scard rv"><b>探索／戰鬥雙模式狀態機</b><p>探索時自由移動；遇敵強制回合制，每回合 1 個動作、6 格移動力，距離超過 5 呎不能近戰。</p></div>
+    <div class="scard rv"><b>規則寫進程式，不靠 AI 記</b><p>D20 ＋ 調整值對 AC、傷害骰、扣血、敵人尋路全部由程式計算，戰鬥日誌公開每一筆算式。</p></div>
+  </div>
+</section>
+
+<section class="band" id="iter" aria-labelledby="iter-h">
+  <div class="sec">
+    <header><h2 id="iter-h"><span class="num">ITERATION</span>和 AI 一起迭代的四步<span class="sub">不是一次生成，是三次重寫規格。</span></h2></header>
+    <div>
+      <ol class="iter">
+        <li data-v="1" class="fail"><b>從純對話到視覺化引擎</b><p>最初只想讓 LLM 用文字扮演 DM。和 AI 討論後發現純對話極易產生幻覺、邏輯崩潰，也表現不出 D&amp;D 的空間感。規格轉向：<strong>讀取固定 JSON 劇本的 3D 視覺引擎</strong>。</p></li>
+        <li data-v="2" class="fail"><b>導入 Three.js 與點擊移動</b><p>做出等距視角、點擊地面移動、白盒場景。測試時發現角色可以隔著半張地圖攻擊，遊戲變成沒有策略的動作遊戲。</p></li>
+        <li data-v="3" class="ok"><b>導入 5e 規則約束與回合制</b><p>重寫規格：探索／戰鬥雙模式狀態機、移動力扣除、「超過 5 呎禁止近戰」的攔截、敵方 AI 自動尋路追擊。完成可玩的垂直切片。</p></li>
+        <li data-v="4"><b>預留升級路線</b><p>保留 <code>GLTFLoader</code>，之後可以把基礎幾何體換成 <code>.glb</code> 模型——這正是第 12 週美術要接上的位置。</p></li>
+      </ol>
+      <div class="tbl"><table>
+        <thead><tr><th>機制</th><th>實作方式</th></tr></thead>
+        <tbody>
+          <tr><td>空間換算</td><td>1 單位 = 1 格 = 5 呎，<code>THREE.GridHelper</code> 鋪網格</td></tr>
+          <tr><td>距離判定</td><td>切比雪夫距離（斜走也算 1 格），大於 1 格攔截攻擊並顯示「距離過遠」</td></tr>
+          <tr><td>擲骰</td><td><code>D20 + 調整值 ≥ DC／AC</code>，命中後擲傷害骰、跳出浮動扣血文字</td></tr>
+          <tr><td>敵方回合</td><td>自動尋路靠近玩家（最多 6 格），進入 1 格內就攻擊，再交還回合</td></tr>
+          <tr><td>音效</td><td>不使用音檔，全部用 Web Audio API 的振盪器即時合成</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+<section class="band plates" aria-labelledby="shots-h">
+  <div class="wrap">
+    <div class="split">
+      <h2 id="shots-h">v0.1 → 期末版</h2>
+      <p>同一個倉庫、同一個檔案，四週後長成期末專案。左邊是第五週的 v0.1，右邊是加上 AI 後端、三幕劇本與完整 HUD 的期末版。</p>
+    </div>
+    <div class="pair">
+      <figure class="fig"><a class="zoom slot-img " href="../../weeks/w05/img/v01-screenshot.webp" data-cap="v0.1 遊戲截圖"><img src="../../weeks/w05/img/v01-screenshot.webp" alt="v0.1 遊戲截圖" loading="lazy" style="aspect-ratio:16/9;width:100%;object-fit:cover"></a><figcaption><b>v0.1・2026-10-19</b>基礎幾何體、單一場景</figcaption></figure>
+      <figure class="fig"><a class="zoom slot-img " href="../../weeks/w05/img/final-screenshot.webp" data-cap="期末版遊戲截圖"><img src="../../weeks/w05/img/final-screenshot.webp" alt="期末版遊戲截圖" loading="lazy" style="aspect-ratio:16/9;width:100%;object-fit:cover"></a><figcaption><b>期末版</b>三幕劇本、AI 後端、5e 行動經濟、潛行與可互動的場景</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="spec" aria-labelledby="spec-h">
+  <div class="sec">
+    <header><h2 id="spec-h"><span class="num">SPEC</span>最終規格書<span class="sub">交給 AI 生成程式的完整指令。</span></h2></header>
+    <div>
+      <p>規格書分成五段：技術限制、介面佈局、核心機制、劇本資料、輸出要求。重點是把「不能做什麼」寫得和「要做什麼」一樣清楚，例如禁止外部 JS 檔、禁止音檔、距離過遠必須攔截。</p>
+      <details class="tech"><summary>展開規格書全文</summary><div class="inner">
+<div class="code-box"><pre>開發任務：Pocket DM - 3D 沉浸式 DND 5e 虛擬桌遊引擎
+
+請扮演一位資深的 Web3D 遊戲開發者與 DND 地下城主，用 Vibe Coding 的方式開發一款名為「Pocket DM」的單頁式 Web App：結合俯視角點擊移動與戰術網格的自動化跑團引擎。
+
+一、嚴格技術限制
+1. 單一檔案架構：HTML、CSS、JavaScript（含 JSON 資料）全部封裝在一個 index.html。不能使用 Webpack、Vite、Node.js 或外部 .js／.css 檔。
+2. 前端樣式：Tailwind CSS（CDN 3.4.17）。
+3. 3D 渲染：Three.js（CDN r128）。
+4. 字體與音效：Google Fonts（Inter、Cinzel）；音效禁止外部音檔，全部用 Web Audio API（Oscillator、GainNode）合成擲骰、揮劍、受擊聲。
+
+二、系統架構與介面佈局
+1. 底層 3D Canvas（z-index 0）：全螢幕、開啟 shadowMap；等距俯視攝影機固定在主角斜後上方 45 度並平滑跟隨；Raycaster 偵測滑鼠與地面網格。
+2. HUD 介面層（z-index 20，pointer-events-none，只有按鈕可互動）：
+   左上：角色狀態卡（頭像、HP 血條、AC、STR／DEX／CON／WIS、藥水）
+   右上：狀態機面板（探索／戰鬥徽章；戰鬥時顯示剩餘動作與移動力）
+   正下方：DM 劇情對話框＋玩家選項按鈕；右側擲骰與戰鬥日誌
+   3D 投影標籤：敵我名稱與血條投影到棋子頭頂
+
+三、核心機制與 5e 狀態機（GameState 物件管理全域狀態）
+1. 1 單位 = 1 網格 = 5 呎；移動與攻擊以切比雪夫距離計算。
+2. 探索模式：無限距離點擊移動，依 JSON 劇本節點顯示選項（潛行檢定、對話）。
+   戰鬥模式：強制回合制，每回合 1 個動作與 6 格移動力；距離大於 1 格點攻擊必須攔截並警告「距離過遠」；玩家結束回合後敵方 AI 自動尋路（最多 6 格），進入 1 格範圍自動攻擊。
+3. 自動擲骰：屬性檢定 D20 + 調整值 ≥ DC；攻擊 D20 + 攻擊加值 ≥ AC，命中後擲傷害骰扣血並顯示紅色浮動數字。
+
+四、劇本與場景（The Delian Tomb）
+場景 A 遺跡入口：深藍背景、營火點光源、兩隻哥布林在營火旁。
+劇情節點 1：「你來到古墓入口，哥布林正在烤火」→ 正面突襲（進入戰鬥）或潛行檢定（D20 + 敏捷 ≥ 12，成功直接移除一隻哥布林）。
+劇情節點 2：戰鬥勝利 →「你擊敗了守衛」→ 短休恢復 HP 或重置遊戲。
+
+五、輸出要求
+動畫迴圈效能優良。不要解釋或片段程式碼，直接輸出完整、無省略、可複製即用的 index.html。</pre></div>
+      </div></details>
+<div class="callout"><p><b>後記：</b>規格裡的《迪利安之墓》是當時的冒險。期末版改編成《失落的凡戴爾礦坑》，場景、劇本與 3D 美術全部重做，但這份規格定下的狀態機與資料結構一直沿用到現在。上面的遊玩框是第五週的 v0.1。</p></div>
+      <div class="callout"><p><b>寫給 AI 的規格，也是寫給自己的驗收清單：</b>每一條「必須攔截」「禁止使用」都能在遊戲裡直接測試。第三版規格就是在測試時抓到「可以遠距離近戰」之後才補上的。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="link" aria-labelledby="link-h">
+  <div class="sec">
+    <header><h2 id="link-h"><span class="num">FOR POCKET DM</span>它為主線帶來什麼</h2></header>
+    <div>
+      <a class="zoom slot-img " href="../../weeks/w05/img/cover.webp" data-cap="章節插畫：Pocket DM v0.1"><img src="../../weeks/w05/img/cover.webp" alt="章節插畫：Pocket DM v0.1" loading="lazy" style="aspect-ratio:16/9;width:100%;object-fit:cover"></a>
+      <p style="margin-top:1.4em">這一章決定了 Pocket DM 的骨架：<strong>規則與狀態由程式負責，AI 負責理解玩家和說故事</strong>。之後的 RAG（第 06–07 週）和工具呼叫 Agent（第 08 週），都是插在這個狀態機旁邊的「AI 零件」，而不是取代它。</p>
+      <p>這個狀態機後來長成期末版的完整 5e 回合：先攻與突襲、每回合 1 個動作＋1 個附贈動作＋6 格移動、每輪 1 次反應（借機攻擊），探索時則有潛行對被動察覺的判定。規則依然寫在程式裡，見 <a href="../../final/index.html#rules">期末專案・照 5e 規則玩</a>。</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="band" aria-label="上一章與下一章" style="border-top:1px solid var(--line)">
+  <div class="pager">
+<a href="../../weeks/w04/index.html"><small>← 上一章・第 04 週</small><b>三小時的冒險：用 Prompt 迭代寫出可上桌的團本</b></a><a class="next" href="../../weeks/w06-07/index.html"><small>下一章・第 06–07 週 →</small><b>會查規則書的 DM：D&D 5e 規則 RAG</b></a>  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4>Pocket DM 法典</h4>
+        <p style="margin:0">政大「文字與圖像生成原理」・2026 秋季學期<br>一學期的作業，一條主線：做出一位 AI 地下城主。</p>
+      </div>
+      <div><h4>序章</h4><ul><li><a href="../../weeks/w01/index.html">第 01 週・優勢值多少？</a></li><li><a href="../../weeks/w02/index.html">第 02 週・角色卡讀卡機</a></li></ul></div>
+      <div><h4>主線</h4><ul><li><a href="../../weeks/w03/index.html">第 03 週・找不到 DM 的玩家</a></li><li><a href="../../weeks/w04/index.html">第 04 週・三小時的冒險</a></li><li><a href="../../weeks/w05/index.html">第 05 週・Pocket DM v0.1</a></li><li><a href="../../weeks/w06-07/index.html">第 06–07 週・會查規則書的 DM</a></li><li><a href="../../weeks/w08/index.html">第 08 週・真的擲骰</a></li></ul></div>
+      <div><h4>完成</h4><ul><li><a href="../../weeks/w09/index.html">第 09 週・給 AI 的協作規範</a></li><li><a href="../../weeks/w10/index.html">第 10 週・一顆 d20 開始的冒險</a></li><li><a href="../../weeks/w12/index.html">第 12 週・d20 法典</a></li><li><a href="../../final/index.html">期末專案・Pocket DM</a></li><li><a href="../../cast/index.html">角色設定・冒險人物誌</a></li></ul></div>
+    </div>
+    <div class="fine"><p>本作品為非官方同人創作，與 Wizards of the Coast 無關，亦未經其認可。Dungeons &amp; Dragons 及《失落的凡戴爾礦坑》中的角色、地名為 Wizards of the Coast 之商標與智慧財產；規則術語引用自 SRD 5.1（CC-BY-4.0）。本站僅作課堂作品集展示、不販售。自己撰寫的文字與程式碼以 MIT 授權釋出。最後更新：2026-12-13</p></div>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>
